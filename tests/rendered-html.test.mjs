@@ -29,12 +29,13 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Raúl Yslas - AI Product Designer<\/title>/i);
-  assert.match(html, /The designer who builds AI products/);
+  assert.match(html, /<title>Raúl Yslas - Design Lead<\/title>/i);
+  assert.match(html, /Design lead for AI-ready products/);
   assert.match(
     html,
-    /I close the gap between ambitious ideas and products people can trust\./,
+    /Design leadership for teams building what comes next\./,
   );
+  assert.match(html, /Full-stack creative, design leader, product builder\./);
   assert.match(html, /Sanofi/);
   assert.match(html, /Iterel/);
   assert.match(html, /Cogniself/);
@@ -47,7 +48,10 @@ test("server-renders the portfolio homepage", async () => {
     /property="og:image" content="http:\/\/localhost(?::3000)?\/og\.png"/,
   );
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Building your site/i);
+  assert.doesNotMatch(
+    html,
+    /codex-preview|react-loading-skeleton|Building your site|Portrait of Raul Yslas|Senior UX/i,
+  );
 });
 
 test("source is scoped to the finished portfolio", async () => {
@@ -58,14 +62,21 @@ test("source is scoped to the finished portfolio", async () => {
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /const currentCases = \[/);
+  assert.match(page, /const activeWork = \[/);
   assert.match(page, /const archiveProjects = \[/);
   assert.match(layout, /generateMetadata/);
   assert.match(layout, /\/og\.png/);
-  assert.match(css, /font-family:\s*"NeueBit"/);
+  assert.match(css, /--font-sans:/);
   assert.match(css, /\/assets\/noise\.gif/);
-  assert.doesNotMatch(page, /SkeletonPreview|codex-preview|Starter Project/);
-  assert.doesNotMatch(layout, /codex-preview|Starter Project|_sites-preview/);
+  assert.doesNotMatch(
+    page,
+    /SkeletonPreview|codex-preview|Starter Project|raul-portrait|Senior UX/,
+  );
+  assert.doesNotMatch(
+    layout,
+    /codex-preview|Starter Project|_sites-preview|Senior UX/,
+  );
+  assert.doesNotMatch(css, /NeueBit|PPNeueBit|Rad|--acid|#dce42c/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 
   await access(new URL("../public/og.png", import.meta.url));

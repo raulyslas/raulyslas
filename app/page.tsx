@@ -1,63 +1,104 @@
-const currentCases = [
+const proofPoints = [
   {
-    label: "01 / Enterprise AI",
-    title: "Sanofi",
-    kicker: "GenAI experience design in healthcare",
-    body: "Designing useful AI interactions for complex teams where trust, clarity, governance, and adoption matter as much as the interface.",
-    proof: "Senior UX / AI product work",
+    value: "20+",
+    label: "years across design, brand, product, advertising, music, and film",
   },
   {
-    label: "02 / Venture system",
-    title: "Iterel",
-    kicker: "Product, brand, and build strategy",
-    body: "A product-led platform for turning ideas into working software faster, pairing strategy, UX, visual systems, and AI-assisted execution.",
-    proof: "Own technology / product direction",
+    value: "Sanofi",
+    label: "GenAI experience design in a regulated healthcare environment",
   },
   {
-    label: "03 / AI product",
-    title: "Cogniself",
-    kicker: "Self-knowledge interface powered by AI",
-    body: "A live product experience that translates assessment logic, personality insight, and generative guidance into something people can actually use.",
-    proof: "Product strategy, UX, brand, interface",
+    value: "NN/g",
+    label: "UX certified, with research and product judgment behind the craft",
+  },
+  {
+    value: "ES / EN",
+    label: "bilingual leadership across Mexico, France, and remote teams",
+  },
+];
+
+const activeWork = [
+  {
+    number: "01",
+    name: "Sanofi",
+    context: "Enterprise AI / Healthcare",
+    role: "Design leadership for GenAI product experiences",
+    body: "Shaping useful AI interactions where trust, clarity, adoption, and governance matter as much as the interface.",
+  },
+  {
+    number: "02",
+    name: "Iterel",
+    context: "Venture system / AI build",
+    role: "Product direction, brand system, and execution model",
+    body: "Building a product-led way to turn ambitious ideas into working software faster, with strategy, design, and AI-assisted delivery moving together.",
+  },
+  {
+    number: "03",
+    name: "Cogniself",
+    context: "AI product / Self-knowledge",
+    role: "Product strategy, experience design, and prototype build",
+    body: "Turning assessment logic and generative guidance into a clear product experience people can understand, trust, and use.",
+  },
+];
+
+const leadershipMoves = [
+  {
+    label: "Listen",
+    title: "Find the real stakes",
+    body: "Start with the pressure around the product: users, business goals, technical reality, and what the team has not been able to say clearly yet.",
+  },
+  {
+    label: "Direct",
+    title: "Shape the story and system",
+    body: "Turn ambiguity into product direction, interface architecture, brand behavior, and a shared standard for what good looks like.",
+  },
+  {
+    label: "Make",
+    title: "Build the proof",
+    body: "Stay hands-on with flows, prototypes, AI interactions, copy, and visual systems so decisions become tangible before they become expensive.",
   },
 ];
 
 const archiveProjects = [
   {
-    title: "Skood",
-    category: "Brand / UX / Growth",
-    image: "/assets/skood-cover.jpg",
-    description: "A gaming eyewear brand built from market observation into a sharp visual and business system.",
-  },
-  {
     title: "Elya",
     category: "Healthtech / UX / UI",
     image: "/assets/elya-cover.jpg",
-    description: "Healthcare access redesigned from research and flows into a development-ready digital product.",
+    description:
+      "Healthcare access translated from research and flows into a development-ready product experience.",
   },
   {
     title: "ACNUR",
-    category: "Campaign / Art Direction",
+    category: "Campaign / Art direction",
     image: "/assets/acnur-cover.jpg",
-    description: "A social campaign concept giving refugees a safer way to be seen, heard, and supported.",
+    description:
+      "A social campaign concept built around visibility, protection, and a stronger public signal.",
   },
   {
     title: "Grulani",
     category: "Brand / Product / Web",
     image: "/assets/grulani-cover.jpeg",
-    description: "A contemporary mezcal identity rooted in Oaxacan history, craft, and family reserve rituals.",
+    description:
+      "A mezcal identity rooted in Oaxacan history, craft, materiality, and family reserve rituals.",
+  },
+  {
+    title: "Skood",
+    category: "Brand / UX / Growth",
+    image: "/assets/skood-cover.jpg",
+    description:
+      "A gaming eyewear brand shaped from market observation into a sharp visual and business system.",
   },
 ];
 
-const services = [
+const capabilities = [
+  "Design leadership",
   "AI product strategy",
   "UX research",
-  "Interface design",
+  "Interface systems",
   "Creative direction",
-  "Brand systems",
-  "Storytelling",
-  "Prototype building",
-  "Video and audio",
+  "Functional prototypes",
+  "Brand behavior",
+  "Product storytelling",
 ];
 
 const experience = [
@@ -75,8 +116,9 @@ export default function Home() {
   return (
     <main className="site-shell">
       <header className="topbar" aria-label="Primary navigation">
-        <a className="brand-mark" href="#top" aria-label="Raul Yslas home">
-          <span>RYY</span>
+        <a className="brand-lockup" href="#top" aria-label="Raul Yslas home">
+          <span>Raúl Yslas</span>
+          <span>Design Lead</span>
         </a>
         <nav className="nav-links">
           <a href="#work">Work</a>
@@ -87,33 +129,29 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-meta">
-          <span>Paris / Mexico City / Remote</span>
-          <span>Senior UX + AI product designer</span>
+        <div className="hero-kicker">
+          <span>Paris / Mexico City / Worldwide</span>
+          <span>Design leadership / AI product / Hands-on build</span>
         </div>
-        <div className="hero-grid">
+        <div className="hero-main">
           <div className="hero-copy">
-            <p className="nameplate">Raúl Yslas</p>
-            <p className="eyebrow">The designer who builds AI products</p>
-            <h1>
-              I close the gap between ambitious ideas and products people can
-              trust.
-            </h1>
+            <p className="eyebrow">Design lead for AI-ready products</p>
+            <h1>Design leadership for teams building what comes next.</h1>
+            <p className="hero-deck">
+              I help teams turn complex ideas into clear product direction, then
+              stay close enough to design, prototype, and build the experience
+              with taste and speed.
+            </p>
           </div>
-          <aside className="hero-card" aria-label="Raul Yslas profile summary">
-            <img src="/assets/raul-portrait.png" alt="Portrait of Raul Yslas" />
-            <div>
-              <p>
-                Full-stack creative with 20+ years across product, brand,
-                advertising, music, video, and strategy.
-              </p>
-              <p>
-                Now focused on AI experiences for healthcare, self-knowledge,
-                and product teams that need craft and execution in the same
-                person.
-              </p>
+          <div className="hero-system" aria-hidden="true">
+            <span className="system-mark">RYY</span>
+            <div className="system-grid">
+              <span>Lead</span>
+              <span>Design</span>
+              <span>Build</span>
+              <span>AI</span>
             </div>
-          </aside>
+          </div>
         </div>
         <div className="hero-actions">
           <a className="primary-link" href="#work">
@@ -125,102 +163,72 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="thesis">
-        <div className="section-index">00 / Thesis</div>
-        <div>
+      <section className="gap-section" aria-label="Positioning">
+        <p className="section-index">00 / The gap</p>
+        <div className="gap-copy">
           <h2>
-            Great products are often hidden behind weak explanations, slow
-            interfaces, and teams split between strategy, design, and build.
+            Ambitious teams rarely need more screens. They need someone who can
+            lead the thinking, protect the craft, and make the product real.
           </h2>
           <p>
-            My job is to make the thing legible. I research the human problem,
-            shape the product story, design the interface, and prototype enough
-            of the experience to prove where it should go next.
+            My work sits where strategy, experience, brand, and execution meet.
+            I can lead the room, set the direction, and still get into the
+            details that make a product feel trustworthy.
           </p>
         </div>
       </section>
 
       <section className="proof-strip" aria-label="Portfolio proof points">
-        <div>
-          <strong>20+</strong>
-          <span>years in creative industries</span>
-        </div>
-        <div>
-          <strong>NN/g</strong>
-          <span>UX certified</span>
-        </div>
-        <div>
-          <strong>AI</strong>
-          <span>product strategy and design</span>
-        </div>
-        <div>
-          <strong>ES / EN</strong>
-          <span>bilingual working fluency</span>
-        </div>
+        {proofPoints.map((point) => (
+          <div key={point.value}>
+            <strong>{point.value}</strong>
+            <span>{point.label}</span>
+          </div>
+        ))}
       </section>
 
-      <section className="current-work" id="work">
+      <section className="work-section" id="work">
         <div className="section-heading">
-          <span className="section-index">01 / Principal cases</span>
-          <h2>Recent product work leads the conversation.</h2>
+          <p className="section-index">01 / Current proof</p>
+          <h2>AI-ready work with real product stakes.</h2>
         </div>
-        <div className="case-list">
-          {currentCases.map((project) => (
-            <article className="case-row" key={project.title}>
-              <div className="case-number">{project.label}</div>
+        <div className="work-list">
+          {activeWork.map((project) => (
+            <article className="work-row" key={project.name}>
+              <span className="work-number">{project.number}</span>
               <div>
-                <h3>{project.title}</h3>
-                <p className="case-kicker">{project.kicker}</p>
+                <p>{project.context}</p>
+                <h3>{project.name}</h3>
               </div>
-              <p>{project.body}</p>
-              <span>{project.proof}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="archive-work" aria-label="Archived brand and campaign work">
-        <div className="archive-heading">
-          <span className="section-index">02 / Brand archive</span>
-          <h2>
-            Brand, campaign, and visual systems show the craft underneath.
-          </h2>
-        </div>
-        <div className="project-grid">
-          {archiveProjects.map((project) => (
-            <article className="project-card" key={project.title}>
-              <div className="project-media">
-                <img src={project.image} alt={`${project.title} project visual`} />
-              </div>
-              <div className="project-copy">
-                <span>{project.category}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
+              <div>
+                <strong>{project.role}</strong>
+                <p>{project.body}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="profile" id="profile">
-        <div>
-          <span className="section-index">03 / Profile</span>
-          <h2>Creative director, UX designer, researcher, builder.</h2>
+      <section className="profile-section" id="profile">
+        <div className="profile-statement">
+          <p className="section-index">02 / Profile</p>
+          <h2>Full-stack creative, design leader, product builder.</h2>
         </div>
         <div className="profile-copy">
           <p>
-            I started in music and advertising, moved through art direction,
-            branding, innovation consulting, teaching, UX research, and product
-            strategy. That path is the point: I can think through the story,
-            design the system, and stay close enough to the build to make the
-            idea real.
+            I came up through music, advertising, art direction, branding,
+            innovation consulting, teaching, UX research, and product strategy.
+            That range is not decoration. It is how I lead: I can translate
+            business pressure into a story, turn the story into a system, and
+            turn the system into something people can use.
           </p>
           <p>
-            Today I use that range on AI-native product work: translating
-            complex systems into interfaces, stories, and prototypes that teams
-            can trust enough to move.
+            LinkedIn recommendations point to the same pattern: visual craft,
+            strategic range, creative judgment, and a high bar for quality. The
+            current focus is AI-ready product work for teams that need both
+            leadership and execution.
           </p>
-          <div className="experience-cloud" aria-label="Experience highlights">
+          <div className="experience-line" aria-label="Experience highlights">
             {experience.map((item) => (
               <span key={item}>{item}</span>
             ))}
@@ -228,52 +236,56 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="services" aria-label="What Raul Yslas can help with">
-        <span className="section-index">04 / What I do</span>
-        <div className="service-marquee">
-          {services.map((service) => (
-            <span key={service}>{service}</span>
+      <section className="process-section" id="process">
+        <div className="section-heading compact">
+          <p className="section-index">03 / How I lead</p>
+          <h2>Direction first. Execution close behind.</h2>
+        </div>
+        <div className="process-stack">
+          {leadershipMoves.map((move) => (
+            <article key={move.label}>
+              <span>{move.label}</span>
+              <h3>{move.title}</h3>
+              <p>{move.body}</p>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="process" id="process">
-        <div className="section-heading">
-          <span className="section-index">05 / Process</span>
-          <h2>Listen deeply. Shape the system. Build the proof.</h2>
+      <section className="capabilities-section" aria-label="Capabilities">
+        <p className="section-index">04 / Capabilities</p>
+        <div className="capability-grid">
+          {capabilities.map((capability) => (
+            <span key={capability}>{capability}</span>
+          ))}
         </div>
-        <div className="process-grid">
-          <article>
-            <span>01</span>
-            <h3>Find the real problem</h3>
-            <p>
-              Research, interviews, product context, business pressure, and the
-              story people need to understand in seconds.
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Make it legible</h3>
-            <p>
-              Positioning, product narrative, UX architecture, brand behavior,
-              and visual direction that can survive real use.
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Prototype the future</h3>
-            <p>
-              Working flows, interface systems, AI interaction patterns, and
-              enough fidelity to test decisions before they become expensive.
-            </p>
-          </article>
+      </section>
+
+      <section className="archive-section" aria-label="Selected archive">
+        <div className="archive-heading">
+          <p className="section-index">05 / Archive</p>
+          <h2>The brand and campaign work still matters. It proves the eye.</h2>
+        </div>
+        <div className="archive-grid">
+          {archiveProjects.map((project) => (
+            <article className="archive-item" key={project.title}>
+              <div className="archive-media">
+                <img src={project.image} alt={`${project.title} project visual`} />
+              </div>
+              <div className="archive-copy">
+                <p>{project.category}</p>
+                <h3>{project.title}</h3>
+                <span>{project.description}</span>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
       <footer className="footer">
         <div>
-          <img src="/assets/ryy-signature.svg" alt="Raul Yslas signature" />
-          <p>Booking selected AI product and portfolio collaborations.</p>
+          <p className="footer-mark">RYY</p>
+          <p>Design lead for AI-ready products.</p>
         </div>
         <a href="mailto:hola@raulyslas.com">hola@raulyslas.com</a>
       </footer>
