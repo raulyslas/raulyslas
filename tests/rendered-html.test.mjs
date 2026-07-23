@@ -29,13 +29,19 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Raúl Yslas - Design Lead<\/title>/i);
+  assert.match(
+    html,
+    /<title>Raúl Yslas - Design Lead for AI-Ready Products<\/title>/i,
+  );
   assert.match(html, /Design lead for AI-ready products/);
   assert.match(
     html,
-    /Design leadership for teams building what comes next\./,
+    /I lead the design of products that need to be understood, trusted,\s*and built\./,
   );
-  assert.match(html, /Full-stack creative, design leader, product builder\./);
+  assert.match(html, /The problem is rarely taste\. It is translation\./);
+  assert.match(html, /I close/);
+  assert.match(html, /the gap/);
+  assert.match(html, /Design leader, full-stack creative, product builder\./);
   assert.match(html, /Sanofi/);
   assert.match(html, /Iterel/);
   assert.match(html, /Cogniself/);
@@ -63,6 +69,8 @@ test("source is scoped to the finished portfolio", async () => {
   ]);
 
   assert.match(page, /const activeWork = \[/);
+  assert.match(page, /const services = \[/);
+  assert.match(page, /const process = \[/);
   assert.match(page, /const archiveProjects = \[/);
   assert.match(layout, /generateMetadata/);
   assert.match(layout, /\/og\.png/);
