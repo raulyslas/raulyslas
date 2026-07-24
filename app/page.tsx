@@ -1,343 +1,558 @@
-const proofPoints = [
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const navItems = [
+  { label: "Work", href: "#projects" },
+  { label: "Approach", href: "#method" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
+
+const manifesto = [
+  "AI-ready products are not made by adding intelligence at the end. They need a clear operating model: what the system knows, what the person controls, where trust is earned, and how the interface explains itself.",
+  "I work where the brief is still moving. Research, product strategy, narrative, interaction, brand behavior, and code become one connected process for turning ambiguity into decisions.",
+  "The output is not just a polished artifact. It is a product state that teams can discuss, test, ship, and evolve.",
+];
+
+const opportunityPaths = [
   {
-    value: "20+",
-    label: "years across design, brand, product, advertising, music, and film",
+    label: "For product teams",
+    title: "A senior partner for the difficult middle.",
+    body: "Bring me in when an AI or digital product needs sharper direction, a clearer experience system, or a working proof that can align the room.",
+    link: "Discuss a freelance mission",
+    href: "mailto:hola@raulyslas.com?subject=Freelance%20product%20design%20mission",
   },
   {
-    value: "Sanofi",
-    label: "GenAI experience design in a regulated healthcare context",
-  },
-  {
-    value: "NN/g",
-    label: "certified UX practice behind the creative direction",
-  },
-  {
-    value: "ES / EN",
-    label: "bilingual leadership across Mexico, France, and remote teams",
+    label: "For hiring teams",
+    title: "Design leadership that stays close to the work.",
+    body: "I’m interested in senior product design and design leadership roles where strategy, emerging technology, and hands-on product craft genuinely meet.",
+    link: "Talk about a role",
+    href: "mailto:hola@raulyslas.com?subject=Senior%20product%20design%20role",
   },
 ];
 
-const activeWork = [
+const projects = [
   {
     number: "01",
-    name: "Sanofi",
-    context: "Enterprise AI / Healthcare",
-    role: "Design leadership for GenAI product experiences",
-    body: "Shaping trustworthy AI interactions for complex teams where adoption, governance, clarity, and usefulness need to move together.",
-  },
-  {
-    number: "02",
-    name: "Iterel",
-    context: "Venture system / AI build",
-    role: "Product direction, brand system, and execution model",
-    body: "Building a product-led operating system for turning ambitious ideas into working software with strategy, design, and AI-assisted delivery connected from day one.",
-  },
-  {
-    number: "03",
-    name: "Cogniself",
-    context: "AI product / Self-knowledge",
-    role: "Product strategy, experience design, and prototype build",
-    body: "Turning assessment logic and generative guidance into a clear experience people can understand, trust, and return to.",
-  },
-];
-
-const services = [
-  {
-    number: "01",
-    title: "AI product direction",
-    body: "Frame the opportunity, define the user value, and decide what the product should become before teams start producing screens.",
-  },
-  {
-    number: "02",
-    title: "Experience systems",
-    body: "Shape flows, interaction patterns, information architecture, visual language, and interface behavior into one coherent product system.",
-  },
-  {
-    number: "03",
-    title: "Brand and story",
-    body: "Translate the ambition into language, presence, narrative, and proof so people understand why the product matters.",
-  },
-  {
-    number: "04",
-    title: "Prototype and build",
-    body: "Stay hands-on with functional prototypes, AI-assisted implementation, product copy, and high-fidelity execution.",
-  },
-];
-
-const process = [
-  {
-    label: "Listen",
-    title: "Find what is actually at stake.",
-    body: "Research the people, pressure, business context, and hidden assumptions around the product.",
-  },
-  {
-    label: "Frame",
-    title: "Turn ambiguity into direction.",
-    body: "Define the story, product logic, hierarchy, system behavior, and the decisions the team needs to share.",
-  },
-  {
-    label: "Make",
-    title: "Build until the idea becomes testable.",
-    body: "Move from abstract strategy into flows, prototypes, interface systems, and AI interaction details.",
-  },
-  {
-    label: "Sharpen",
-    title: "Raise the standard before launch.",
-    body: "Tighten language, visual craft, edge cases, product coherence, and the moments where trust is won or lost.",
-  },
-];
-
-const archiveProjects = [
-  {
-    title: "Elya",
-    category: "Healthtech / UX / UI",
+    title: "Sanofi",
+    type: "Enterprise AI / Healthcare",
+    description:
+      "GenAI product experience work inside a regulated healthcare context. The challenge is not making AI look impressive; it is making the system understandable, useful, governed, and trusted by people with real responsibilities.",
+    signal: "Trust-first AI",
     image: "/assets/elya-cover.jpg",
   },
   {
-    title: "ACNUR",
-    category: "Campaign / Art direction",
-    image: "/assets/acnur-cover.jpg",
+    number: "02",
+    title: "Iterel",
+    type: "AI venture system / Product build",
+    description:
+      "A product-led operating system for turning ambitious ideas into working software. Strategy, brand, interface, and AI-assisted delivery are connected from the beginning so the first proof can carry the idea.",
+    signal: "Idea to working product",
+    image: "/assets/ignicion-cover.jpg",
   },
   {
-    title: "Grulani",
-    category: "Brand / Product / Web",
+    number: "03",
+    title: "Cogniself",
+    type: "AI product / Self-knowledge",
+    description:
+      "An AI-guided personal insight experience where assessment logic, model output, interaction design, and tone have to work together before the product can feel credible.",
+    signal: "Assessment to guidance",
     image: "/assets/grulani-cover.jpeg",
   },
+];
+
+const method = [
   {
-    title: "Skood",
-    category: "Brand / UX / Growth",
-    image: "/assets/skood-cover.jpg",
+    title: "Product Strategy",
+    body: "Frame what the product should become, where AI creates value, and what decisions the team needs to share.",
+  },
+  {
+    title: "Experience Systems",
+    body: "Design flows, information architecture, interaction behavior, and interface patterns that stay coherent as the product grows.",
+  },
+  {
+    title: "Brand Behavior",
+    body: "Translate ambition into a product voice, visual logic, and narrative that makes the work legible to the right people.",
+  },
+  {
+    title: "Prototype Build",
+    body: "Create functional proof with code, AI-assisted workflows, product copy, and implementation-ready detail.",
+  },
+  {
+    title: "Design Leadership",
+    body: "Lead senior rooms, align messy stakeholders, mentor designers, and raise the quality bar without losing momentum.",
   },
 ];
 
-const experience = [
-  "Sanofi",
-  "WANDR",
-  "Supplr",
-  "Miami Ad School",
-  "Flock Isobar",
-  "McCann",
-  "JWT",
-  "Independent",
+const proofRows = [
+  {
+    project: "Sanofi",
+    organization: "Healthcare",
+    recognition: "Enterprise GenAI product experience",
+    year: "Now",
+  },
+  {
+    project: "20+ years",
+    organization: "Design practice",
+    recognition: "Product, research, brand, film, music, code",
+    year: "Active",
+  },
+  {
+    project: "Global brands",
+    organization: "Agency & consulting",
+    recognition: "Nike, Coca-Cola, Burger King, Domino’s",
+    year: "Earlier",
+  },
+  {
+    project: "20+ countries",
+    organization: "Creative practice",
+    recognition: "Live performance and cross-cultural audiences",
+    year: "Foundation",
+  },
 ];
 
+const foundations = [
+  {
+    period: "2013 — Consultancy",
+    title: "Impactadora",
+    role: "Co-founder / Design & Innovation",
+    body: "Co-founded a boutique consultancy helping entrepreneurs and organisations use design thinking, research, and creativity to solve business and product challenges. It built my foundation in problem framing, user research, business development, and strategic design.",
+    signal: "Human needs ↔ business goals",
+  },
+  {
+    period: "Agency years",
+    title: "Flock",
+    role: "Creative Art Director",
+    body: "Developed communication concepts, innovation proposals, visual direction, and campaign executions for brands including Nike, Coca-Cola, Burger King, and Domino’s. The work trained me to turn strategic pressure into relevant, well-crafted creative solutions.",
+    signal: "Strategy ↔ execution",
+  },
+  {
+    period: "Early creative practice",
+    title: "Music",
+    role: "Producer / Live artist",
+    body: "Produced electronic music for different labels and performed in more than 20 countries, developing an early foundation in creative production, audience experience, and cross-cultural communication.",
+    signal: "Ideas ↔ audiences",
+  },
+];
+
+function formatClock(timeZone: string, label: string) {
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone,
+  });
+
+  return `${label} ${formatter.format(new Date())}`;
+}
+
 export default function Home() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [clocks, setClocks] = useState({
+    paris: "PAR(FR) --:--",
+    mexico: "MEX(MX) --:--",
+  });
+
+  useEffect(() => {
+    const updateClocks = () => {
+      setClocks({
+        paris: formatClock("Europe/Paris", "PAR(FR)"),
+        mexico: formatClock("America/Mexico_City", "MEX(MX)"),
+      });
+    };
+
+    updateClocks();
+    const interval = window.setInterval(updateClocks, 30_000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 },
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+
+    if (!canvas || !context) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const points = Array.from({ length: 70 }, (_, index) => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.0009,
+      vy: (Math.random() - 0.5) * 0.0009,
+      phase: index * 0.37,
+    }));
+
+    let animationFrame = 0;
+    let time = 0;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(rect.width * pixelRatio);
+      canvas.height = Math.floor(rect.height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    };
+
+    const draw = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = "#050505";
+      context.fillRect(0, 0, width, height);
+
+      context.strokeStyle = "rgba(253, 253, 253, 0.06)";
+      context.lineWidth = 1;
+      for (let column = 1; column < 12; column += 1) {
+        const x = (width / 12) * column;
+        context.beginPath();
+        context.moveTo(x, 0);
+        context.lineTo(x, height);
+        context.stroke();
+      }
+
+      context.strokeStyle = "rgba(0, 0, 255, 0.32)";
+      context.lineWidth = 1;
+      points.forEach((point, index) => {
+        const x = point.x * width;
+        const y = point.y * height;
+        const next = points[(index + 13) % points.length];
+        const nextX = next.x * width;
+        const nextY = next.y * height;
+        const distance = Math.hypot(nextX - x, nextY - y);
+
+        if (distance < width * 0.24) {
+          context.globalAlpha = 1 - distance / (width * 0.24);
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(nextX, nextY);
+          context.stroke();
+        }
+      });
+
+      context.globalAlpha = 1;
+      points.forEach((point, index) => {
+        const pulse = Math.sin(time * 0.02 + point.phase) * 0.5 + 0.5;
+        context.fillStyle = index % 9 === 0 ? "#0000ff" : "#cecece";
+        context.fillRect(
+          point.x * width,
+          point.y * height,
+          2 + pulse * 4,
+          2 + pulse * 4,
+        );
+
+        if (!prefersReducedMotion) {
+          point.x += point.vx;
+          point.y += point.vy;
+
+          if (point.x < 0 || point.x > 1) point.vx *= -1;
+          if (point.y < 0 || point.y > 1) point.vy *= -1;
+        }
+      });
+
+      context.fillStyle = "#0000ff";
+      context.font =
+        "16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      context.fillText("SYSTEM STATE / PRODUCT DESIGN LEAD / AI", 18, 34);
+      context.fillStyle = "rgba(253, 253, 253, 0.7)";
+      context.fillText("AMBIGUITY -> DIRECTION -> EXPERIENCE -> PROOF", 18, 58);
+
+      if (!prefersReducedMotion) {
+        time += 1;
+        animationFrame = window.requestAnimationFrame(draw);
+      }
+    };
+
+    resize();
+    draw();
+    window.addEventListener("resize", resize);
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
   return (
-    <main className="site-shell">
-      <header className="topbar" aria-label="Primary navigation">
-        <a className="brand-lockup" href="#top" aria-label="Raul Yslas home">
-          <span>RYY</span>
-          <span>Raúl Yslas</span>
-        </a>
-        <nav className="nav-links">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#process">Process</a>
-          <a href="mailto:hola@raulyslas.com">Contact</a>
+    <>
+      <header className="studio-header" aria-label="Primary navigation">
+        <nav className="studio-nav">
+          <a className="button-hover studio-logo" href="#top">
+            Raúl Yslas
+          </a>
+          <span>{clocks.paris}</span>
+          <span>{clocks.mexico}</span>
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.label}>
+                <a className="button-hover" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-meta">
-          <span>Design lead / AI-ready products</span>
-          <span>Paris + Mexico City / Working worldwide</span>
-        </div>
+      <main className="studio-page" id="top">
+        <section className="reel-hero" aria-label="Raúl Yslas homepage">
+          <div className="reel-frame">
+            <canvas ref={canvasRef} aria-hidden="true" />
+            <div className="reel-scan" aria-hidden="true" />
+            <div className="reel-specs" aria-hidden="true">
+              <span>Product Design Lead</span>
+              <span>AI / Strategy / Experience</span>
+              <span>Paris + Remote</span>
+            </div>
+          </div>
 
-        <div className="hero-statement">
-          <p className="eyebrow">
-            For teams whose ambition has outgrown their current experience
-          </p>
-          <h1>
-            I lead the design of products that need to be understood, trusted,
-            and built.
+          <div className="printer-word" aria-label="Raúl Yslas">
+            <span>RAUL</span>
+            <span>YSLAS</span>
+          </div>
+
+          <h1 className="hero-title" data-reveal>
+            <span>Product Design Lead</span>
+            <span>For Complex AI Systems</span>
+            <span>Strategy → Trusted Experience → Shipped Proof</span>
           </h1>
-        </div>
+        </section>
 
-        <div className="hero-lower">
-          <div className="hero-note">
+        <section className="positioning-section" id="about">
+          <div className="positioning-lead" data-reveal>
+            <p className="section-label">Open to the right next chapter</p>
+            <h2>
+              I help teams turn complex AI and product challenges into clear,
+              trusted, shippable experiences.
+            </h2>
             <p>
-              I work where strategy, product, brand, interface, and execution
-              meet. I can lead the room, shape the system, and still get close
-              enough to build the proof.
+              Based in Paris, working internationally in English and Spanish.
+              Available for selected freelance missions and senior product
+              design opportunities.
             </p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#work">
-                See current proof
-              </a>
-              <a className="secondary-link" href="mailto:hola@raulyslas.com">
-                Start a conversation
-              </a>
-            </div>
           </div>
 
-          <div className="hero-composition" aria-hidden="true">
-            <div className="composition-panel">
-              <span>Lead</span>
-              <span>Design</span>
-              <span>Build</span>
-              <span>AI</span>
-            </div>
-            <div className="composition-mark">RYY</div>
-          </div>
-        </div>
-      </section>
-
-      <section className="media-strip" aria-label="Selected visual archive">
-        {archiveProjects.map((project) => (
-          <figure key={project.title}>
-            <img src={project.image} alt={`${project.title} project visual`} />
-            <figcaption>
-              <span>{project.title}</span>
-              <span>{project.category}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </section>
-
-      <section className="gap-section" id="about">
-        <p className="section-index">00 / The gap</p>
-        <div className="gap-copy">
-          <h2>The problem is rarely taste. It is translation.</h2>
-          <p>
-            Strong teams often know what they are building before they know how
-            to make people feel it. The product, story, interface, prototype,
-            and technical reality drift into separate conversations. That gap
-            slows decisions and weakens trust.
-          </p>
-          <p>
-            My value is closing that gap: setting direction with senior
-            judgment, then executing enough of the experience to make the path
-            visible.
-          </p>
-        </div>
-      </section>
-
-      <section className="proof-strip" aria-label="Portfolio proof points">
-        {proofPoints.map((point) => (
-          <div key={point.value}>
-            <strong>{point.value}</strong>
-            <span>{point.label}</span>
-          </div>
-        ))}
-      </section>
-
-      <section className="closing-gap" aria-label="Positioning statement">
-        <span>I close</span>
-        <span>the gap</span>
-        <p>
-          Between ambition and clarity. Between design and build. Between what
-          a product could become and what people can understand today.
-        </p>
-      </section>
-
-      <section className="work-section" id="work">
-        <div className="section-heading">
-          <p className="section-index">01 / Current proof</p>
-          <h2>Work with product stakes, not just portfolio polish.</h2>
-        </div>
-        <div className="work-list">
-          {activeWork.map((project) => (
-            <article className="work-row" key={project.name}>
-              <span className="work-number">{project.number}</span>
-              <div>
-                <p>{project.context}</p>
-                <h3>{project.name}</h3>
-              </div>
-              <div>
-                <strong>{project.role}</strong>
-                <p>{project.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="profile-section">
-        <div className="profile-lead">
-          <p className="section-index">02 / Profile</p>
-          <h2>Design leader, full-stack creative, product builder.</h2>
-        </div>
-        <div className="profile-copy">
-          <p>
-            I came up through music, advertising, art direction, branding,
-            innovation consulting, teaching, UX research, and product strategy.
-            That path is the point. I do not separate the idea from the craft or
-            the craft from execution.
-          </p>
-          <p>
-            LinkedIn references point to the same pattern: strong visual craft,
-            strategic range, high standards, and the ability to move across
-            disciplines without losing the core idea.
-          </p>
-          <div className="experience-line" aria-label="Experience highlights">
-            {experience.map((item) => (
-              <span key={item}>{item}</span>
+          <div className="opportunity-grid">
+            {opportunityPaths.map((path) => (
+              <article key={path.label} data-reveal>
+                <p>{path.label}</p>
+                <h3>{path.title}</h3>
+                <div>
+                  <span>{path.body}</span>
+                  <a className="button-hover" href={path.href}>
+                    {path.link} ↗
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="services-section" id="services">
-        <div className="section-heading">
-          <p className="section-index">03 / What I can help with</p>
-          <h2>Leadership when the product needs direction and hands.</h2>
-        </div>
-        <div className="service-list">
-          {services.map((service) => (
-            <article key={service.title}>
-              <span>{service.number}</span>
-              <h3>{service.title}</h3>
-              <p>{service.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="manifesto-section">
+          <div className="manifesto-heading" data-reveal>
+            <p className="section-label">How I work</p>
+            <h2>
+              AI-ready product design is not a look. It is a way of operating.
+            </h2>
+            <a className="button-hover" href="#projects">
+              Read the proof
+            </a>
+          </div>
 
-      <section className="process-section" id="process">
-        <div className="section-heading process-heading">
-          <p className="section-index">04 / Process</p>
-          <h2>Listen deeply. Frame sharply. Make it real.</h2>
-        </div>
-        <div className="process-track">
-          {process.map((step) => (
-            <article key={step.label}>
-              <span>{step.label}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+          <div className="manifesto-text" data-reveal>
+            {manifesto.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
 
-      <section className="archive-section">
-        <div className="archive-heading">
-          <p className="section-index">05 / Archive</p>
-          <h2>The older work proves the eye. The current work proves the role.</h2>
-        </div>
-        <div className="archive-grid">
-          {archiveProjects.map((project) => (
-            <article key={project.title}>
-              <img src={project.image} alt={`${project.title} project visual`} />
-              <div>
-                <p>{project.category}</p>
-                <h3>{project.title}</h3>
+        <section className="interrupt-section" data-reveal>
+          <p>From uncertainty to something people can use</p>
+          <h2>Make the complex clear. Make the idea real.</h2>
+        </section>
+
+        <section className="projects-section" id="projects">
+          <div className="section-topline" data-reveal>
+            <h2>Selected Projects</h2>
+            <a className="button-hover" href="mailto:hola@raulyslas.com">
+              Start one
+            </a>
+          </div>
+
+          <div className="projects-intro" data-reveal>
+            <p>
+              Selected work at the intersection of product strategy, AI
+              behavior, experience systems, interface craft, and
+              implementation.
+            </p>
+          </div>
+
+          <div className="project-list">
+            {projects.map((project) => (
+              <article className="project-row" key={project.title} data-reveal>
+                <span className="project-number">({project.number})</span>
+                <div className="project-title">
+                  <p>{project.type}</p>
+                  <h3>{project.title}</h3>
+                </div>
+                <p className="project-description">{project.description}</p>
+                <div className="project-media">
+                  <img src={project.image} alt={`${project.title} project`} />
+                  <span>{project.signal}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="care-section" data-reveal>
+          <h2>Senior judgment. Hands-on craft. No gap between the two.</h2>
+        </section>
+
+        <section className="proof-section" aria-label="Proof and signals">
+          <div className="section-topline" data-reveal>
+            <h2>Range & Signals</h2>
+            <span>What I bring</span>
+          </div>
+
+          <div className="proof-table" data-reveal>
+            <div className="proof-row proof-head">
+              <span>Project</span>
+              <span>Organization</span>
+              <span>Signal</span>
+              <span>Year</span>
+            </div>
+            {proofRows.map((row) => (
+              <div className="proof-row" key={`${row.project}-${row.year}`}>
+                <span>{row.project}</span>
+                <span>{row.organization}</span>
+                <span>{row.recognition}</span>
+                <span>{row.year}</span>
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      <section className="cta-section">
-        <p className="section-index">06 / Contact</p>
-        <h2>Build a product presence that finally matches the ambition.</h2>
-        <a href="mailto:hola@raulyslas.com">Tell me what you are building</a>
-      </section>
+        <section className="method-section" id="method">
+          <div className="method-heading" data-reveal>
+            <p className="section-label">Method</p>
+            <h2>Computational thinking, senior design judgment, hands-on build.</h2>
+          </div>
 
-      <footer className="footer">
-        <span>Raúl Yslas / Design Lead</span>
-        <a href="mailto:hola@raulyslas.com">hola@raulyslas.com</a>
-      </footer>
-    </main>
+          <div className="method-map">
+            {method.map((item) => (
+              <article key={item.title} data-reveal>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="experience-section" id="experience">
+          <div className="section-topline" data-reveal>
+            <h2>Built Across Disciplines</h2>
+            <span>Career foundations</span>
+          </div>
+
+          <div className="experience-intro" data-reveal>
+            <p>
+              Product design is where my experience converges—not where it
+              started. Research, business, art direction, performance, and
+              production all shape how I understand people and move ideas
+              toward reality.
+            </p>
+          </div>
+
+          <div className="experience-list">
+            {foundations.map((item, index) => (
+              <article key={item.title} data-reveal>
+                <span className="experience-index">0{index + 1}</span>
+                <div className="experience-title">
+                  <p>{item.period}</p>
+                  <h3>{item.title}</h3>
+                  <span>{item.role}</span>
+                </div>
+                <p className="experience-body">{item.body}</p>
+                <span className="experience-signal">{item.signal}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <p className="section-label" data-reveal>
+            Selected freelance missions / Senior roles
+          </p>
+          <h2 data-reveal>Bring me the difficult middle.</h2>
+          <div className="contact-lower" data-reveal>
+            <p>
+              If you are shaping an ambitious product, untangling an AI
+              experience, or looking for a design lead who can connect strategy
+              to shipped work, let’s talk.
+            </p>
+            <div>
+              <a
+                className="contact-primary"
+                href="mailto:hola@raulyslas.com?subject=Let%E2%80%99s%20work%20together"
+              >
+                Start a conversation ↗
+              </a>
+              <a
+                className="button-hover"
+                href="https://www.linkedin.com/in/raulyslas"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer className="studio-footer">
+          <div>
+            <a className="button-hover" href="#top">
+              Raúl Yslas
+            </a>
+            <span>Product Design Lead / AI-ready products</span>
+          </div>
+          <ul>
+            <li>
+              <a className="button-hover" href="mailto:hola@raulyslas.com">
+                hola@raulyslas.com
+              </a>
+            </li>
+            <li>
+              <a className="button-hover" href="https://www.linkedin.com/in/raulyslas">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </footer>
+      </main>
+    </>
   );
 }

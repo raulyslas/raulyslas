@@ -31,24 +31,28 @@ test("server-renders the portfolio homepage", async () => {
   const html = await response.text();
   assert.match(
     html,
-    /<title>Raúl Yslas - Design Lead for AI-Ready Products<\/title>/i,
+    /<title>Raúl Yslas — Product Design Lead for AI<\/title>/i,
   );
-  assert.match(html, /Design lead for AI-ready products/);
+  assert.match(html, /Product design leader helping teams/);
   assert.match(
     html,
-    /I lead the design of products that need to be understood, trusted,\s*and built\./,
+    /Product Design Lead<\/span><span>For Complex AI Systems<\/span><span>Strategy → Trusted Experience → Shipped Proof/,
   );
-  assert.match(html, /The problem is rarely taste\. It is translation\./);
-  assert.match(html, /I close/);
-  assert.match(html, /the gap/);
-  assert.match(html, /Design leader, full-stack creative, product builder\./);
+  assert.match(html, /RAUL/);
+  assert.match(html, /YSLAS/);
+  assert.match(html, /AI-ready product design is not a look\. It is a way of operating\./);
+  assert.match(html, /Make the complex clear\. Make the idea real\./);
+  assert.match(html, /Selected Projects/);
+  assert.match(html, /Senior judgment\. Hands-on craft\./);
+  assert.match(html, /Range &amp; Signals/);
+  assert.match(html, /Computational thinking, senior design judgment, hands-on build\./);
+  assert.match(html, /Built Across Disciplines/);
+  assert.match(html, /Impactadora/);
+  assert.match(html, /Flock/);
+  assert.match(html, /Bring me the difficult middle\./);
   assert.match(html, /Sanofi/);
   assert.match(html, /Iterel/);
   assert.match(html, /Cogniself/);
-  assert.match(html, /Skood/);
-  assert.match(html, /Elya/);
-  assert.match(html, /ACNUR/);
-  assert.match(html, /Grulani/);
   assert.match(
     html,
     /property="og:image" content="http:\/\/localhost(?::3000)?\/og\.png"/,
@@ -68,17 +72,22 @@ test("source is scoped to the finished portfolio", async () => {
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /const activeWork = \[/);
-  assert.match(page, /const services = \[/);
-  assert.match(page, /const process = \[/);
-  assert.match(page, /const archiveProjects = \[/);
+  assert.match(page, /const manifesto = \[/);
+  assert.match(page, /const projects = \[/);
+  assert.match(page, /const method = \[/);
+  assert.match(page, /const proofRows = \[/);
+  assert.match(page, /canvasRef/);
   assert.match(layout, /generateMetadata/);
   assert.match(layout, /\/og\.png/);
   assert.match(css, /--font-sans:/);
+  assert.match(css, /--blue: #0000ff/);
+  assert.match(css, /\.reel-frame/);
+  assert.match(css, /\.printer-word/);
+  assert.match(css, /\.proof-table/);
   assert.match(css, /\/assets\/noise\.gif/);
   assert.doesNotMatch(
     page,
-    /SkeletonPreview|codex-preview|Starter Project|raul-portrait|Senior UX/,
+    /SkeletonPreview|codex-preview|Starter Project|raul-portrait|Senior UX|LinkedIn references|finally reflect what/,
   );
   assert.doesNotMatch(
     layout,

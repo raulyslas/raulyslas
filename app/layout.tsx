@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
 
-const title = "Raúl Yslas - Design Lead for AI-Ready Products";
+const title = "Raúl Yslas — Product Design Lead for AI";
 const description =
-  "Design leadership for teams building products that need to be understood, trusted, and built.";
+  "Product design leader helping teams turn complex AI and product challenges into clear, trusted, shippable experiences.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -28,8 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       title,
-      description:
-        "A portfolio homepage for a design leader who directs, executes, and builds AI-ready products.",
+      description,
       type: "website",
       url: baseUrl,
       images: [
@@ -37,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: "Raúl Yslas - Design lead for AI-ready products",
+          alt: "Raúl Yslas — Product Design Lead for AI",
         },
       ],
     },
