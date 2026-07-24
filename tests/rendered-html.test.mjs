@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
+async function render(pathname = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", {
+    new Request(`http://localhost${pathname}`, {
       headers: { accept: "text/html" },
     }),
     {
@@ -61,6 +61,29 @@ test("server-renders the portfolio homepage", async () => {
   assert.doesNotMatch(
     html,
     /codex-preview|react-loading-skeleton|Building your site|Portrait of Raul Yslas|Senior UX/i,
+  );
+});
+
+test("server-renders the Monolog portfolio direction", async () => {
+  const response = await render("/monolog");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(
+    html,
+    /<title>Raúl Yslas — Product &amp; Creative Design Lead<\/title>/i,
+  );
+  assert.match(
+    html,
+    /I turn complex product and AI challenges into clear, trusted experiences teams can ship\./,
+  );
+  assert.match(html, /Impactadora/);
+  assert.match(html, /Flock Isobar/);
+  assert.match(html, /20\+ countries/);
+  assert.match(html, /Selected freelance missions \+ senior product roles/);
+  assert.match(
+    html,
+    /property="og:image" content="http:\/\/localhost(?::3000)?\/og-monolog\.png"/,
   );
 });
 

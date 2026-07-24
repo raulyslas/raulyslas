@@ -16,6 +16,7 @@
   --margin: 22px;
   --radius: 4px;
   --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   background: var(--black-400);
   color: var(--beige-100);
@@ -561,10 +562,7 @@
 
 .heroBinaryFlow {
   align-items: center;
-  background:
-    radial-gradient(circle at 47% 42%, rgba(169, 91, 54, 0.12), transparent 19%),
-    radial-gradient(ellipse at 52% 84%, rgba(8, 8, 7, 0.11), transparent 27%),
-    #f0eee6;
+  background: #f0eee6;
   display: flex;
   inset: 0;
   justify-content: center;
@@ -575,9 +573,9 @@
 }
 
 .heroBinaryField {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-mono);
   font-size: clamp(9px, 1.08vw, 15px);
-  font-weight: 700;
+  font-weight: 600;
   left: 50%;
   letter-spacing: 0.05em;
   line-height: 0.82;
@@ -591,8 +589,8 @@
 }
 
 .heroBinaryBackground {
-  color: rgba(8, 8, 7, 0.58);
-  opacity: 0.78;
+  color: rgba(8, 8, 7, 0.42);
+  opacity: 0.66;
   z-index: 0;
 }
 

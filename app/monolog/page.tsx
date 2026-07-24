@@ -15,10 +15,10 @@ const menuItems = [
 const heroStats = [
   {
     value: "20+",
-    label: "years across UX, creative direction, product, brand, and delivery",
+    label: "years connecting product, research, creative direction, brand, and delivery",
   },
   {
-    value: "UX lead",
+    value: "Product lead",
     label: "research, design thinking, product strategy, systems, and team direction",
   },
   {
@@ -72,6 +72,7 @@ const signals = [
   "Miami Ad School",
   "Impactadora",
   "Flock Isobar",
+  "20+ countries",
   "McCann",
   "JWT",
   "Independent",
@@ -96,11 +97,15 @@ const experienceRows = [
   },
   {
     name: "Impactadora",
-    detail: "Innovation consulting / design thinking / business development",
+    detail: "Co-founder / design thinking / user research / strategic design / business development",
   },
   {
     name: "Flock Isobar",
-    detail: "Human-centered design / art direction / digital innovation",
+    detail: "Creative art direction / communication / innovation / Nike, Coca-Cola, Burger King, Domino’s",
+  },
+  {
+    name: "Music",
+    detail: "Electronic music production / independent labels / live performance in 20+ countries",
   },
   {
     name: "McCann",
@@ -237,11 +242,17 @@ const faqs = [
   },
 ];
 
-type HeroBackgroundVariant = "01" | "01-b" | "02" | "03";
+type HeroBackgroundVariant = "01" | "01-b" | "01-c" | "02" | "03";
 
 const HERO_BACKGROUND_VARIANT: HeroBackgroundVariant = "01";
 
-function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: boolean }) {
+function HeroBinaryFlow01B({
+  useAbstractGlyphs = false,
+  logoPlacement = "lower",
+}: {
+  useAbstractGlyphs?: boolean;
+  logoPlacement?: "center" | "lower";
+}) {
   const backgroundRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -254,7 +265,17 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
     let frameId = 0;
     let logoMask: boolean[][] = [];
     let rawLogoMask: boolean[][] = [];
+    let logoAlphaMap: number[][] = [];
     let distanceMap: number[][] = [];
+    let rippleCurrent = new Float32Array(0);
+    let ripplePrevious = new Float32Array(0);
+    let rippleNext = new Float32Array(0);
+    let rippleStepAccumulator = 0;
+    let rippleSources: number[] = [];
+    let activePulseStartedAt = -1;
+    let nextPulseAt = 18;
+    let pulsePolarity = 1;
+    const pulseSpeed = 0.5;
 
     const logo = new Image();
     logo.src = "/assets/ryy-signature.svg";
@@ -289,7 +310,13 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
     const emptyMask = () => {
       rawLogoMask = Array.from({ length: rows }, () => Array(cols).fill(false));
       logoMask = Array.from({ length: rows }, () => Array(cols).fill(false));
+      logoAlphaMap = Array.from({ length: rows }, () => Array(cols).fill(0));
       distanceMap = Array.from({ length: rows }, () => Array(cols).fill(999));
+      rippleCurrent = new Float32Array(cols * rows);
+      ripplePrevious = new Float32Array(cols * rows);
+      rippleNext = new Float32Array(cols * rows);
+      rippleStepAccumulator = 0;
+      rippleSources = [];
     };
 
     const buildDistanceMap = () => {
@@ -347,9 +374,9 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
 
       const logoAspect = logo.naturalWidth / logo.naturalHeight;
       const isCompact = window.innerWidth < 720;
-      let logoWidth = cols * (isCompact ? 0.78 : 0.64);
+      let logoWidth = cols * (isCompact ? 0.9 : 0.88);
       let logoHeight = (logoWidth * cell.aspect) / logoAspect;
-      const maxLogoHeight = rows * (isCompact ? 0.2 : 0.22);
+      const maxLogoHeight = rows * (isCompact ? 0.28 : 0.42);
 
       if (logoHeight > maxLogoHeight) {
         logoHeight = maxLogoHeight;
@@ -357,14 +384,19 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
       }
 
       const logoX = (cols - logoWidth) / 2;
-      const logoY = rows * (isCompact ? 0.42 : 0.39) - logoHeight / 2;
+      const logoCenterY =
+        logoPlacement === "center" ? 0.5 : isCompact ? 0.7 : 0.76;
+      const logoY = rows * logoCenterY - logoHeight / 2;
 
       context.clearRect(0, 0, cols, rows);
       context.drawImage(logo, logoX, logoY, logoWidth, logoHeight);
 
       const pixels = context.getImageData(0, 0, cols, rows).data;
+      logoAlphaMap = Array.from({ length: rows }, (_, y) =>
+        Array.from({ length: cols }, (_, x) => pixels[(y * cols + x) * 4 + 3] / 255),
+      );
       rawLogoMask = Array.from({ length: rows }, (_, y) =>
-        Array.from({ length: cols }, (_, x) => pixels[(y * cols + x) * 4 + 3] > 24),
+        Array.from({ length: cols }, (_, x) => logoAlphaMap[y][x] > 0.09),
       );
       logoMask = rawLogoMask.map((row) => [...row]);
 
@@ -386,6 +418,27 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
       }
 
       buildDistanceMap();
+
+      rippleCurrent = new Float32Array(cols * rows);
+      ripplePrevious = new Float32Array(cols * rows);
+      rippleNext = new Float32Array(cols * rows);
+      rippleSources = [];
+      activePulseStartedAt = -1;
+      nextPulseAt = time + 32;
+
+      for (let y = 1; y < rows - 1; y++) {
+        for (let x = 1; x < cols - 1; x++) {
+          if (!rawLogoMask[y]?.[x]) continue;
+
+          const isEdge =
+            !rawLogoMask[y - 1]?.[x] ||
+            !rawLogoMask[y + 1]?.[x] ||
+            !rawLogoMask[y]?.[x - 1] ||
+            !rawLogoMask[y]?.[x + 1];
+
+          if (isEdge) rippleSources.push(y * cols + x);
+        }
+      }
     };
 
     const resize = () => {
@@ -412,13 +465,81 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
       return String.fromCharCode(65 + Math.floor(hash(x - 23, y + 19, seed) * 26));
     };
 
-    const pickQuietGlyph = (x: number, y: number, seed: number) =>
-      hash(x + 31, y - 29, seed) > 0.9 ? "-" : ".";
+    const pickQuietGlyph = (x: number, y: number, seed: number) => {
+      const quietValue = hash(x + 31, y - 29, seed);
+
+      if (quietValue < 0.78) return " ";
+      if (quietValue < 0.95) return ".";
+      if (quietValue < 0.99) return "-";
+      return symbols[Math.floor(hash(x - 13, y + 7, seed) * symbols.length)];
+    };
+
+    const updateRippleField = (waveReach: number) => {
+      if (!useAbstractGlyphs || rippleCurrent.length !== cols * rows || !rippleSources.length) {
+        return;
+      }
+
+      if (time >= nextPulseAt) {
+        activePulseStartedAt = time;
+        nextPulseAt = time + 360 + Math.floor(hash(time, rippleSources.length, 41) * 180);
+      }
+
+      const pulseAge = time - activePulseStartedAt;
+
+      rippleStepAccumulator += pulseSpeed;
+      if (rippleStepAccumulator < 1) return;
+      rippleStepAccumulator -= 1;
+
+      if (activePulseStartedAt >= 0 && pulseAge >= 0 && pulseAge < 26) {
+        const impulse = Math.sin((pulseAge / 26) * Math.PI) * 0.016 * pulsePolarity;
+
+        for (const sourceIndex of rippleSources) {
+          rippleCurrent[sourceIndex] += impulse;
+        }
+      }
+
+      rippleNext.fill(0);
+
+      for (let y = 1; y < rows - 1; y++) {
+        for (let x = 1; x < cols - 1; x++) {
+          const index = y * cols + x;
+          const center = rippleCurrent[index];
+          const laplacian =
+            rippleCurrent[index - 1] +
+            rippleCurrent[index + 1] +
+            rippleCurrent[index - cols] +
+            rippleCurrent[index + cols] -
+            center * 4;
+          const logoDistance = distanceMap[y]?.[x] ?? waveReach;
+          const travel = Math.min(1, logoDistance / waveReach);
+          const speedSquared = 0.055 * (1 - travel * 0.78);
+          const damping = 0.992 - travel * 0.02;
+          const nextValue =
+            (center * 2 - ripplePrevious[index] + laplacian * speedSquared) * damping;
+
+          rippleNext[index] = Math.max(-1.8, Math.min(1.8, nextValue));
+        }
+      }
+
+      const reusableField = ripplePrevious;
+      ripplePrevious = rippleCurrent;
+      rippleCurrent = rippleNext;
+      rippleNext = reusableField;
+    };
 
     const render = () => {
       const backgroundRows: string[] = [];
-      const sharedGlyphSeed = Math.floor(time / 24);
       const waveReach = Math.max(18, Math.hypot(cols, rows) * 0.58);
+      const pondAge = activePulseStartedAt < 0 ? -1 : time - activePulseStartedAt;
+      const pondProgress =
+        pondAge < 0 ? -1 : Math.max(0, Math.min(1, pondAge / 330));
+      const pondRadius =
+        pondProgress < 0
+          ? -1
+          : waveReach * (1 - Math.pow(1 - pondProgress, 1.65));
+      const pondWidth =
+        pondProgress < 0 ? 0 : 0.8 + Math.pow(1 - pondProgress, 1.2) * 2.6;
+      updateRippleField(waveReach);
 
       for (let y = 0; y < rows; y++) {
         let backgroundRow = "";
@@ -429,65 +550,83 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
           const distance = Math.sqrt(dx * dx + dy * dy);
           const logoDistance = distanceMap[y]?.[x] ?? 999;
 
-          if (logoMask[y]?.[x]) {
-            if (useAbstractGlyphs) {
-              backgroundRow += pickAbstractGlyph(x, y, sharedGlyphSeed);
-            } else {
-              const logoPulse = hash(x, y, Math.floor(time / 16));
-              backgroundRow += logoPulse > 0.88 ? "1" : "0";
-            }
+          if (logoMask[y]?.[x] && !useAbstractGlyphs) {
+            const logoPulse = hash(x, y, Math.floor(time / 16));
+            backgroundRow += logoPulse > 0.88 ? "1" : "0";
             continue;
           }
 
-          let ringIsVisible = false;
-          let ringGlyphSeed = 0;
-
           if (useAbstractGlyphs) {
             const travel = Math.min(1, logoDistance / waveReach);
-            const localSpeed = 0.052 - travel * 0.038;
-            const spatialPhase =
-              logoDistance * 0.38 +
-              ((logoDistance * logoDistance) / (2 * waveReach)) * 0.24;
-            const softWarp =
-              (Math.sin(x * 0.075 + time * 0.006) * 1.35 +
-                Math.sin(y * 0.065 - time * 0.005) * 1.05) *
-              (1 - travel * 0.56);
-            const wavePhase = spatialPhase + softWarp - time * localSpeed;
-            const waveCrest = (Math.sin(wavePhase) + 1) / 2;
-            const crestThreshold = 0.5 + travel * 0.3;
-            const staticGate = hash(x, y, Math.round(logoDistance * 2));
-
-            ringIsVisible = waveCrest > crestThreshold && staticGate > 0.08;
-            ringGlyphSeed =
-              sharedGlyphSeed + Math.round(wavePhase / (Math.PI * 2)) + Math.round(distance * 0.08);
-          } else {
-            const warp =
-              Math.sin(x * 0.12 + time * 0.014) * 2.2 +
-              Math.sin(y * 0.09 - time * 0.012) * 1.8;
-            const contourDistance = logoDistance + warp;
-            const contour = Math.sin(contourDistance * 0.46 - time * 0.052);
-            const secondaryContour = Math.sin(contourDistance * 0.21 - time * 0.026);
-            const nearLogo = Math.max(
-              0,
-              1 - logoDistance / Math.max(16, Math.min(cols, rows) * 0.44),
+            const rippleValue = rippleCurrent[y * cols + x] ?? 0;
+            const rippleCrest = Math.max(0, rippleValue);
+            const cellCadence = 72 + Math.floor(hash(x, y, 19) * 42);
+            const fieldSeed = Math.floor(
+              (time + hash(x, y, 7) * cellCadence) / cellCadence,
             );
-            const ringStrength = contour * 0.78 + secondaryContour * 0.22 + nearLogo * 0.18;
-            const ringGate = hash(x, y, Math.floor(time / 6) + Math.round(contourDistance * 3));
+            const visibilityThreshold = 0.002 + travel * 0.0025;
+            const physicalRippleActivity = Math.max(
+              0,
+              Math.min(0.42, (rippleCrest - visibilityThreshold) * 14),
+            );
+            const pondWarp =
+              pondProgress < 0
+                ? 0
+                : (Math.sin(x * 0.052 + time * 0.0024) * 1.7 +
+                    Math.sin(y * 0.069 - time * 0.0018) * 1.25 +
+                    Math.sin((x + y) * 0.027) * 0.7) *
+                  (1 - pondProgress * 0.45);
+            const pondDistance =
+              pondProgress < 0
+                ? 999
+                : Math.abs(logoDistance + pondWarp - pondRadius);
+            const pondActivity =
+              pondProgress < 0
+                ? 0
+                : Math.exp(
+                    -(pondDistance * pondDistance) / (2 * pondWidth * pondWidth),
+                  ) *
+                  (0.38 - pondProgress * 0.12);
+            const rippleActivity = Math.max(
+              physicalRippleActivity,
+              pondActivity,
+            );
+            const logoAlpha = logoAlphaMap[y]?.[x] ?? 0;
+            const edgeInfluence = Math.max(0, 1 - logoDistance / 6);
+            const logoActivity = Math.min(
+              0.92,
+              logoAlpha * 0.88 + (1 - logoAlpha) * edgeInfluence * 0.22,
+            );
+            const activity = Math.max(logoActivity, rippleActivity);
+            const activityGate = hash(x - 9, y + 21, fieldSeed + 37);
 
-            ringIsVisible = ringStrength > 0.56 && ringGate > 0.16;
-            ringGlyphSeed =
-              Math.floor(time / 8) + Math.round(contourDistance * 4) + Math.round(distance);
+            backgroundRow +=
+              activityGate < activity
+                ? pickAbstractGlyph(x, y, fieldSeed)
+                : pickQuietGlyph(x, y, fieldSeed);
+            continue;
           }
 
-          if (ringIsVisible) {
-            if (useAbstractGlyphs) {
-              backgroundRow += pickAbstractGlyph(x, y, ringGlyphSeed);
-            } else {
-              const switcher = hash(x, y, ringGlyphSeed);
-              backgroundRow += switcher > 0.5 ? "1" : "0";
-            }
+          const warp =
+            Math.sin(x * 0.12 + time * 0.014) * 2.2 +
+            Math.sin(y * 0.09 - time * 0.012) * 1.8;
+          const contourDistance = logoDistance + warp;
+          const contour = Math.sin(contourDistance * 0.46 - time * 0.052);
+          const secondaryContour = Math.sin(contourDistance * 0.21 - time * 0.026);
+          const nearLogo = Math.max(
+            0,
+            1 - logoDistance / Math.max(16, Math.min(cols, rows) * 0.44),
+          );
+          const ringStrength = contour * 0.78 + secondaryContour * 0.22 + nearLogo * 0.18;
+          const ringGate = hash(x, y, Math.floor(time / 6) + Math.round(contourDistance * 3));
+
+          if (ringStrength > 0.56 && ringGate > 0.16) {
+            const ringGlyphSeed =
+              Math.floor(time / 8) + Math.round(contourDistance * 4) + Math.round(distance);
+            const switcher = hash(x, y, ringGlyphSeed);
+            backgroundRow += switcher > 0.5 ? "1" : "0";
           } else {
-            backgroundRow += useAbstractGlyphs ? pickQuietGlyph(x, y, 0) : " ";
+            backgroundRow += " ";
           }
         }
 
@@ -495,7 +634,7 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
       }
 
       backgroundField.textContent = backgroundRows.join("\n");
-      time += 1;
+      time += pulseSpeed;
       frameId = requestAnimationFrame(render);
     };
 
@@ -510,7 +649,7 @@ function HeroBinaryFlow01B({ useAbstractGlyphs = false }: { useAbstractGlyphs?: 
       logo.removeEventListener("load", buildLogoMask);
       backgroundField.textContent = "";
     };
-  }, []);
+  }, [logoPlacement, useAbstractGlyphs]);
 
   return (
     <div className={styles.heroBinaryFlow} aria-hidden="true">
@@ -1019,11 +1158,15 @@ function HeroPerspectiveLines03() {
 
 function HeroBackground({ variant }: { variant: HeroBackgroundVariant }) {
   if (variant === "01") {
-    return <HeroBinaryFlow01B useAbstractGlyphs />;
+    return <HeroBinaryFlow01B useAbstractGlyphs logoPlacement="center" />;
   }
 
   if (variant === "01-b") {
     return <HeroBinaryFlow01B />;
+  }
+
+  if (variant === "01-c") {
+    return <HeroBinaryFlow01B useAbstractGlyphs logoPlacement="lower" />;
   }
 
   if (variant === "02") {
@@ -1211,9 +1354,9 @@ export default function MonologVersion() {
         </div>
         <div className={styles.aboutBody}>
           <p className={styles.aboutIntro}>
-            I am Raúl Yslas, a UX and creative design leader with more than 20
-            years across enterprise product, design leadership, advertising,
-            brand, and independent practice.
+            I am Raúl Yslas, a product and creative design leader who helps
+            teams turn complex business, product, and AI challenges into
+            clearer strategies and more useful experiences.
           </p>
 
           <div className={styles.aboutCover} aria-hidden="true">
@@ -1225,13 +1368,13 @@ export default function MonologVersion() {
           </div>
 
           <p className={styles.aboutCopy}>
-            My path runs from global agency work and major brands to product
-            strategy, healthcare, enterprise UX, GenAI, teaching, and hands-on
-            digital delivery. I use human-centered design and design thinking as
-            practical tools: understand reality, align people, prototype early,
-            test what matters, and ship. I can lead multidisciplinary teams and
-            senior stakeholders while still working directly in flows,
-            interaction, visual design, prototypes, and front-end proof.
+            My path runs from music production, global agency work, and
+            co-founding a design and innovation consultancy to product strategy,
+            healthcare, enterprise UX, GenAI, teaching, and hands-on digital
+            delivery. That breadth taught me to use research, strategy, and
+            creativity as connected tools: understand people, frame the right
+            problem, align the room, and move ideas into products teams can
+            test and ship.
           </p>
 
           <div className={styles.signalStrip} aria-label="Experience signals">
@@ -1258,12 +1401,13 @@ export default function MonologVersion() {
         <div className={styles.heroClaim} data-monolog-reveal>
           <div className={styles.claimGlyph} aria-hidden="true" />
           <h1>
-            I lead complex product and AI work from ambiguity to delivery.
+            I turn complex product and AI challenges into clear, trusted
+            experiences teams can ship.
           </h1>
           <p>
-            UX and creative design leadership, grounded in research and made
-            real through hands-on execution. Open to freelance projects and
-            leadership roles.
+            Product design leadership grounded in research, strategy, and
+            creativity—made real through hands-on execution. Open to selected
+            freelance missions and senior product design roles.
           </p>
         </div>
 
@@ -1294,11 +1438,11 @@ export default function MonologVersion() {
         </div>
         <div className={styles.approachStatement} data-monolog-reveal>
           <p>
-            My career began in art direction, advertising, branding, music, and
-            film, then evolved into product strategy, enterprise UX, and AI.
-            That breadth shaped how I lead: connect business ambition, human
-            needs, technology, and craft, then stay close enough to execution to
-            make the direction real.
+            My career began in music, art direction, advertising, and branding.
+            I later co-founded Impactadora, a design and innovation consultancy
+            where research, design thinking, creativity, and business
+            development became one connected practice. That foundation now
+            shapes how I lead product strategy, enterprise UX, and AI work.
           </p>
           <p>
             Inside an organization, I lead design across teams, disciplines,
@@ -1317,7 +1461,7 @@ export default function MonologVersion() {
             <span>
               Raúl Yslas
               <br />
-              UX &amp; Creative Design Lead
+              Product &amp; Creative Design Lead
             </span>
           </div>
         </div>
@@ -1421,8 +1565,9 @@ export default function MonologVersion() {
         <aside className={styles.experienceCard} data-monolog-reveal>
           <img src="/assets/acnur-cover.jpg" alt="" />
           <p>
-            A UX leader shaped by enterprise products, consulting, agencies,
-            classrooms, independent ventures, and hands-on creative production.
+            A product design leader shaped by enterprise products, consulting,
+            agencies, classrooms, independent ventures, and creative work
+            performed across more than 20 countries.
           </p>
         </aside>
 
@@ -1543,7 +1688,7 @@ export default function MonologVersion() {
           <img src="/assets/ignicion-cover.jpg" alt="" />
         </div>
         <div className={styles.ctaInner} data-monolog-reveal>
-          <p>09 / Freelance + leadership roles</p>
+          <p>09 / Selected freelance missions + senior product roles</p>
           <h2>
             <span>Let&apos;s turn</span>
             <span>complex work</span>
@@ -1557,7 +1702,7 @@ export default function MonologVersion() {
       <footer className={styles.footer}>
         <div>
           <strong>Raúl Yslas</strong>
-          <span>UX &amp; Creative Design Lead</span>
+          <span>Product &amp; Creative Design Lead</span>
         </div>
         <nav aria-label="Version links">
           <a href="https://www.linkedin.com/in/raulyslas">LinkedIn</a>
