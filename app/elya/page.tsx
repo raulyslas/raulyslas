@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import styles from "./elya.module.css";
 
 export const metadata: Metadata = {
@@ -334,9 +333,9 @@ export default function ElyaCaseStudy() {
   return (
     <main className={styles.casePage}>
       <header className={styles.caseHeader}>
-        <Link href="/#projects">Raúl Yslas</Link>
+        <a href="/#projects">Raúl Yslas</a>
         <span>Elya / Digital healthcare</span>
-        <Link href="/#projects">Back to work ↙</Link>
+        <a href="/#projects">Back to work ↙</a>
       </header>
 
       <section className={styles.hero}>
@@ -497,9 +496,9 @@ export default function ElyaCaseStudy() {
 
       <footer className={styles.caseFooter}>
         <p>Next project</p>
-        <Link href="/#projects">
+        <a href="/#projects">
           Back to selected work <span>↗</span>
-        </Link>
+        </a>
       </footer>
     </main>
   );
