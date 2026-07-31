@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const title = "Raúl Yslas — Product & Creative Design Lead";
+const title = "Raúl Yslas — Product Design Lead";
 const description =
-  "Product design leadership for complex AI and digital products, connecting research, strategy, creative direction, and hands-on delivery.";
+  "I turn complex problems into products that extend human capabilities.";
 
 export const metadata: Metadata = {
   title,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
         url: "/og-monolog.png",
         width: 1200,
         height: 630,
-        alt: "Raúl Yslas — Product and Creative Design Lead",
+        alt: "Raúl Yslas — Product Design Lead and hands-on builder",
       },
     ],
   },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./monolog.module.css";
 
 const menuItems = [
@@ -8,26 +8,35 @@ const menuItems = [
   { number: "02", label: "Approach", href: "#approach" },
   { number: "03", label: "Work", href: "#work" },
   { number: "04", label: "Services", href: "#services" },
-  { number: "05", label: "Methodology", href: "#process" },
+  { number: "05", label: "Method", href: "#process" },
   { number: "06", label: "Contact", href: "mailto:hola@raulyslas.com" },
 ];
 
 const heroStats = [
   {
-    value: "20+",
-    label: "years connecting product, research, creative direction, brand, and delivery",
+    value: "Spot what matters",
+    label:
+      "I notice the gaps, patterns, and opportunities others miss—then focus the team on the problem worth solving.",
   },
   {
-    value: "Product lead",
-    label: "research, design thinking, product strategy, systems, and team direction",
+    value: "Lead through complexity",
+    label:
+      "I bring experts, product, engineering, and stakeholders around one clear direction without simplifying away what matters.",
   },
   {
-    value: "AI / GenAI",
-    label: "complex products carried from early ambiguity to usable proof",
+    value: "Make the unfamiliar intuitive",
+    label:
+      "I find the right analogy for what people need, turning complex technology into an experience that feels natural to understand and use.",
   },
   {
-    value: "Hands-on",
-    label: "flows, interfaces, prototypes, visual craft, and front-end build",
+    value: "Augment the expert",
+    label:
+      "I shape AI to extend what people can do without taking judgment or control out of their hands.",
+  },
+  {
+    value: "Deliver the outcome",
+    label:
+      "I adapt to the team, constraints, and stage of the work to turn direction into something real, testable, and valuable.",
   },
 ];
 
@@ -35,31 +44,31 @@ const workStories = [
   {
     number: "01/03",
     name: "Sanofi",
-    type: "Enterprise AI / Healthcare",
-    title: "Trust-first AI experiences inside complex healthcare systems.",
-    body: "Design leadership for regulated teams where adoption, governance, usefulness, and confidence need to become one coherent product experience.",
-    proof: "AI-ready",
-    proofText: "Product direction for enterprise healthcare teams moving from ambition to adoption.",
+    type: "Global UX / GenAI / Healthcare",
+    title: "AI that works with healthcare expertise—not around it.",
+    body: "Leading experience design for enterprise healthcare products, where the system can support the work but people remain responsible for what happens next.",
+    proof: "Role",
+    proofText: "Global UX and GenAI design leadership across product direction, interaction, and team alignment.",
     image: "/assets/elya-cover.jpg",
   },
   {
     number: "02/03",
     name: "Iterel",
-    type: "AI venture system / Product build",
-    title: "A product-led operating model for turning ambition into software.",
-    body: "Strategy, brand, interface direction, and AI-assisted production brought into one buildable system for a venture studio context.",
-    proof: "Buildable",
-    proofText: "A venture story, interface system, and working proof shaped as one product language.",
+    type: "Intelligent product / Venture build",
+    title: "Close the gap between thinking and making.",
+    body: "A product system that turns strategy into working proof early, so teams can test decisions in context instead of debating abstractions.",
+    proof: "Move",
+    proofText: "Product direction, experience model, and prototype shaped as one continuous piece of work.",
     image: "/assets/ignicion-cover.jpg",
   },
   {
     number: "03/03",
     name: "Cogniself",
-    type: "AI product / Self-knowledge",
-    title: "From assessment logic to a guided experience people can trust.",
-    body: "Product strategy, experience design, and prototype craft for an AI-guided personal insight product that needs clarity before intelligence.",
-    proof: "Prototype",
-    proofText: "Assessment logic turned into a guided AI experience with clearer trust moments.",
+    type: "Intelligent product / Self-knowledge",
+    title: "Insight without the oracle.",
+    body: "A guided assessment experience that uses AI to help people interpret patterns—not hand them a verdict about who they are.",
+    proof: "Principle",
+    proofText: "The system offers perspective. The person keeps the meaning.",
     image: "/assets/grulani-cover.jpeg",
   },
 ];
@@ -117,128 +126,134 @@ const experienceRows = [
   },
   {
     name: "Independent",
-    detail: "Complex product, brand, and digital delivery",
+    detail: "Product design leadership / intelligent product strategy / working prototypes",
   },
 ];
 
 const principles = [
   {
-    title: "Listen",
-    body: "Read the room, the business pressure, the product logic, and the human signal underneath the brief.",
+    title: "Augment, don’t replace",
+    body: "Help experts do more with what they know—without making them less necessary.",
   },
   {
-    title: "Frame",
-    body: "Turn scattered ambition into a direction leaders, designers, engineers, and users can understand.",
+    title: "Foundation, not feature",
+    body: "AI already shapes the logic of the product. The experience has to be designed from that reality.",
   },
   {
-    title: "Obsess",
-    body: "Push hierarchy, behavior, language, interface rhythm, and visual craft until the work earns trust.",
+    title: "Context over generation",
+    body: "What the product understands about the work often matters more than what it can produce.",
   },
   {
-    title: "Build",
-    body: "Stay close enough to implementation to make ideas testable, not just presentable.",
+    title: "Experience earns the idea",
+    body: "The interaction should fit the work, not force every capability into the same chat box.",
   },
 ];
 
-const brandMarks = [
-  { name: "Coca-Cola", src: "/assets/brand-logos/coca-cola.svg" },
-  { name: "United Nations", src: "/assets/brand-logos/united-nations.svg" },
-  { name: "Audi", src: "/assets/brand-logos/audi.svg" },
-  { name: "Starbucks", src: "/assets/brand-logos/starbucks.svg" },
-  { name: "WWF", src: "/assets/brand-logos/wwf.svg" },
-  { name: "Uber", src: "/assets/brand-logos/uber.svg" },
+type BrandMark = {
+  name: string;
+  src: string;
+  size?: "compact" | "small";
+};
+
+const brandMarks: BrandMark[] = [
   { name: "Airbnb", src: "/assets/brand-logos/airbnb.svg" },
   { name: "American Express", src: "/assets/brand-logos/american-express.svg" },
-  { name: "Sony", src: "/assets/brand-logos/sony.svg" },
-  { name: "Paramount", src: "/assets/brand-logos/paramount.svg" },
+  { name: "Audi", src: "/assets/brand-logos/audi.svg" },
   { name: "Burger King", src: "/assets/brand-logos/burger-king.svg" },
+  {
+    name: "Chevrolet",
+    src: "/assets/brand-logos/chevrolet.png",
+    size: "compact",
+  },
+  { name: "Coca-Cola", src: "/assets/brand-logos/coca-cola.svg" },
   { name: "Nike", src: "/assets/brand-logos/nike.svg" },
+  { name: "Paramount", src: "/assets/brand-logos/paramount.svg" },
+  {
+    name: "Procter & Gamble",
+    src: "/assets/brand-logos/procter-and-gamble.png",
+    size: "small",
+  },
+  {
+    name: "Sanofi",
+    src: "/assets/brand-logos/sanofi.svg",
+    size: "compact",
+  },
+  { name: "Sony", src: "/assets/brand-logos/sony.svg" },
+  { name: "Starbucks", src: "/assets/brand-logos/starbucks.svg" },
+  { name: "Uber", src: "/assets/brand-logos/uber.svg" },
+  { name: "United Nations", src: "/assets/brand-logos/united-nations.svg" },
+  { name: "WWF", src: "/assets/brand-logos/wwf.svg" },
 ];
 
 const problemRows = [
   {
-    label: "Connect",
-    text: "Bring business, product, design, research, engineering, and AI into one direction a team can act on.",
+    label: "Beyond generation",
+    text: "The value is not only what AI can create. It is what the product can understand about the work, the person, and the moment.",
   },
   {
-    label: "Ground",
-    text: "Use research, design thinking, systems thinking, and testing to make decisions around people rather than assumptions.",
+    label: "Context",
+    text: "Use what the system knows to make the experience more relevant, more precise, and less dependent on instructions.",
   },
   {
-    label: "Deliver",
-    text: "Stay close to craft and implementation until the direction exists as a usable, buildable product.",
+    label: "Native experience",
+    text: "Design the interaction around the task and the intelligence—not around the first patterns the industry happened to inherit.",
   },
 ];
 
 const services = [
   {
     number: "01",
-    title: "Product Strategy",
-    body: "Clarify the product logic, user value, decision path, AI opportunity, and strategic story before the team makes screens.",
+    title: "Find the context",
+    body: "Define what the product can understand, which signals matter, and how that awareness can improve the work.",
   },
   {
     number: "02",
-    title: "Visual Identity",
-    body: "Shape a visual system that gives the product credibility, presence, and a recognizable point of view.",
+    title: "Break the pattern",
+    body: "Move beyond the default chatbot and shape an interaction native to the product, the task, and the people using it.",
   },
   {
     number: "03",
-    title: "Website Strategy",
-    body: "Turn the product, offer, proof, and positioning into a homepage or narrative system that can convert senior audiences.",
-  },
-  {
-    number: "04",
-    title: "Interface Design",
-    body: "Design flows, IA, interaction patterns, product copy, and moments of trust for complex digital products.",
-  },
-  {
-    number: "05",
-    title: "Prototype Development",
-    body: "Build functional proof with front-end craft, AI-assisted workflows, and enough real behavior to validate direction.",
-  },
-  {
-    number: "06",
-    title: "AI Interaction Direction",
-    body: "Define where AI belongs, how it behaves, what it should explain, and how the user keeps control.",
+    title: "Elevate the experience",
+    body: "Turn an ambitious capability into a product experience with the same clarity, confidence, and quality as the idea behind it.",
   },
 ];
 
 const process = [
   {
     number: "01",
-    title: "Understand the system",
-    body: "Read the organization and the user reality together: people, evidence, constraints, product maturity, business pressure, and what can actually move.",
+    title: "Map the context",
+    body: "Understand the work, the user’s expertise, the available signals, and what the system can genuinely know.",
   },
   {
     number: "02",
-    title: "Align the direction",
-    body: "Frame the right problem and use the appropriate mix of research, design thinking, facilitation, strategy, and systems work to create shared direction.",
+    title: "Define the relationship",
+    body: "Decide what the system should handle, reveal, and explain—and where human judgment stays decisive.",
   },
   {
     number: "03",
-    title: "Make, test, deliver",
-    body: "Turn direction into flows, interfaces, prototypes, tests, systems, and build-ready details, staying hands-on until the team can ship.",
+    title: "Design the native experience",
+    body: "Prototype the real behavior early and find the interaction this specific product deserves.",
   },
 ];
 
 const methodologyStatement =
-  "Design thinking is a foundation, not a ceremony. I combine research, systems thinking, facilitation, prototyping, testing, and creative craft, adapting the process to the organization’s maturity and constraints so the team can move and the work can ship.";
+  "The model is only one material. The product is how context, behavior, interface, data, and human judgment work together. I make those relationships tangible early, so experts can react to the real experience and teams can build from something more useful than a prompt-box assumption.";
 
 const faqs = [
   {
+    question: "What do you do, exactly?",
+    answer:
+      "I lead product design where intelligence changes how work gets done or decisions get made. I define its role, shape how people interact with it, and turn that direction into something teams can test and build.",
+  },
+  {
+    question: "Do you lead or make?",
+    answer:
+      "Both, for a reason. I set the direction and align the team, then stay close to the critical flows and prototypes. Making is how I expose assumptions early—not an attempt to be every design discipline.",
+  },
+  {
     question: "What kind of opportunity are you open to?",
     answer:
-      "For companies, I am interested in design leadership roles where UX, product, technology, and creative craft need to work as one. For freelance, I take on complex product and AI engagements where I can own both direction and delivery.",
-  },
-  {
-    question: "Are you a design leader or a hands-on designer?",
-    answer:
-      "Both. I lead teams, stakeholders, direction, and quality, while staying close to research, flows, interaction, copy, visual systems, prototypes, and front-end proof.",
-  },
-  {
-    question: "Where does AI fit in your work?",
-    answer:
-      "AI is product material, not decoration. I help teams define where it belongs, how people interact with it, how trust and control work, and how the concept becomes a usable product.",
+      "Senior product design and design leadership roles, plus selected freelance engagements where the hard part is defining how an intelligent product should work for people.",
   },
 ];
 
@@ -254,10 +269,21 @@ function HeroBinaryFlow01B({
   logoPlacement?: "center" | "lower";
 }) {
   const backgroundRef = useRef<HTMLDivElement>(null);
+  const energyLayerRef = useRef<HTMLDivElement>(null);
+  const accentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const backgroundField = backgroundRef.current;
-    if (!backgroundField) return;
+    const energyLayer = energyLayerRef.current;
+    const accentField = accentRef.current;
+    const flow = backgroundField?.parentElement;
+    if (
+      !backgroundField ||
+      !energyLayer ||
+      !accentField ||
+      !flow
+    )
+      return;
 
     let cols = 0;
     let rows = 0;
@@ -275,6 +301,15 @@ function HeroBinaryFlow01B({
     let activePulseStartedAt = -1;
     let nextPulseAt = 18;
     let pulsePolarity = 1;
+    let accentCycle = -1;
+    let activeAccents: { index: number; character: string }[] = [];
+    let characterEnergy = new Float32Array(0);
+    let currentRows: string[] = [];
+    let cellWidth = 8;
+    let cellHeight = 10;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let lastPointerAt = 0;
     const pulseSpeed = 0.5;
 
     const logo = new Image();
@@ -317,6 +352,7 @@ function HeroBinaryFlow01B({
       rippleNext = new Float32Array(cols * rows);
       rippleStepAccumulator = 0;
       rippleSources = [];
+      characterEnergy = new Float32Array(cols * rows);
     };
 
     const buildDistanceMap = () => {
@@ -423,6 +459,7 @@ function HeroBinaryFlow01B({
       ripplePrevious = new Float32Array(cols * rows);
       rippleNext = new Float32Array(cols * rows);
       rippleSources = [];
+      characterEnergy = new Float32Array(cols * rows);
       activePulseStartedAt = -1;
       nextPulseAt = time + 32;
 
@@ -444,6 +481,8 @@ function HeroBinaryFlow01B({
     const resize = () => {
       const cell = measureCell();
 
+      cellWidth = cell.width;
+      cellHeight = cell.height;
       cols = Math.max(72, Math.min(280, Math.ceil(window.innerWidth / cell.width) + 18));
       rows = Math.max(48, Math.min(160, Math.ceil(window.innerHeight / cell.height) + 14));
       buildLogoMask();
@@ -633,27 +672,207 @@ function HeroBinaryFlow01B({
         backgroundRows.push(backgroundRow);
       }
 
-      backgroundField.textContent = backgroundRows.join("\n");
+      const renderedBackground = backgroundRows.join("\n");
+      currentRows = backgroundRows;
+      backgroundField.textContent = renderedBackground;
+      const backgroundBounds = backgroundField.getBoundingClientRect();
+      energyLayer.style.height = `${backgroundBounds.height}px`;
+      energyLayer.style.width = `${backgroundBounds.width}px`;
+
+      const energizedCharacters = document.createDocumentFragment();
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const index = y * cols + x;
+          const energy = characterEnergy[index] * 0.945;
+          characterEnergy[index] = energy < 0.008 ? 0 : energy;
+          const character = currentRows[y]?.[x];
+          if (!character || character === " " || energy < 0.008) continue;
+
+          const energizedCharacter = document.createElement("span");
+          energizedCharacter.textContent = character;
+          energizedCharacter.style.left = `${x * cellWidth}px`;
+          energizedCharacter.style.opacity = `${Math.min(
+            1,
+            energy * 1.15,
+          )}`;
+          energizedCharacter.style.top = `${y * cellHeight}px`;
+          energizedCharacters.appendChild(energizedCharacter);
+        }
+      }
+      energyLayer.replaceChildren(energizedCharacters);
+
+      const nextAccentCycle = Math.floor(time / 48);
+      if (nextAccentCycle !== accentCycle) {
+        accentCycle = nextAccentCycle;
+        const candidates: { index: number; character: string }[] = [];
+
+        backgroundRows.forEach((row, y) => {
+          Array.from(row).forEach((character, x) => {
+            if (character !== " ") {
+              candidates.push({ index: y * cols + x, character });
+            }
+          });
+        });
+
+        const accentCount = Math.min(
+          candidates.length,
+          8 + Math.floor(hash(accentCycle, cols, rows) * 13),
+        );
+        activeAccents = [];
+
+        for (let accentIndex = 0; accentIndex < accentCount; accentIndex++) {
+          const available = candidates.filter(
+            (candidate) =>
+              !activeAccents.some((accent) => accent.index === candidate.index),
+          );
+          if (!available.length) break;
+
+          const pick = Math.floor(
+            hash(accentCycle + accentIndex * 29, rows, cols + accentIndex) *
+              available.length,
+          );
+          activeAccents.push(available[pick]);
+        }
+      }
+
+      const accentRows = Array.from({ length: rows }, () =>
+        Array(cols).fill(" "),
+      );
+      activeAccents.forEach(({ index, character }) => {
+        const y = Math.floor(index / cols);
+        const x = index % cols;
+        if (accentRows[y]?.[x] !== undefined) accentRows[y][x] = character;
+      });
+      accentField.textContent = accentRows
+        .map((row) => row.join(""))
+        .join("\n");
+
       time += pulseSpeed;
       frameId = requestAnimationFrame(render);
     };
 
+    const updateCursorInfluence = (event: PointerEvent) => {
+      const flowBounds = flow.getBoundingClientRect();
+      const isInside =
+        event.clientX >= flowBounds.left &&
+        event.clientX <= flowBounds.right &&
+        event.clientY >= flowBounds.top &&
+        event.clientY <= flowBounds.bottom;
+
+      const now = performance.now();
+      const elapsed = Math.max(8, now - lastPointerAt);
+      const previousPointerX = lastPointerX;
+      const previousPointerY = lastPointerY;
+      const distance =
+        lastPointerAt === 0
+          ? 0
+          : Math.hypot(
+              event.clientX - lastPointerX,
+              event.clientY - lastPointerY,
+            );
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      lastPointerAt = now;
+
+      if (!isInside || !characterEnergy.length || distance < 0.3) return;
+
+      const fieldBounds = backgroundField.getBoundingClientRect();
+      const gridX = (event.clientX - fieldBounds.left) / cellWidth;
+      const gridY = (event.clientY - fieldBounds.top) / cellHeight;
+      const previousGridX =
+        (previousPointerX - fieldBounds.left) / cellWidth;
+      const previousGridY =
+        (previousPointerY - fieldBounds.top) / cellHeight;
+      const speed = Math.min(1, (distance / elapsed) * 7);
+      const strokeWidth = 1.4 + speed * 2.4;
+      const intensity = 0.24 + speed * 0.76;
+      const segmentX = gridX - previousGridX;
+      const segmentY = gridY - previousGridY;
+      const segmentLengthSquared =
+        segmentX * segmentX + segmentY * segmentY;
+      const minX = Math.max(
+        0,
+        Math.floor(Math.min(previousGridX, gridX) - strokeWidth),
+      );
+      const maxX = Math.min(
+        cols - 1,
+        Math.ceil(Math.max(previousGridX, gridX) + strokeWidth),
+      );
+      const minY = Math.max(
+        0,
+        Math.floor(Math.min(previousGridY, gridY) - strokeWidth),
+      );
+      const maxY = Math.min(
+        rows - 1,
+        Math.ceil(Math.max(previousGridY, gridY) + strokeWidth),
+      );
+
+      for (let y = minY; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          const projection =
+            segmentLengthSquared > 0
+              ? Math.max(
+                  0,
+                  Math.min(
+                    1,
+                    ((x - previousGridX) * segmentX +
+                      (y - previousGridY) * segmentY) /
+                      segmentLengthSquared,
+                  ),
+                )
+              : 1;
+          const closestX = previousGridX + segmentX * projection;
+          const closestY = previousGridY + segmentY * projection;
+          const normalizedDistance =
+            Math.hypot(x - closestX, y - closestY) / strokeWidth;
+          if (normalizedDistance > 1) continue;
+
+          const crossSection =
+            normalizedDistance <= 0.34
+              ? 1
+              : Math.pow((1 - normalizedDistance) / 0.66, 3.4);
+          const energy =
+            intensity * crossSection;
+          const index = y * cols + x;
+          characterEnergy[index] = Math.min(
+            1,
+            characterEnergy[index] + energy,
+          );
+        }
+      }
+    };
+
     logo.addEventListener("load", buildLogoMask);
     window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", updateCursorInfluence, {
+      passive: true,
+    });
     resize();
     frameId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(frameId);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", updateCursorInfluence);
       logo.removeEventListener("load", buildLogoMask);
       backgroundField.textContent = "";
+      energyLayer.replaceChildren();
+      accentField.textContent = "";
     };
   }, [logoPlacement, useAbstractGlyphs]);
 
   return (
     <div className={styles.heroBinaryFlow} aria-hidden="true">
       <div ref={backgroundRef} className={`${styles.heroBinaryField} ${styles.heroBinaryBackground}`} />
+      <div
+        ref={energyLayerRef}
+        className={`${styles.heroBinaryField} ${styles.heroBinaryEnergy}`}
+      />
+      <div
+        ref={accentRef}
+        className={`${styles.heroBinaryField} ${styles.heroBinaryAccent}`}
+      />
     </div>
   );
 }
@@ -1176,6 +1395,308 @@ function HeroBackground({ variant }: { variant: HeroBackgroundVariant }) {
   return <HeroPerspectiveLines03 />;
 }
 
+function ScrollHighlightText({
+  text,
+  className,
+}: {
+  text: string;
+  className?: string;
+}) {
+  const paragraphRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const paragraph = paragraphRef.current;
+    if (!paragraph) return;
+
+    const characters = Array.from(
+      paragraph.querySelectorAll<HTMLElement>("[data-scroll-char]"),
+    );
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+
+      if (reducedMotion.matches) {
+        characters.forEach((character) =>
+          character.style.setProperty("--scroll-character-opacity", "1"),
+        );
+        return;
+      }
+
+      const bounds = paragraph.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const revealStart = viewportHeight * 0.92;
+      const revealEnd = viewportHeight * 0.02;
+      const progress = Math.min(
+        1,
+        Math.max(0, (revealStart - bounds.top) / (revealStart - revealEnd)),
+      );
+      const diagonalWeight = 0.38;
+      const diagonalRange =
+        bounds.height + Math.max(bounds.width, 1) * diagonalWeight;
+
+      characters.forEach((character) => {
+        const characterBounds = character.getBoundingClientRect();
+        const horizontalPosition = characterBounds.left - bounds.left;
+        const verticalPosition = characterBounds.top - bounds.top;
+        const characterStart =
+          (verticalPosition + horizontalPosition * diagonalWeight) /
+          diagonalRange;
+        const localProgress = Math.min(
+          1,
+          Math.max(0, (progress - characterStart) / 0.18),
+        );
+        const opacity = 0.2 + localProgress * 0.8;
+        character.style.setProperty(
+          "--scroll-character-opacity",
+          opacity.toFixed(3),
+        );
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    reducedMotion.addEventListener("change", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      reducedMotion.removeEventListener("change", scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [text]);
+
+  return (
+    <p
+      ref={paragraphRef}
+      className={className}
+      aria-label={text}
+      data-scroll-highlight
+    >
+      <span aria-hidden="true">
+        {text.split(" ").map((word, wordIndex, words) => (
+          <span key={`${word}-${wordIndex}`}>
+            <span className={styles.scrollHighlightWord}>
+              {Array.from(word).map((character, characterIndex) => (
+                <span
+                  className={styles.scrollHighlightCharacter}
+                  data-scroll-char
+                  key={`${character}-${characterIndex}`}
+                >
+                  {character}
+                </span>
+              ))}
+            </span>
+            {wordIndex < words.length - 1 ? " " : null}
+          </span>
+        ))}
+      </span>
+    </p>
+  );
+}
+
+function TyperWord({
+  delay,
+  word,
+}: {
+  delay: number;
+  word: string;
+}) {
+  const characters = Array.from(word);
+  const [characterStates, setCharacterStates] = useState<string[]>(() =>
+    characters.map(() => "headlineCharInit"),
+  );
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCharacterStates(characters.map(() => ""));
+      return;
+    }
+
+    const framesPerSecond = 20;
+    const cycleLength = 0.5;
+    const totalFrames = framesPerSecond * (1 + characters.length * 0.01);
+    const denominator = totalFrames - totalFrames * cycleLength;
+    const divisor = Math.max(characters.length - 1, 1);
+    let frame = 0;
+    let intervalId: number | undefined;
+
+    const update = () => {
+      const head = frame / denominator;
+
+      setCharacterStates(
+        characters.map((_, characterIndex) => {
+          const characterProgress = characterIndex / divisor;
+          const threshold = characterProgress * 0.75;
+          const steppedProgress =
+            Math.round(Math.max(0, Math.min(1, head - threshold)) * 10) / 10;
+
+          if (steppedProgress <= 0) return "headlineCharInit";
+          if (steppedProgress >= 1) return "";
+          return "headlineCharAccent";
+        }),
+      );
+    };
+
+    const timeoutId = window.setTimeout(() => {
+      update();
+      intervalId = window.setInterval(() => {
+        frame += 1;
+        update();
+
+        if (frame >= totalFrames) {
+          if (intervalId !== undefined) window.clearInterval(intervalId);
+          setCharacterStates(characters.map(() => ""));
+        }
+      }, 1000 / framesPerSecond);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (intervalId !== undefined) window.clearInterval(intervalId);
+    };
+  }, [characters.length, delay]);
+
+  return (
+    <span className={styles.headlineTyperWord}>
+      {characters.map((character, index) => (
+        <span
+          className={`${styles.headlineTyperChar} ${
+            characterStates[index]
+              ? styles[
+                  characterStates[index] as keyof typeof styles
+                ]
+              : ""
+          }`}
+          key={`${character}-${index}`}
+        >
+          {character}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function HeadlineBlockReveal({ lines }: { lines: string[] }) {
+  let wordIndex = 0;
+  const label = lines.join(" ");
+
+  return (
+    <h1 aria-label={label}>
+      <span aria-hidden="true">
+        {lines.map((line) => (
+          <span className={styles.headlineRevealLine} key={line}>
+            {line.split(" ").map((word) => {
+              const delay = 150 + wordIndex * 150;
+              wordIndex += 1;
+
+              return (
+                <span
+                  className={styles.headlineRevealWord}
+                  key={`${word}-${wordIndex}`}
+                >
+                  <TyperWord
+                    delay={delay}
+                    word={word}
+                  />
+                </span>
+              );
+            })}
+          </span>
+        ))}
+      </span>
+    </h1>
+  );
+}
+
+function MaskedLineReveal({ text }: { text: string }) {
+  const paragraphRef = useRef<HTMLParagraphElement>(null);
+  const words = text.split(" ");
+  const [lineIndices, setLineIndices] = useState<number[]>(() =>
+    words.map(() => 0),
+  );
+  const [ready, setReady] = useState(false);
+
+  useLayoutEffect(() => {
+    const paragraph = paragraphRef.current;
+    if (!paragraph) return;
+
+    let animationFrame = 0;
+
+    const measureLines = () => {
+      const wordElements = Array.from(
+        paragraph.querySelectorAll<HTMLElement>("[data-reveal-word]"),
+      );
+      const lineTops: number[] = [];
+      const nextLineIndices = wordElements.map((wordElement) => {
+        const top = Math.round(wordElement.offsetTop);
+        let lineIndex = lineTops.findIndex(
+          (lineTop) => Math.abs(lineTop - top) <= 2,
+        );
+
+        if (lineIndex === -1) {
+          lineTops.push(top);
+          lineIndex = lineTops.length - 1;
+        }
+
+        return lineIndex;
+      });
+
+      setLineIndices(nextLineIndices);
+      setReady(true);
+    };
+
+    const scheduleMeasure = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(measureLines);
+    };
+
+    scheduleMeasure();
+    document.fonts?.ready.then(scheduleMeasure);
+
+    const resizeObserver = new ResizeObserver(scheduleMeasure);
+    resizeObserver.observe(paragraph);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+    };
+  }, [text]);
+
+  return (
+    <p
+      aria-label={text}
+      className={`${styles.heroIntroduction} ${
+        ready ? styles.heroIntroductionReady : ""
+      }`}
+      ref={paragraphRef}
+    >
+      <span aria-hidden="true">
+        {words.map((word, index) => (
+          <span className={styles.heroRevealWord} data-reveal-word key={`${word}-${index}`}>
+            <span
+              className={styles.heroRevealWordInner}
+              style={{
+                animationDelay: `${2600 + lineIndices[index] * 30}ms`,
+              }}
+            >
+              {word}
+            </span>
+          </span>
+        ))}
+      </span>
+    </p>
+  );
+}
+
 export default function MonologVersion() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1264,7 +1785,7 @@ export default function MonologVersion() {
             Services
           </a>
           <a href="#process" onClick={closeOverlays}>
-            Methodology
+            Method
           </a>
         </nav>
 
@@ -1328,7 +1849,7 @@ export default function MonologVersion() {
                 <img src="/assets/ignicion-cover.jpg" alt="" />
               </div>
               <p>Current focus</p>
-              <h2>UX leadership for complex product and AI work, from direction to delivery.</h2>
+              <h2>AI products that augment human expertise.</h2>
               <a href="#work">See selected work</a>
             </aside>
           </div>
@@ -1354,9 +1875,7 @@ export default function MonologVersion() {
         </div>
         <div className={styles.aboutBody}>
           <p className={styles.aboutIntro}>
-            I am Raúl Yslas, a product and creative design leader who helps
-            teams turn complex business, product, and AI challenges into
-            clearer strategies and more useful experiences.
+            The path was broad. The point is not.
           </p>
 
           <div className={styles.aboutCover} aria-hidden="true">
@@ -1368,13 +1887,12 @@ export default function MonologVersion() {
           </div>
 
           <p className={styles.aboutCopy}>
-            My path runs from music production, global agency work, and
-            co-founding a design and innovation consultancy to product strategy,
-            healthcare, enterprise UX, GenAI, teaching, and hands-on digital
-            delivery. That breadth taught me to use research, strategy, and
-            creativity as connected tools: understand people, frame the right
-            problem, align the room, and move ideas into products teams can
-            test and ship.
+            I’m Raúl Yslas, a Product Design Lead with 20+ years across
+            research, strategy, creative direction, and hands-on delivery. That
+            range is not a menu of services. It is how I see the whole problem,
+            find the part that matters, and lead a team toward one clear answer.
+            Today I shape AI products that extend what people can do without
+            reducing the value of what they know.
           </p>
 
           <div className={styles.signalStrip} aria-label="Experience signals">
@@ -1398,72 +1916,20 @@ export default function MonologVersion() {
         <HeroBackground variant={HERO_BACKGROUND_VARIANT} />
         <div className={styles.texture} aria-hidden="true" />
 
-        <div className={styles.heroClaim} data-monolog-reveal>
-          <div className={styles.claimGlyph} aria-hidden="true" />
-          <h1>
-            I turn complex product and AI challenges into clear, trusted
-            experiences teams can ship.
-          </h1>
-          <p>
-            Product design leadership grounded in research, strategy, and
-            creativity—made real through hands-on execution. Open to selected
-            freelance missions and senior product design roles.
-          </p>
-        </div>
-
-        <div className={styles.heroStats}>
-          {heroStats.map((stat) => (
-            <article key={stat.value} data-monolog-reveal>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </article>
-          ))}
+        <div className={styles.heroClaim}>
+          <HeadlineBlockReveal
+            lines={[
+              "I turn complex problems into products",
+              "that extend human capabilities.",
+            ]}
+          />
+          <MaskedLineReveal text="I’m a Product Design Lead, creative thinker, and hands-on builder with 20+ years across research, strategy, design, and execution. I help teams understand what matters, give complex ideas a form people can work with, and stay close enough to the making to reach a real outcome. Today, that often includes helping teams understand what AI genuinely enables." />
         </div>
       </section>
 
       <section className={styles.approachHome} id="approach" data-nav-tone="dark">
-        <div className={styles.approachLogoGhost} aria-hidden="true">
-          <img src="/assets/ryy-signature.svg" alt="" />
-        </div>
-        <div className={styles.approachRail} data-monolog-reveal>
-          <div className={styles.approachControl}>
-            <span>←</span>
-            <span>→</span>
-            <span>02 / 02</span>
-          </div>
-          <div>
-            <strong>20+</strong>
-            <p>Years connecting UX, creative leadership, strategy, and delivery.</p>
-          </div>
-        </div>
-        <div className={styles.approachStatement} data-monolog-reveal>
-          <p>
-            My career began in music, art direction, advertising, and branding.
-            I later co-founded Impactadora, a design and innovation consultancy
-            where research, design thinking, creativity, and business
-            development became one connected practice. That foundation now
-            shapes how I lead product strategy, enterprise UX, and AI work.
-          </p>
-          <p>
-            Inside an organization, I lead design across teams, disciplines,
-            and senior stakeholders. As an independent partner, I can carry a
-            complex project from framing and research through interaction
-            design, prototyping, and delivery.
-          </p>
-          <p className={styles.approachSupporting}>
-            Ambitious teams deserve product experiences as powerful as what
-            they are building. When the intelligence, technology, and vision
-            are present but the experience does not make them clear, I help
-            close that gap.
-          </p>
-          <div className={styles.approachSignature}>
-            <img src="/assets/ryy-signature.svg" alt="" />
-            <span>
-              Raúl Yslas
-              <br />
-              Product &amp; Creative Design Lead
-            </span>
-          </div>
+        <div className={styles.approachStatement}>
+          <ScrollHighlightText text="I look beneath the surface for the insight that can move the work forward—an overlooked constraint, a questionable assumption, or an opportunity not yet explored. Then I turn that insight into a clear path towards a product people can use." />
         </div>
       </section>
 
@@ -1484,7 +1950,18 @@ export default function MonologVersion() {
               key={brand.name}
               data-monolog-reveal
             >
-              <img src={brand.src} alt={`${brand.name} logo`} loading="lazy" />
+              <img
+                className={
+                  brand.size === "small"
+                    ? styles.brandMarkSmall
+                    : brand.size === "compact"
+                      ? styles.brandMarkCompact
+                      : undefined
+                }
+                src={brand.src}
+                alt={`${brand.name} logo`}
+                loading="lazy"
+              />
               <span>{brand.name}</span>
             </article>
           ))}
@@ -1530,6 +2007,27 @@ export default function MonologVersion() {
       </section>
 
       <section
+        className={styles.strengthsHome}
+        aria-labelledby="strengths-title"
+        data-nav-tone="light"
+      >
+        <div className={styles.strengthsHeader} data-monolog-reveal>
+          <p>What I bring</p>
+          <h2 id="strengths-title">
+            A broad practice, focused on moving difficult work forward.
+          </h2>
+        </div>
+        <div className={styles.strengthsGrid}>
+          {heroStats.map((stat) => (
+            <article key={stat.value} data-monolog-reveal>
+              <strong>{stat.value}</strong>
+              <p>{stat.label}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
         className={styles.experienceHome}
         aria-label="Previous experiences"
         data-nav-tone="dark"
@@ -1565,9 +2063,10 @@ export default function MonologVersion() {
         <aside className={styles.experienceCard} data-monolog-reveal>
           <img src="/assets/acnur-cover.jpg" alt="" />
           <p>
-            A product design leader shaped by enterprise products, consulting,
-            agencies, classrooms, independent ventures, and creative work
-            performed across more than 20 countries.
+            Research taught me to find the real problem. Creative direction
+            taught me to make an idea clear. Building a consultancy taught me
+            to connect user value with business reality. Music taught me
+            discipline, audience, and the importance of finishing the work.
           </p>
         </aside>
 
@@ -1579,7 +2078,7 @@ export default function MonologVersion() {
       <section className={styles.problemHome} id="about" data-nav-tone="dark">
         <div className={styles.problemLead} data-monolog-reveal>
           <p>05 / Where I add value</p>
-          <h2>Complex work needs a leader who can connect the room and still make the work.</h2>
+          <h2>AI is not a chatbot. Stop designing it like one.</h2>
         </div>
         <div className={styles.problemRows}>
           {problemRows.map((row) => (
@@ -1610,13 +2109,12 @@ export default function MonologVersion() {
           <div className={styles.gapCenter} data-monolog-reveal>
             <h2>
               <span>I lead</span>
-              <span>and I make</span>
+              <span>by making</span>
             </h2>
             <p>
-              I can operate at the level of vision, stakeholders, teams, and
-              systems, then move into flows, interfaces, prototypes, and
-              working proof. That continuity is how complex work reaches
-              delivery without losing its intent.
+              When the behavior is new, slides are not enough. I use prototypes
+              to turn assumptions into something experts can challenge, teams
+              can build, and leaders can stand behind.
             </p>
           </div>
         </div>
@@ -1625,7 +2123,7 @@ export default function MonologVersion() {
       <section className={styles.servicesHome} id="services" data-nav-tone="dark">
         <div className={styles.sectionHeader} data-monolog-reveal>
           <p>06 / Services</p>
-          <h2>What I can lead, shape, and deliver.</h2>
+          <h2>A powerful idea deserves more than a prompt box.</h2>
         </div>
 
         <div className={styles.serviceRows}>
@@ -1641,12 +2139,12 @@ export default function MonologVersion() {
 
       <section className={styles.processHome} id="process" data-nav-tone="light">
         <div className={styles.sectionHeader} data-monolog-reveal>
-          <p>07 / Methodology</p>
-          <h2>Design thinking grounded in organizational reality.</h2>
+          <p>07 / Method</p>
+          <h2>Start with what the system knows—and what the person knows.</h2>
         </div>
 
         <div className={styles.methodologyLead} data-monolog-reveal>
-          <span>Adapt and deliver</span>
+          <span>Design the relationship</span>
           <p>{methodologyStatement}</p>
         </div>
 
@@ -1668,7 +2166,7 @@ export default function MonologVersion() {
       >
         <div className={styles.faqHeader} data-monolog-reveal>
           <p>08 / FAQ</p>
-          <h2>Useful before we talk.</h2>
+          <h2>The short version.</h2>
         </div>
         <div className={styles.faqList}>
           {faqs.map((faq, index) => (
@@ -1688,21 +2186,21 @@ export default function MonologVersion() {
           <img src="/assets/ignicion-cover.jpg" alt="" />
         </div>
         <div className={styles.ctaInner} data-monolog-reveal>
-          <p>09 / Selected freelance missions + senior product roles</p>
+          <p>09 / Senior roles + selected freelance engagements</p>
           <h2>
-            <span>Let&apos;s turn</span>
-            <span>complex work</span>
-            <span>into</span>
-            <span>delivery</span>
+            <span>Bring me</span>
+            <span>the product</span>
+            <span>where judgment</span>
+            <span>matters</span>
           </h2>
-          <a href="mailto:hola@raulyslas.com">hola@raulyslas.com</a>
+          <a href="mailto:hola@raulyslas.com">Tell me what you&apos;re building ↗</a>
         </div>
       </section>
 
       <footer className={styles.footer}>
         <div>
           <strong>Raúl Yslas</strong>
-          <span>Product &amp; Creative Design Lead</span>
+          <span>Product Design Lead / Intelligent products</span>
         </div>
         <nav aria-label="Version links">
           <a href="https://www.linkedin.com/in/raulyslas">LinkedIn</a>

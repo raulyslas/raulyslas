@@ -71,16 +71,51 @@ test("server-renders the Monolog portfolio direction", async () => {
   const html = await response.text();
   assert.match(
     html,
-    /<title>Raúl Yslas — Product &amp; Creative Design Lead<\/title>/i,
+    /<title>Raúl Yslas — Product Design Lead<\/title>/i,
   );
   assert.match(
     html,
-    /I turn complex product and AI challenges into clear, trusted experiences teams can ship\./,
+    /aria-label="I turn complex problems into products that extend human capabilities\."/,
+  );
+  assert.match(
+    html,
+    /I’m a Product Design Lead, creative thinker, and hands-on builder/,
+  );
+  assert.match(html, /what AI genuinely enables/);
+  assert.doesNotMatch(
+    html,
+    /AI is becoming the foundation of digital products/,
+  );
+  assert.match(html, /Spot what matters/);
+  assert.match(html, /Lead through complexity/);
+  assert.match(html, /Make the unfamiliar intuitive/);
+  assert.match(html, /Augment the expert/);
+  assert.match(html, /Deliver the outcome/);
+  assert.match(html, /I look beneath the surface for the insight/);
+  assert.match(html, /an opportunity not yet explored/);
+  assert.match(html, /a clear path towards a product people can use/);
+  assert.doesNotMatch(
+    html,
+    /becoming part of the foundation|decorate an interface with AI|Generation gets the attention|Augment the person\. Keep the judgment human\./,
   );
   assert.match(html, /Impactadora/);
   assert.match(html, /Flock Isobar/);
   assert.match(html, /20\+ countries/);
-  assert.match(html, /Selected freelance missions \+ senior product roles/);
+  assert.match(html, /Senior roles \+ selected freelance engagements/);
+  assert.match(html, /AI is not a chatbot\. Stop designing it like one\./);
+  assert.match(html, /A powerful idea deserves more than a prompt box\./);
+  assert.match(html, /Find the context/);
+  assert.match(html, /Break the pattern/);
+  assert.match(html, /Bring me/);
+  assert.match(html, /where judgment/);
+  assert.match(html, /alt="Chevrolet logo"/);
+  assert.match(html, /alt="Procter &amp; Gamble logo"/);
+  assert.match(html, /alt="Sanofi logo"/);
+  assert.match(
+    html,
+    /alt="Airbnb logo"[\s\S]*alt="American Express logo"[\s\S]*alt="Audi logo"[\s\S]*alt="Burger King logo"[\s\S]*alt="Chevrolet logo"[\s\S]*alt="Coca-Cola logo"[\s\S]*alt="Nike logo"[\s\S]*alt="Paramount logo"[\s\S]*alt="Procter &amp; Gamble logo"[\s\S]*alt="Sanofi logo"[\s\S]*alt="Sony logo"[\s\S]*alt="Starbucks logo"[\s\S]*alt="Uber logo"[\s\S]*alt="United Nations logo"[\s\S]*alt="WWF logo"/,
+  );
+  assert.doesNotMatch(html, /Website Strategy|Visual Identity/);
   assert.match(
     html,
     /property="og:image" content="http:\/\/localhost(?::3000)?\/og-monolog\.png"/,
@@ -120,6 +155,18 @@ test("source is scoped to the finished portfolio", async () => {
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 
   await access(new URL("../public/og.png", import.meta.url));
+  await access(
+    new URL("../public/assets/brand-logos/chevrolet.png", import.meta.url),
+  );
+  await access(
+    new URL(
+      "../public/assets/brand-logos/procter-and-gamble.png",
+      import.meta.url,
+    ),
+  );
+  await access(
+    new URL("../public/assets/brand-logos/sanofi.svg", import.meta.url),
+  );
   await assert.rejects(
     access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)),
   );
