@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const navItems = [
@@ -59,6 +60,16 @@ const projects = [
       "An AI-guided personal insight experience where assessment logic, model output, interaction design, and tone have to work together before the product can feel credible.",
     signal: "Assessment to guidance",
     image: "/assets/grulani-cover.jpeg",
+  },
+  {
+    number: "04",
+    title: "Elya",
+    type: "Digital healthcare / Product redesign",
+    description:
+      "A patient experience redesigned around the moment someone needs care. Material 3 Expressive brings clarity, warmth, and confidence to discovery, doctor selection, and appointment booking.",
+    signal: "Healthcare made reachable",
+    image: "/assets/elya-cover.jpg",
+    href: "/elya",
   },
 ];
 
@@ -417,7 +428,15 @@ export default function Home() {
                 <span className="project-number">({project.number})</span>
                 <div className="project-title">
                   <p>{project.type}</p>
-                  <h3>{project.title}</h3>
+                  <h3>
+                    {"href" in project ? (
+                      <Link className="button-hover" href={project.href}>
+                        {project.title} ↗
+                      </Link>
+                    ) : (
+                      project.title
+                    )}
+                  </h3>
                 </div>
                 <p className="project-description">{project.description}</p>
                 <div className="project-media">
