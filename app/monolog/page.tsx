@@ -12,6 +12,53 @@ const menuItems = [
   { number: "06", label: "Contact", href: "mailto:hola@raulyslas.com" },
 ];
 
+function SectionTitleReveal({
+  label,
+  tone = "light",
+}: {
+  label: string;
+  tone?: "light" | "dark";
+}) {
+  const titleRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.25 },
+    );
+
+    observer.observe(title);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      className={`${styles.sectionTitleReveal} ${
+        tone === "dark" ? styles.sectionTitleDark : styles.sectionTitleLight
+      }`}
+      aria-label={label}
+      ref={titleRef}
+    >
+      <span className={styles.sectionTitleWords} aria-hidden="true">
+        {label.split(" ").map((word, index) => (
+          <span className={styles.sectionTitleWord} key={`${word}-${index}`}>
+            <TyperWord active={active} delay={80 + index * 120} word={word} />
+          </span>
+        ))}
+      </span>
+    </div>
+  );
+}
+
 const heroStats = [
   {
     value: "Spot what matters",
@@ -152,7 +199,7 @@ const principles = [
 type BrandMark = {
   name: string;
   src: string;
-  size?: "compact" | "small";
+  size?: "compact" | "small" | "chevrolet-width";
 };
 
 const brandMarks: BrandMark[] = [
@@ -176,7 +223,7 @@ const brandMarks: BrandMark[] = [
   {
     name: "Sanofi",
     src: "/assets/brand-logos/sanofi.svg",
-    size: "compact",
+    size: "chevrolet-width",
   },
   { name: "Sony", src: "/assets/brand-logos/sony.svg" },
   { name: "Starbucks", src: "/assets/brand-logos/starbucks.svg" },
@@ -184,6 +231,367 @@ const brandMarks: BrandMark[] = [
   { name: "United Nations", src: "/assets/brand-logos/united-nations.svg" },
   { name: "WWF", src: "/assets/brand-logos/wwf.svg" },
 ];
+
+function BrandThreeCarousel() {
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    let disposed = false;
+    let frame = 0;
+    let renderer: import("three").WebGLRenderer | null = null;
+    const cleanups: Array<() => void> = [];
+
+    const buildScene = async () => {
+      const THREE = await import("three");
+      const { RoomEnvironment } = await import(
+        "three/examples/jsm/environments/RoomEnvironment.js"
+      );
+      if (disposed) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(31, 1, 0.1, 100);
+      camera.position.set(0, 0.15, 11.2);
+      camera.lookAt(0, 0, 0);
+
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.setClearColor(0x000000, 0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.68;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.domElement.className = styles.brandOrbitCanvas;
+      renderer.domElement.setAttribute("aria-hidden", "true");
+      stage.prepend(renderer.domElement);
+
+      const environment = new RoomEnvironment();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const environmentMap = pmrem.fromScene(environment, 0.035).texture;
+      scene.environment = environmentMap;
+
+      const ambient = new THREE.HemisphereLight(0xd8d8d0, 0x080907, 0.5);
+      scene.add(ambient);
+
+      const keyLight = new THREE.DirectionalLight(0xf6f3e9, 2.25);
+      keyLight.position.set(-5.2, 6.5, 8);
+      keyLight.castShadow = true;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0xd6d7d0, 6, 18, 2);
+      rimLight.position.set(5.2, -3.5, 5.5);
+      scene.add(rimLight);
+
+      const softLight = new THREE.PointLight(0xffffff, 3.2, 15, 2);
+      softLight.position.set(-4, -2.5, 4);
+      scene.add(softLight);
+
+      const carousel = new THREE.Group();
+      carousel.rotation.x = -0.32;
+      carousel.rotation.y = 0.04;
+      scene.add(carousel);
+
+      const coinGeometry = new THREE.CylinderGeometry(0.49, 0.49, 0.082, 96, 2);
+      coinGeometry.rotateX(Math.PI / 2);
+      const coinMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x11120f,
+        metalness: 0.62,
+        roughness: 0.3,
+        clearcoat: 0.46,
+        clearcoatRoughness: 0.2,
+        envMapIntensity: 0.72,
+      });
+      const coins: Array<{
+        root: import("three").Group;
+        mesh: import("three").Mesh;
+        spinFrom: number;
+        spinTo: number;
+        spinStarted: number;
+        spinning: boolean;
+      }> = [];
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2(10, 10);
+      const targetPointer = new THREE.Vector2();
+      let hoveredIndex = -1;
+
+      const makeLogoTexture = (brand: BrandMark) =>
+        new Promise<import("three").CanvasTexture>((resolve) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 512;
+          canvas.height = 512;
+          const context = canvas.getContext("2d");
+          const image = new Image();
+          image.decoding = "async";
+          image.onload = () => {
+            if (context) {
+              const sourceCanvas = document.createElement("canvas");
+              sourceCanvas.width = 512;
+              sourceCanvas.height = 512;
+              const sourceContext = sourceCanvas.getContext("2d");
+              const imageRatio = image.naturalWidth / Math.max(image.naturalHeight, 1);
+              const fittedWidth = imageRatio >= 1 ? 512 : 512 * imageRatio;
+              const fittedHeight = imageRatio >= 1 ? 512 / imageRatio : 512;
+              sourceContext?.drawImage(
+                image,
+                (512 - fittedWidth) / 2,
+                (512 - fittedHeight) / 2,
+                fittedWidth,
+                fittedHeight,
+              );
+              const pixels = sourceContext?.getImageData(0, 0, 512, 512).data;
+              let minX = 512;
+              let minY = 512;
+              let maxX = 0;
+              let maxY = 0;
+              if (pixels) {
+                for (let y = 0; y < 512; y += 2) {
+                  for (let x = 0; x < 512; x += 2) {
+                    if (pixels[(y * 512 + x) * 4 + 3] < 18) continue;
+                    minX = Math.min(minX, x);
+                    minY = Math.min(minY, y);
+                    maxX = Math.max(maxX, x);
+                    maxY = Math.max(maxY, y);
+                  }
+                }
+              }
+              const sourceWidth = Math.max(1, maxX - minX);
+              const sourceHeight = Math.max(1, maxY - minY);
+              const scale =
+                brand.size === "small"
+                  ? 0.52
+                  : brand.size === "chevrolet-width"
+                    ? 0.58
+                    : brand.size === "compact"
+                      ? 0.62
+                      : 0.64;
+              const maxWidth = canvas.width * scale;
+              const maxHeight = canvas.height * scale * 0.78;
+              const ratio = Math.min(
+                maxWidth / sourceWidth,
+                maxHeight / sourceHeight,
+              );
+              const width = sourceWidth * ratio;
+              const height = sourceHeight * ratio;
+              context.filter = "grayscale(1) brightness(1.55)";
+              context.globalAlpha = 0.82;
+              context.drawImage(
+                sourceCanvas,
+                minX,
+                minY,
+                sourceWidth,
+                sourceHeight,
+                (canvas.width - width) / 2,
+                (canvas.height - height) / 2,
+                width,
+                height,
+              );
+            }
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.anisotropy = renderer?.capabilities.getMaxAnisotropy() ?? 1;
+            resolve(texture);
+          };
+          image.onerror = () => resolve(new THREE.CanvasTexture(canvas));
+          image.src = brand.src;
+        });
+
+      await Promise.all(
+        brandMarks.map(async (brand, index) => {
+          const angle = (index / brandMarks.length) * Math.PI * 2;
+          const root = new THREE.Group();
+          root.position.set(Math.cos(angle) * 5.15, Math.sin(angle) * 3.55, 0);
+          root.userData.orbitAngle = angle;
+
+          const mesh = new THREE.Mesh(coinGeometry, coinMaterial);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          root.add(mesh);
+
+          const texture = await makeLogoTexture(brand);
+          const logoMaterial = new THREE.MeshPhysicalMaterial({
+            map: texture,
+            transparent: true,
+            roughness: 0.31,
+            metalness: 0.42,
+            clearcoat: 0.2,
+            depthWrite: false,
+            envMapIntensity: 0.7,
+          });
+          const logoGeometry = new THREE.PlaneGeometry(0.76, 0.76);
+          const frontLogo = new THREE.Mesh(logoGeometry, logoMaterial);
+          frontLogo.position.z = 0.047;
+          root.add(frontLogo);
+
+          const backLogo = new THREE.Mesh(logoGeometry, logoMaterial);
+          backLogo.position.z = -0.047;
+          backLogo.rotation.y = Math.PI;
+          root.add(backLogo);
+
+          root.userData.brandIndex = index;
+          carousel.add(root);
+          coins[index] = {
+            root,
+            mesh,
+            spinFrom: 0,
+            spinTo: 0,
+            spinStarted: 0,
+            spinning: false,
+          };
+        }),
+      );
+
+      if (disposed) return;
+
+      const resize = () => {
+        if (!renderer) return;
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        const mobile = width < 760;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / Math.max(height, 1);
+        camera.fov = mobile ? 45 : 31;
+        camera.position.z = mobile ? 15 : 11.2;
+        camera.updateProjectionMatrix();
+        carousel.scale.setScalar(mobile ? 0.8 : 1);
+        coins.forEach((coin) => {
+          const angle = coin.root.userData.orbitAngle as number;
+          coin.root.position.set(
+            Math.cos(angle) * (mobile ? 3 : 5.15),
+            Math.sin(angle) * (mobile ? 5 : 3.55),
+            0,
+          );
+        });
+      };
+
+      const onPointerMove = (event: PointerEvent) => {
+        const bounds = stage.getBoundingClientRect();
+        pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+        pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+        targetPointer.set(pointer.x, pointer.y);
+      };
+
+      const onPointerLeave = () => {
+        pointer.set(10, 10);
+        targetPointer.set(0, 0);
+        hoveredIndex = -1;
+        stage.style.cursor = "";
+      };
+
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(stage);
+      stage.addEventListener("pointermove", onPointerMove);
+      stage.addEventListener("pointerleave", onPointerLeave);
+      cleanups.push(
+        () => resizeObserver.disconnect(),
+        () => stage.removeEventListener("pointermove", onPointerMove),
+        () => stage.removeEventListener("pointerleave", onPointerLeave),
+      );
+      resize();
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clock = new THREE.Clock();
+      const start = performance.now();
+
+      const render = (now: number) => {
+        const elapsed = clock.getElapsedTime();
+        if (!reducedMotion) carousel.rotation.z = -elapsed * 0.11;
+
+        carousel.rotation.x += (-0.32 + targetPointer.y * 0.06 - carousel.rotation.x) * 0.045;
+        carousel.rotation.y += (0.04 + targetPointer.x * 0.06 - carousel.rotation.y) * 0.045;
+        carousel.position.x += (targetPointer.x * 0.11 - carousel.position.x) * 0.045;
+        carousel.position.y += (targetPointer.y * 0.08 - carousel.position.y) * 0.045;
+
+        raycaster.setFromCamera(pointer, camera);
+        const intersections = raycaster.intersectObjects(
+          coins.map((coin) => coin.mesh),
+          false,
+        );
+        const nextHovered = intersections.length
+          ? coins.findIndex((coin) => coin.mesh === intersections[0].object)
+          : -1;
+
+        if (nextHovered !== hoveredIndex) {
+          hoveredIndex = nextHovered;
+          stage.style.cursor = hoveredIndex >= 0 ? "pointer" : "";
+          if (hoveredIndex >= 0) {
+            const coin = coins[hoveredIndex];
+            coin.spinFrom = coin.root.rotation.y;
+            coin.spinTo = coin.spinFrom + Math.PI * 2;
+            coin.spinStarted = now;
+            coin.spinning = true;
+          }
+        }
+
+        coins.forEach((coin) => {
+          if (!coin.spinning) return;
+          const progress = Math.min(1, (now - coin.spinStarted) / 1150);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          coin.root.rotation.y =
+            coin.spinFrom + (coin.spinTo - coin.spinFrom) * eased;
+          if (progress === 1) coin.spinning = false;
+        });
+
+        renderer?.render(scene, camera);
+        if (!disposed) frame = window.requestAnimationFrame(render);
+      };
+
+      frame = window.requestAnimationFrame(render);
+
+      cleanups.push(() => {
+        window.cancelAnimationFrame(frame);
+        coinGeometry.dispose();
+        coinMaterial.dispose();
+        environmentMap.dispose();
+        environment.dispose();
+        pmrem.dispose();
+        coins.forEach((coin) => {
+          coin.root.traverse((object) => {
+            if (!(object instanceof THREE.Mesh)) return;
+            if (object.geometry !== coinGeometry) object.geometry.dispose();
+            const materials = Array.isArray(object.material)
+              ? object.material
+              : [object.material];
+            materials.forEach((material) => {
+              if (material !== coinMaterial) {
+                const mapped = material as import("three").MeshStandardMaterial;
+                mapped.map?.dispose();
+                material.dispose();
+              }
+            });
+          });
+        });
+        renderer?.dispose();
+        renderer?.domElement.remove();
+      });
+    };
+
+    void buildScene();
+    return () => {
+      disposed = true;
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }, []);
+
+  return (
+    <div
+      className={styles.brandOrbitField}
+      ref={stageRef}
+      aria-label="Brand carousel"
+      data-carousel-geometry="physical-3d"
+    >
+      <span className={styles.srOnly}>
+        {brandMarks.map((brand) => brand.name).join(", ")}
+      </span>
+    </div>
+  );
+}
 
 const problemRows = [
   {
@@ -1504,9 +1912,11 @@ function ScrollHighlightText({
 }
 
 function TyperWord({
+  active = true,
   delay,
   word,
 }: {
+  active?: boolean;
   delay: number;
   word: string;
 }) {
@@ -1516,6 +1926,11 @@ function TyperWord({
   );
 
   useEffect(() => {
+    if (!active) {
+      setCharacterStates(characters.map(() => "headlineCharInit"));
+      return;
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCharacterStates(characters.map(() => ""));
       return;
@@ -1563,7 +1978,7 @@ function TyperWord({
       window.clearTimeout(timeoutId);
       if (intervalId !== undefined) window.clearInterval(intervalId);
     };
-  }, [characters.length, delay]);
+  }, [active, characters.length, delay]);
 
   return (
     <span className={styles.headlineTyperWord}>
@@ -1929,42 +2344,29 @@ export default function MonologVersion() {
 
       <section className={styles.approachHome} id="approach" data-nav-tone="dark">
         <div className={styles.approachStatement}>
-          <ScrollHighlightText text="I look beneath the surface for the insight that can move the work forward—an overlooked constraint, a questionable assumption, or an opportunity not yet explored. Then I turn that insight into a clear path towards a product people can use." />
+          <ScrollHighlightText text="I look beneath the surface for the insight that can move the work forward—whether that means challenging an assumption, working through a constraint, or revealing an opportunity. Then I turn that insight into a clear path towards a product people can use." />
         </div>
       </section>
 
       <section
         className={styles.brandsHome}
+        id="brands"
         aria-label="Brands I have worked with"
         data-nav-tone="dark"
       >
-        <div className={styles.brandsLabel} data-monolog-reveal>
-          <span aria-hidden="true" />
-          <p>Brands I’ve worked with</p>
-        </div>
+        <div className={styles.brandOrbitStage}>
+          <div className={styles.brandOrbitCenter} data-monolog-reveal>
+            <div className={styles.brandOrbitHeading}>
+              <SectionTitleReveal label="Brands I’ve worked with" tone="dark" />
+            </div>
+            <p className={styles.brandsStatement}>
+              For more than 20 years, I’ve worked with some of the world’s biggest brands
+              on complex creative projects—from conception to solutions that make a
+              difference.
+            </p>
+          </div>
 
-        <div className={styles.brandGrid}>
-          {brandMarks.map((brand) => (
-            <article
-              className={styles.brandMarkCard}
-              key={brand.name}
-              data-monolog-reveal
-            >
-              <img
-                className={
-                  brand.size === "small"
-                    ? styles.brandMarkSmall
-                    : brand.size === "compact"
-                      ? styles.brandMarkCompact
-                      : undefined
-                }
-                src={brand.src}
-                alt={`${brand.name} logo`}
-                loading="lazy"
-              />
-              <span>{brand.name}</span>
-            </article>
-          ))}
+          <BrandThreeCarousel />
         </div>
       </section>
 
@@ -1978,8 +2380,7 @@ export default function MonologVersion() {
                 }`}
                 aria-hidden={index !== 0}
               >
-                <span aria-hidden="true" />
-                <p>Latest cases</p>
+                <SectionTitleReveal label="Latest cases" />
               </div>
 
               <div className={styles.caseMedia}>
@@ -2012,7 +2413,7 @@ export default function MonologVersion() {
         data-nav-tone="light"
       >
         <div className={styles.strengthsHeader} data-monolog-reveal>
-          <p>What I bring</p>
+          <SectionTitleReveal label="What I bring" />
           <h2 id="strengths-title">
             A broad practice, focused on moving difficult work forward.
           </h2>
@@ -2043,8 +2444,7 @@ export default function MonologVersion() {
 
         <div className={styles.experienceMain} data-monolog-reveal>
           <div className={styles.experienceLabel}>
-            <span aria-hidden="true" />
-            <p>Previous experiences</p>
+            <SectionTitleReveal label="Previous experiences" tone="dark" />
           </div>
 
           <div className={styles.experienceStack}>
@@ -2077,7 +2477,7 @@ export default function MonologVersion() {
 
       <section className={styles.problemHome} id="about" data-nav-tone="dark">
         <div className={styles.problemLead} data-monolog-reveal>
-          <p>05 / Where I add value</p>
+          <SectionTitleReveal label="Where I add value" tone="dark" />
           <h2>AI is not a chatbot. Stop designing it like one.</h2>
         </div>
         <div className={styles.problemRows}>
@@ -2122,7 +2522,7 @@ export default function MonologVersion() {
 
       <section className={styles.servicesHome} id="services" data-nav-tone="dark">
         <div className={styles.sectionHeader} data-monolog-reveal>
-          <p>06 / Services</p>
+          <SectionTitleReveal label="Services" tone="dark" />
           <h2>A powerful idea deserves more than a prompt box.</h2>
         </div>
 
@@ -2139,7 +2539,7 @@ export default function MonologVersion() {
 
       <section className={styles.processHome} id="process" data-nav-tone="light">
         <div className={styles.sectionHeader} data-monolog-reveal>
-          <p>07 / Method</p>
+          <SectionTitleReveal label="Method" />
           <h2>Start with what the system knows—and what the person knows.</h2>
         </div>
 
@@ -2165,7 +2565,7 @@ export default function MonologVersion() {
         data-nav-tone="light"
       >
         <div className={styles.faqHeader} data-monolog-reveal>
-          <p>08 / FAQ</p>
+          <SectionTitleReveal label="FAQ" />
           <h2>The short version.</h2>
         </div>
         <div className={styles.faqList}>
@@ -2186,7 +2586,10 @@ export default function MonologVersion() {
           <img src="/assets/ignicion-cover.jpg" alt="" />
         </div>
         <div className={styles.ctaInner} data-monolog-reveal>
-          <p>09 / Senior roles + selected freelance engagements</p>
+          <SectionTitleReveal
+            label="Senior roles + selected freelance engagements"
+            tone="dark"
+          />
           <h2>
             <span>Bring me</span>
             <span>the product</span>
