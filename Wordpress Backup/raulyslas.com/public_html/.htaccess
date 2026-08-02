@@ -1,0 +1,170 @@
+# BEGIN NITROPACK
+
+<IfModule LiteSpeed>
+RewriteEngine on
+CacheLookup on
+
+RewriteRule .* - [E=Cache-Control:vary=nitrodesktop]
+
+RewriteCond %{HTTP_USER_AGENT} Android|iPad|RIM\ Tablet|hp-tablet|Kindle\ Fire [NC]
+RewriteRule .* - [E=Cache-Control:vary=nitrotablet]
+
+RewriteCond %{HTTP_USER_AGENT} iPod|iPhone|MobileSafari|webOS|BlackBerry|windows\ phone|symbian|vodafone|opera\ mini|windows\ ce|smartphone|palm|midp [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} Android.*Mobile [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} Mobile.*Android [NC]
+RewriteRule .* - [E=Cache-Control:vary=nitromobile]
+
+CacheKeyModify -qs:utm
+CacheKeyModify -qs:utm_*
+CacheKeyModify -qs:*clid
+CacheKeyModify -qs:msclkid
+CacheKeyModify -qs:gbraid
+CacheKeyModify -qs:wbraid
+CacheKeyModify -qs:epik
+CacheKeyModify -qs:zenid
+CacheKeyModify -qs:_gl
+CacheKeyModify -qs:lons1
+CacheKeyModify -qs:appns
+CacheKeyModify -qs:tstt1
+CacheKeyModify -qs:tsts6
+CacheKeyModify -qs:tsts12
+CacheKeyModify -qs:lpcid
+CacheKeyModify -qs:3x-7
+CacheKeyModify -qs:mm_src
+CacheKeyModify -qs:muid
+CacheKeyModify -qs:vgo_ee
+CacheKeyModify -qs:mn
+CacheKeyModify -qs:irclickid
+CacheKeyModify -qs:irgwc
+CacheKeyModify -qs:_xuid
+CacheKeyModify -qs:_kx
+CacheKeyModify -qs:fb_*
+CacheKeyModify -qs:ref
+CacheKeyModify -qs:_ga
+CacheKeyModify -qs:ao_noptimize
+CacheKeyModify -qs:mkt_tok
+CacheKeyModify -qs:ck_subscriber_id
+CacheKeyModify -qs:age-verified
+CacheKeyModify -qs:usqp
+CacheKeyModify -qs:cn-reloaded
+CacheKeyModify -qs:sscid
+CacheKeyModify -qs:ef_id
+CacheKeyModify -qs:s_kwcid
+CacheKeyModify -qs:_bta_tid
+CacheKeyModify -qs:_bta_c
+CacheKeyModify -qs:dm_i
+CacheKeyModify -qs:campaignid
+CacheKeyModify -qs:adgroupid
+CacheKeyModify -qs:adid
+CacheKeyModify -qs:gclsrc
+CacheKeyModify -qs:gdfms
+CacheKeyModify -qs:gdftrk
+CacheKeyModify -qs:gdffi
+CacheKeyModify -qs:_ke
+CacheKeyModify -qs:trk_*
+CacheKeyModify -qs:mc_cid
+CacheKeyModify -qs:mc_eid
+CacheKeyModify -qs:mkwid
+CacheKeyModify -qs:pcrid
+CacheKeyModify -qs:mtm_*
+CacheKeyModify -qs:pp
+CacheKeyModify -qs:ssp_iabi
+CacheKeyModify -qs:pk_*
+CacheKeyModify -qs:redirect_log_mongo_id
+CacheKeyModify -qs:redirect_mongo_id
+CacheKeyModify -qs:sb_referer_host
+CacheKeyModify -qs:piwik_*
+CacheKeyModify -qs:matomo_*
+CacheKeyModify -qs:hsa_*
+CacheKeyModify -qs:_branch_match_id
+CacheKeyModify -qs:mkevt
+CacheKeyModify -qs:mkcid
+CacheKeyModify -qs:mkrid
+CacheKeyModify -qs:campid
+CacheKeyModify -qs:toolid
+CacheKeyModify -qs:customid
+CacheKeyModify -qs:igshid
+CacheKeyModify -qs:si
+CacheKeyModify -qs:srsltid
+CacheKeyModify -qs:iid
+CacheKeyModify -qs:_iid
+CacheKeyModify -qs:pretty
+CacheKeyModify -qs:mod
+CacheKeyModify -qs:trueroas
+CacheKeyModify -qs:_vsrefdom
+CacheKeyModify -qs:gad_*
+CacheKeyModify -qs:gad
+CacheKeyModify -qs:bento_uuid
+CacheKeyModify -qs:noedgecache
+CacheKeyModify -qs:WT_mc_id
+CacheKeyModify -qs:_gac
+CacheKeyModify -qs:ad_id
+CacheKeyModify -qs:ad_name
+CacheKeyModify -qs:adname
+CacheKeyModify -qs:axolotl_*
+CacheKeyModify -qs:bg_ref
+CacheKeyModify -qs:bng_id
+CacheKeyModify -qs:bsft_*
+CacheKeyModify -qs:bxid
+CacheKeyModify -qs:campaign_id
+CacheKeyModify -qs:cuid
+CacheKeyModify -qs:dicbo
+CacheKeyModify -qs:direct_share_*
+CacheKeyModify -qs:fireglass_rsn
+CacheKeyModify -qs:h_*
+CacheKeyModify -qs:hss_*
+CacheKeyModify -qs:im_ref
+CacheKeyModify -qs:irpid
+CacheKeyModify -qs:itbl_*
+CacheKeyModify -qs:liine_session_guid
+CacheKeyModify -qs:mid
+CacheKeyModify -qs:obOrigUrl
+CacheKeyModify -qs:oly_enc_id
+CacheKeyModify -qs:placement
+CacheKeyModify -qs:rdt_cid
+CacheKeyModify -qs:sfdc_*
+CacheKeyModify -qs:sfmc_sub
+CacheKeyModify -qs:st_source
+CacheKeyModify -qs:ttc_id
+CacheKeyModify -qs:uslk_cid
+CacheKeyModify -qs:vvsrc
+CacheKeyModify -qs:wmediaid
+CacheKeyModify -qs:li_*
+CacheKeyModify -qs:nis
+CacheKeyModify -qs:brid
+CacheKeyModify -qs:_hs*
+CacheKeyModify -qs:sfnsn
+CacheKeyModify -qs:pbjs_debug
+CacheKeyModify -qs:dti
+CacheKeyModify -qs:cpn
+CacheKeyModify -qs:MessageRunDetailID
+CacheKeyModify -qs:PostID
+CacheKeyModify -qs:network
+CacheKeyModify -qs:origin
+CacheKeyModify -qs:referrer
+CacheKeyModify -qs:hl
+CacheKeyModify -qs:secureweb
+CacheKeyModify -qs:s_cdt
+
+</IfModule>
+
+# END NITROPACK
+# BEGIN LSCACHE
+# END LSCACHE
+# BEGIN NON_LSCACHE
+# END NON_LSCACHE
+# BEGIN WordPress
+# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
