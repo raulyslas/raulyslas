@@ -1,6 +1,6 @@
 .siteShell {
   --black-400: #16181b;
-  --dark-surface: #080807;
+  --dark-surface: #191b1e;
   --black-300: #14130f;
   --black-200: #272520;
   --black-100: #16181b;
@@ -19,11 +19,39 @@
   --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  background: var(--dark-surface);
+  background: var(--page-surface, #f0eee6);
   color: var(--beige-100);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
+}
+
+.flatEdition {
+  --dark-surface: #0a0a0b;
+}
+
+.siteShell::after {
+  display: none;
+}
+
+.globalGrain {
+  inset: -12px;
+  pointer-events: none;
+  position: fixed;
+  will-change: transform;
+  z-index: 2147483647;
+}
+
+.globalGrain::before {
+  background-image: url("/assets/grain-dark-24fps.webp");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+  content: "";
+  filter: grayscale(1) brightness(1.8) contrast(1.15);
+  inset: 0;
+  mix-blend-mode: overlay;
+  opacity: 0.24;
+  position: absolute;
 }
 
 .siteShell * {
@@ -590,7 +618,7 @@
 
 .heroHome {
   align-items: center;
-  background: #f0eee6;
+  background: transparent;
   color: var(--black-400);
   display: grid;
   grid-template-rows: 1fr;
@@ -602,7 +630,7 @@
 
 .heroBinaryFlow {
   align-items: center;
-  background: #f0eee6;
+  background: transparent;
   display: flex;
   inset: 0;
   justify-content: center;
@@ -653,7 +681,7 @@
 }
 
 .heroUnityFlow {
-  background: #f0eee6;
+  background: transparent;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
@@ -669,14 +697,7 @@
 }
 
 .texture {
-  background-image: url("/assets/noise.gif");
-  background-size: 240px 240px;
-  inset: 0;
-  mix-blend-mode: multiply;
-  opacity: 0.16;
-  pointer-events: none;
-  position: absolute;
-  z-index: 1;
+  display: none;
 }
 
 .texture::after {
@@ -716,7 +737,7 @@
   text-align: center;
   transform: translateY(-6vh);
   max-width: calc(100vw - 44px);
-  width: min(720px, calc(100vw - 44px));
+  width: min(1080px, calc(100vw - 44px));
   z-index: 2;
 }
 
@@ -753,8 +774,8 @@
 }
 
 .heroClaim h1 {
-  font-size: 29px;
-  font-weight: 820;
+  font-size: 54px;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.05;
   margin: 0;
@@ -838,11 +859,11 @@
 .heroClaim p {
   color: var(--black-100);
   font-size: 16px;
-  font-weight: 760;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.08;
   margin: 24px auto 0;
-  max-width: 620px;
+  max-width: 1080px;
   width: 100%;
 }
 
@@ -895,7 +916,7 @@
 
 .approachHome {
   align-items: center;
-  background: var(--dark-surface);
+  background: transparent;
   color: var(--beige-100);
   display: flex;
   min-height: 100svh;
@@ -905,14 +926,7 @@
 }
 
 .approachHome::before {
-  background-image: url("/assets/noise.gif");
-  background-size: 260px 260px;
-  content: "";
-  inset: 0;
-  mix-blend-mode: screen;
-  opacity: 0.12;
-  pointer-events: none;
-  position: absolute;
+  display: none;
 }
 
 .approachRail,
@@ -980,7 +994,7 @@
 
 .approachStatement p {
   font-size: 54px;
-  font-weight: 830;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.05;
   margin: 0;
@@ -997,8 +1011,43 @@
 
 .scrollHighlightCharacter {
   display: inline-block;
-  opacity: var(--scroll-character-opacity, 0.2);
+  opacity: 0.2;
+  transition: opacity 320ms ease;
+  transition-delay: var(--auto-reveal-delay, 0ms);
   will-change: opacity;
+}
+
+.scrollHighlightActive .scrollHighlightCharacter {
+  opacity: 1;
+}
+
+.scrollHighlightAccentActive .scrollHighlightAccent {
+  animation-duration: 620ms;
+  animation-fill-mode: forwards;
+  animation-name: scrollHighlightAccentDraw;
+  animation-timing-function: steps(5, end);
+}
+
+@keyframes scrollHighlightAccentDraw {
+  0% {
+    background: transparent;
+    color: inherit;
+  }
+
+  18% {
+    background: #ed682c;
+    color: transparent;
+  }
+
+  68% {
+    background: #ed682c;
+    color: #16181b;
+  }
+
+  100% {
+    background: transparent;
+    color: #ed682c;
+  }
 }
 
 .approachStatement .approachSupporting {
@@ -1029,7 +1078,7 @@
 }
 
 .brandsHome {
-  background: var(--dark-surface);
+  background: transparent;
   color: var(--beige-100);
   min-height: 100svh;
   overflow: visible;
@@ -1039,31 +1088,18 @@
 }
 
 .brandsHome::before {
-  background-image: url("/assets/noise.gif");
-  background-size: 260px 260px;
-  content: "";
-  inset: 0;
-  mix-blend-mode: screen;
-  opacity: 0.11;
-  pointer-events: none;
-  position: absolute;
+  display: none;
 }
 
 .brandsHome::after {
-  background:
-    radial-gradient(circle at 63% 35%, rgba(232, 232, 227, 0.08), transparent 24%),
-    radial-gradient(circle at 82% 58%, rgba(232, 232, 227, 0.05), transparent 18%);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
+  display: none;
 }
 
 .brandOrbitStage {
   align-items: center;
   display: flex;
   justify-content: center;
-  min-height: 900px;
+  min-height: 1020px;
   perspective: 1100px;
   perspective-origin: 50% 48%;
   position: relative;
@@ -1071,11 +1107,12 @@
 }
 
 .brandOrbitCenter {
-  max-width: 640px;
+  max-width: calc(100vw - 44px);
   pointer-events: none;
   position: relative;
   text-align: center;
-  width: min(46vw, 640px);
+  top: -54px;
+  width: min(1080px, calc(100vw - 44px));
   z-index: 50;
 }
 
@@ -1085,10 +1122,10 @@
 }
 
 .brandOrbitHeading .sectionTitleReveal {
-  font-size: clamp(34px, 3.25vw, 58px);
-  font-weight: 760;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  font-size: 54px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.05;
 }
 
 .brandOrbitHeading .sectionTitleWords {
@@ -1101,7 +1138,7 @@
 }
 
 .brandOrbitField {
-  inset: -180px 0;
+  inset: -220px calc(var(--margin) * -1);
   position: absolute;
   transform-style: preserve-3d;
 }
@@ -1110,9 +1147,182 @@
   display: block;
   height: 100%;
   inset: 0;
+  opacity: 0;
   position: absolute;
   touch-action: pan-y;
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
+}
+
+.brandFlatOrbit {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flatOrbitGuide {
+  inset: 0;
+  position: absolute;
+}
+
+.flatOrbitRing {
+  border: 1px solid rgba(232, 232, 227, 0.25);
+  border-radius: 50%;
+  height: min(68%, 1000px);
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 1220px);
+}
+
+.flatOrbitRing::before,
+.flatOrbitRing::after {
+  border: 1px solid rgba(232, 232, 227, 0.1);
+  border-radius: inherit;
+  content: "";
+  inset: 11%;
+  position: absolute;
+}
+
+.flatOrbitRing::after {
+  inset: 22%;
+}
+
+.flatOrbitAxisHorizontal,
+.flatOrbitAxisVertical {
+  background: rgba(232, 232, 227, 0.13);
+  left: 50%;
+  position: absolute;
+  top: 50%;
+}
+
+.flatOrbitAxisHorizontal {
+  height: 1px;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 1340px);
+}
+
+.flatOrbitAxisVertical {
+  height: min(76%, 1110px);
+  transform: translate(-50%, -50%);
+  width: 1px;
+}
+
+.flatOrbitCoordinate {
+  color: rgba(232, 232, 227, 0.34);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  position: absolute;
+  text-transform: uppercase;
+  top: calc(50% - min(34%, 500px) - 20px);
+}
+
+.flatOrbitCoordinate:first-of-type {
+  left: max(4%, calc(50% - min(43vw, 610px)));
+}
+
+.flatOrbitCoordinate:last-of-type {
+  right: max(4%, calc(50% - min(43vw, 610px)));
+}
+
+.flatOrbitNode {
+  --orbit-opacity: 1;
+  --orbit-x: 0px;
+  --orbit-y: 0px;
+  align-items: center;
+  border: 1px solid rgba(232, 232, 227, 0.68);
+  border-radius: 50%;
+  display: flex;
+  height: 112px;
+  justify-content: center;
+  left: 50%;
+  opacity: var(--orbit-opacity);
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  transform: translate(
+    calc(-50% + var(--orbit-x)),
+    calc(-50% + var(--orbit-y))
+  );
+  transition: border-color 180ms ease, background 180ms ease, opacity 180ms ease;
+  width: 112px;
+  will-change: transform, opacity;
+}
+
+.flatOrbitNode::before,
+.flatOrbitNode::after {
+  background: rgba(232, 232, 227, 0.68);
+  content: "";
+  position: absolute;
+}
+
+.flatOrbitNode::before {
+  height: 1px;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+}
+
+.flatOrbitNode::after {
+  bottom: -8px;
+  left: 50%;
+  top: -8px;
+  width: 1px;
+}
+
+.flatOrbitNode:hover {
+  background: #ed682c;
+  border-color: #ed682c;
+  opacity: 1 !important;
+}
+
+.flatOrbitNode:hover::before,
+.flatOrbitNode:hover::after {
+  background: #ed682c;
+}
+
+.flatOrbitIndex {
+  color: rgba(232, 232, 227, 0.52);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  left: 9px;
+  letter-spacing: 0.08em;
+  position: absolute;
+  top: 8px;
+}
+
+.flatOrbitLogo {
+  align-items: center;
+  display: flex;
+  height: 58px;
+  justify-content: center;
+  width: 76px;
+}
+
+.flatOrbitLogo img {
+  filter: grayscale(1) brightness(0) invert(1);
+  height: 48px;
+  max-height: none;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0.82;
+  width: 68px;
+}
+
+.flatOrbitLogo img.flatOrbitLogo_compact {
+  height: 42px;
+  width: 70px;
+}
+
+.flatOrbitLogo img.flatOrbitLogo_small {
+  height: 38px;
+  width: 56px;
+}
+
+.flatOrbitLogo img.flatOrbitLogo_chevrolet-width {
+  height: 40px;
+  width: 66px;
 }
 
 .srOnly {
@@ -1294,9 +1504,9 @@
 
 .brandsStatement {
   color: var(--beige-100);
-  font-size: clamp(18px, 1.35vw, 24px);
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.08;
   margin: 72px 0 0;
   max-width: 440px;
 }
@@ -1387,7 +1597,8 @@
 }
 
 .worksHome {
-  border-radius: var(--radius) var(--radius) 0 0;
+  background: transparent;
+  border-radius: 0;
   min-height: 100svh;
   padding-bottom: 70px;
   padding-top: 120px;
@@ -1634,6 +1845,10 @@
   position: absolute;
 }
 
+.flatEdition .experienceHome::after {
+  display: none;
+}
+
 .experienceRail,
 .experienceMain,
 .experienceCard,
@@ -1769,6 +1984,1141 @@
   line-height: 0.8;
   pointer-events: none;
   position: absolute;
+}
+
+.experienceHome {
+  background: var(--dark-surface);
+  display: block;
+  min-height: 0;
+  overflow: visible;
+  padding: 120px var(--margin) 180px;
+}
+
+.timelineHeader {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  margin: 0 auto 120px;
+  max-width: 1440px;
+  position: relative;
+  z-index: 6;
+}
+
+.timelineHeader .sectionTitleReveal {
+  grid-row: 1 / span 2;
+}
+
+.timelineHeader h2 {
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.98;
+  margin: 0;
+  max-width: 940px;
+}
+
+.timelineHeader > p {
+  color: rgba(232, 232, 227, 0.55);
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.timelineInstrument {
+  height: 100svh;
+  margin: 0 auto;
+  max-width: 1440px;
+  position: relative;
+}
+
+.timelineInstrumentSticky {
+  --active-track-color: #ed682c;
+  align-items: center;
+  display: grid;
+  gap: 22px;
+  grid-template-columns:
+    minmax(220px, 330px)
+    minmax(360px, 520px)
+    minmax(220px, 330px);
+  height: 100svh;
+  justify-content: space-between;
+  min-height: 0;
+  position: sticky;
+  top: 0;
+}
+
+.instrumentFrame {
+  border-bottom: 1px solid rgba(232, 232, 227, 0.18);
+  border-top: 1px solid rgba(232, 232, 227, 0.18);
+  display: flex;
+  inset: 30px 0;
+  justify-content: space-between;
+  padding: 12px 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.instrumentFrame span {
+  color: rgba(232, 232, 227, 0.34);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.instrumentDescriptions,
+.instrumentCards {
+  align-self: stretch;
+  min-height: 0;
+  position: relative;
+  z-index: 6;
+}
+
+.instrumentDescriptions {
+  grid-column: 1;
+  justify-self: end;
+  max-width: 330px;
+  width: 100%;
+}
+
+.instrumentDescription {
+  --card-track-color: #ed682c;
+  --entry-reveal-y: 18px;
+  background: transparent;
+  box-sizing: border-box;
+  left: 0;
+  opacity: 0;
+  padding: 16px 26px 20px 0;
+  position: absolute;
+  top: 50%;
+  translate: 0 var(--entry-reveal-y);
+  transform: translate3d(0, calc(-50% + var(--entry-y, 0px)), 0);
+  transition:
+    opacity 720ms cubic-bezier(1, -0.01, 1, 0.99),
+    translate 720ms cubic-bezier(1, -0.01, 1, 0.99);
+  width: 100%;
+  will-change: transform, translate, opacity;
+}
+
+.instrumentDescription > span {
+  color: var(--card-track-color);
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.instrumentDescription > p {
+  color: var(--beige-200);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.26;
+  margin: 0;
+  max-width: 560px;
+}
+
+.instrumentDescription ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.instrumentDescription li {
+  border: 1px solid color-mix(in srgb, var(--card-track-color) 48%, transparent);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--card-track-color) 72%, var(--beige-100));
+  font-size: 9px;
+  line-height: 1;
+  padding: 5px 8px 6px;
+}
+
+.flatEdition .instrumentDescription {
+  padding: 10px 22px 12px 0;
+}
+
+.flatEdition .instrumentDescription > span {
+  font-size: 8px;
+  margin-bottom: 6px;
+}
+
+.flatEdition .instrumentDescription > p {
+  font-size: clamp(12px, 0.9vw, 14px);
+  line-height: 1.3;
+}
+
+.flatEdition .instrumentDescription ul {
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.flatEdition .instrumentDescription li {
+  font-size: 8px;
+  padding: 4px 7px 5px;
+}
+
+.instrumentScaleViewport {
+  align-self: stretch;
+  grid-column: 2;
+  min-width: 0;
+  overflow: hidden;
+  perspective: 820px;
+  perspective-origin: 50% 50%;
+  position: relative;
+  z-index: 6;
+}
+
+.instrumentScaleViewport::before,
+.instrumentScaleViewport::after {
+  content: "";
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  z-index: 8;
+}
+
+.instrumentScaleViewport::before {
+  background: linear-gradient(
+    to bottom,
+    #191b1e 0%,
+    rgba(25, 27, 30, 0.98) 24%,
+    rgba(25, 27, 30, 0) 100%
+  );
+  height: 30%;
+  top: 0;
+}
+
+.instrumentScaleViewport::after {
+  background: linear-gradient(
+    to top,
+    #191b1e 0%,
+    rgba(25, 27, 30, 0.98) 24%,
+    rgba(25, 27, 30, 0) 100%
+  );
+  bottom: 0;
+  height: 30%;
+}
+
+/* The flat timeline belongs to the page surface itself. Its depth is created by
+   fading the scale content, not by painting an opaque panel over the page. */
+.flatEdition .instrumentScaleViewport {
+  background: transparent;
+}
+
+.flatEdition .instrumentScaleViewport::before,
+.flatEdition .instrumentScaleViewport::after {
+  display: none;
+}
+
+.instrumentScale {
+  left: 0;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 3;
+}
+
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentScale {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.instrumentProjectedTracks {
+  display: none;
+  height: 100%;
+  inset: 0;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent var(--wheel-horizon-top, 12%),
+    #000 var(--wheel-fade-top, 24%),
+    #000 var(--wheel-fade-bottom, 76%),
+    transparent var(--wheel-horizon-bottom, 88%),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent var(--wheel-horizon-top, 12%),
+    #000 var(--wheel-fade-top, 24%),
+    #000 var(--wheel-fade-bottom, 76%),
+    transparent var(--wheel-horizon-bottom, 88%),
+    transparent 100%
+  );
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 2;
+}
+
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentProjectedTracks {
+  display: block;
+}
+
+.instrumentProjectedTracks path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.instrumentProjectedTracks [data-instrument-track-curve] {
+  --projected-track-hidden-offset: 1;
+  opacity: 0;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: var(--projected-track-hidden-offset);
+  transition:
+    stroke-dashoffset 620ms cubic-bezier(1, -0.01, 1, 0.99),
+    opacity 0ms linear 620ms;
+  will-change: opacity, stroke-dashoffset;
+}
+
+.instrumentProjectedTracks [data-instrument-track-curve][data-visible="true"] {
+  opacity: var(--projected-track-opacity, 0.88);
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset 620ms cubic-bezier(1, -0.01, 1, 0.99) 180ms,
+    opacity 0ms linear;
+}
+
+.instrumentProjectedTracks [data-instrument-track-caps] {
+  opacity: 0;
+  transition: opacity 80ms linear;
+  will-change: opacity;
+}
+
+.instrumentProjectedTracks [data-instrument-track-caps][data-visible="true"] {
+  opacity: var(--projected-track-opacity, 0.88);
+  transition: opacity 80ms linear 720ms;
+}
+
+.instrumentProjectedTracks [data-instrument-track-ribbon] {
+  fill-opacity: 1;
+  opacity: 0;
+  stroke: none;
+  transition: opacity 180ms cubic-bezier(1, -0.01, 1, 0.99) 620ms;
+  will-change: opacity;
+}
+
+.instrumentProjectedTracks [data-instrument-track-ribbon][data-visible="true"] {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+.instrumentProjectedTracks [data-instrument-track-label-path] {
+  fill: none;
+  pointer-events: none;
+  stroke: none;
+}
+
+.instrumentProjectedTracks [data-instrument-track-label] {
+  dominant-baseline: central;
+  fill: #0a0a0b;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  pointer-events: none;
+  text-rendering: geometricPrecision;
+  transition: opacity 180ms cubic-bezier(1, -0.01, 1, 0.99) 620ms;
+  will-change: opacity;
+}
+
+.instrumentProjectedTracks
+  [data-instrument-track-label][data-visible="true"] {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+.instrumentYear {
+  --wheel-depth: 0px;
+  --wheel-opacity: 1;
+  --wheel-rotation: 0deg;
+  --wheel-scale: 1;
+  --wheel-y-shift: 0px;
+  align-items: center;
+  display: flex;
+  height: 96px;
+  justify-content: center;
+  opacity: var(--wheel-opacity);
+  position: relative;
+  transform: translate3d(0, var(--wheel-y-shift), var(--wheel-depth))
+    rotateX(var(--wheel-rotation)) scale(var(--wheel-scale));
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.instrumentYear strong {
+  background: #191b1e;
+  border-radius: 999px;
+  color: rgba(232, 232, 227, 0.56);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  position: relative;
+  z-index: 4;
+}
+
+.instrumentYearActive strong {
+  opacity: 0;
+}
+
+.instrumentMonths {
+  bottom: auto;
+  display: grid;
+  grid-template-rows: repeat(12, 1fr);
+  height: 96px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 50%;
+}
+
+.instrumentMonths i {
+  align-self: start;
+  background: rgba(232, 232, 227, 0.1);
+  display: block;
+  height: 1px;
+  justify-self: center;
+  width: 32px;
+}
+
+.instrumentMonths i:nth-child(3n + 1) {
+  background: rgba(232, 232, 227, 0.16);
+  width: 46px;
+}
+
+.instrumentMonths i:first-child {
+  background: #fff;
+  height: 1px;
+  width: 64px;
+}
+
+.instrumentTracks {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transform-style: preserve-3d;
+  z-index: 3;
+}
+
+.instrumentTrack {
+  background: var(--instrument-track-background, var(--instrument-track-color));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--instrument-track-color) 28%, transparent);
+  height: var(--instrument-track-height);
+  left: var(--instrument-track-position);
+  opacity: 0;
+  position: absolute;
+  top: var(--instrument-track-top);
+  transform-style: preserve-3d;
+  transition:
+    left 720ms cubic-bezier(1, -0.01, 1, 0.99),
+    opacity 520ms cubic-bezier(1, -0.01, 1, 0.99);
+  width: 2px;
+  will-change: left, opacity;
+}
+
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentTrack {
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1;
+  transition: left 720ms cubic-bezier(1, -0.01, 1, 0.99);
+}
+
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentTrack::before,
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentTrack::after {
+  display: none;
+}
+
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentTrack span {
+  background: transparent;
+}
+
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentTrack span b {
+  visibility: hidden;
+}
+
+.instrumentScaleViewport[data-project-tracks="true"] .instrumentTrackTaper {
+  display: none;
+}
+
+.instrumentTrack[data-has-pauses="true"] {
+  box-shadow: none;
+}
+
+.instrumentTrack[data-active="true"] {
+  opacity: 0.88;
+}
+
+.instrumentTrack::before,
+.instrumentTrack::after {
+  background: var(--instrument-track-color);
+  border: 0;
+  border-radius: 999px;
+  box-sizing: border-box;
+  content: "";
+  display: block;
+  height: 2px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 12px;
+}
+
+.instrumentTrack::before {
+  top: -1px;
+}
+
+.instrumentTrack::after {
+  bottom: -1px;
+}
+
+.instrumentTrackPauseNode {
+  background: var(--instrument-track-color);
+  border: 0;
+  border-radius: 999px;
+  box-sizing: border-box;
+  display: block;
+  height: 2px;
+  left: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 12px;
+}
+
+.instrumentTrack span {
+  --track-wheel-depth: 0px;
+  --track-wheel-opacity: 1;
+  --track-wheel-rotation: 0deg;
+  --track-wheel-scale: 1;
+  --track-wheel-y-shift: 0px;
+  background: var(--instrument-track-color);
+  backface-visibility: hidden;
+  left: 50%;
+  opacity: var(--track-wheel-opacity);
+  padding: 18px 5px;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%)
+    translate3d(0, var(--track-wheel-y-shift), var(--track-wheel-depth))
+    rotateX(var(--track-wheel-rotation)) scale(var(--track-wheel-scale));
+  transform-style: preserve-3d;
+  transition: opacity 180ms cubic-bezier(1, -0.01, 1, 0.99);
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+.instrumentTrack span[data-instrument-track-label-copy="1"] {
+  display: none;
+}
+
+.instrumentTrack span[data-visible="false"] {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition-delay: 620ms;
+}
+
+.instrumentTrack span[data-visible="true"] {
+  transition-delay: 0ms;
+}
+
+.instrumentScaleViewport[data-project-tracks="true"]
+  .instrumentTrack
+  span[data-instrument-track-label-copy] {
+  display: block;
+}
+
+.instrumentTrackTaper {
+  fill: var(--instrument-track-color);
+  bottom: 100%;
+  height: 34px;
+  left: 0;
+  overflow: visible;
+  position: absolute;
+  width: 100%;
+}
+
+.instrumentTrackTaperEnd {
+  bottom: auto;
+  top: 100%;
+  transform: rotate(180deg);
+}
+
+.instrumentTrack span b {
+  color: #191b1e;
+  display: block;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  position: relative;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  z-index: 1;
+}
+
+.instrumentFocusLine {
+  display: none;
+}
+
+.instrumentFocusLine::before,
+.instrumentFocusLine::after {
+  display: none;
+}
+
+.instrumentYearDial {
+  align-items: center;
+  background: #191b1e;
+  border: 1px solid color-mix(in srgb, var(--active-track-color) 68%, transparent);
+  border-radius: 999px;
+  display: flex;
+  height: 46px;
+  justify-content: center;
+  left: 50%;
+  overflow: hidden;
+  perspective: 420px;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: border-color 260ms ease, box-shadow 260ms ease;
+  width: 92px;
+  z-index: 9;
+}
+
+.instrumentYearDial::before {
+  background: rgba(232, 232, 227, 0.035);
+  content: "";
+  inset: 0 0 50%;
+  pointer-events: none;
+  position: absolute;
+}
+
+.instrumentYearDial::after {
+  background: rgba(0, 0, 0, 0.48);
+  box-shadow: 0 1px 0 rgba(232, 232, 227, 0.05);
+  content: "";
+  height: 1px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 50%;
+}
+
+.instrumentYearDial strong {
+  animation: instrumentYearFlip 520ms cubic-bezier(0.22, 0.74, 0.2, 1) both;
+  backface-visibility: hidden;
+  color: var(--active-track-color);
+  font-size: clamp(22px, 1.8vw, 28px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  position: relative;
+  transform-origin: 50% 0;
+  z-index: 1;
+}
+
+@keyframes instrumentYearFlip {
+  0% {
+    filter: blur(2px);
+    opacity: 0;
+    transform: rotateX(-88deg) translateY(-8px);
+  }
+
+  58% {
+    filter: blur(0);
+    opacity: 1;
+    transform: rotateX(9deg) translateY(1px);
+  }
+
+  78% {
+    transform: rotateX(-3deg) translateY(0);
+  }
+
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: rotateX(0) translateY(0);
+  }
+}
+
+.instrumentConnectors {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 5;
+}
+
+.instrumentConnectors path {
+  --connector-draw-delay: 0ms;
+  --connector-draw-duration: 560ms;
+  --connector-hide-delay: 560ms;
+  --connector-opacity: 1;
+  --connector-retract-delay: 0ms;
+  --connector-retract-duration: 560ms;
+  fill: none;
+  opacity: 0;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  stroke-opacity: 0.72;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transition:
+    stroke-dashoffset var(--connector-retract-duration)
+      cubic-bezier(1, -0.01, 1, 0.99) var(--connector-retract-delay),
+    opacity 0ms linear var(--connector-hide-delay);
+  vector-effect: non-scaling-stroke;
+  will-change: opacity, stroke-dashoffset;
+}
+
+.instrumentConnectors path[data-visible="true"] {
+  opacity: var(--connector-opacity);
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset var(--connector-draw-duration)
+      cubic-bezier(1, -0.01, 1, 0.99) var(--connector-draw-delay),
+    opacity 0ms linear;
+}
+
+.instrumentConnectors circle {
+  display: none;
+  fill: currentColor;
+  opacity: 0;
+  stroke-width: 0;
+  transition: opacity 560ms cubic-bezier(1, -0.01, 1, 0.99);
+  vector-effect: non-scaling-stroke;
+  will-change: opacity;
+}
+
+.instrumentCards {
+  grid-column: 3;
+  justify-self: start;
+  max-width: 330px;
+  width: 100%;
+}
+
+.instrumentCard {
+  --card-track-color: #ed682c;
+  --entry-reveal-y: 18px;
+  background: transparent;
+  box-sizing: border-box;
+  left: 0;
+  min-height: 108px;
+  opacity: 0;
+  padding: 16px 0 20px 20px;
+  position: absolute;
+  top: 50%;
+  translate: 0 var(--entry-reveal-y);
+  transform: translate3d(0, calc(-50% + var(--entry-y, 0px)), 0);
+  transition:
+    opacity 720ms cubic-bezier(1, -0.01, 1, 0.99),
+    translate 720ms cubic-bezier(1, -0.01, 1, 0.99);
+  width: 100%;
+  will-change: transform, translate, opacity;
+}
+
+.instrumentDescription[data-layout-shifting="true"],
+.instrumentCard[data-layout-shifting="true"] {
+  transition:
+    opacity 720ms cubic-bezier(1, -0.01, 1, 0.99),
+    translate 720ms cubic-bezier(1, -0.01, 1, 0.99),
+    transform 560ms cubic-bezier(1, -0.01, 1, 0.99);
+}
+
+.instrumentDescription[data-exiting="true"],
+.instrumentCard[data-exiting="true"] {
+  transition:
+    opacity 180ms cubic-bezier(1, -0.01, 1, 0.99),
+    translate 180ms cubic-bezier(1, -0.01, 1, 0.99),
+    transform 260ms cubic-bezier(1, -0.01, 1, 0.99);
+}
+
+.instrumentCard > span {
+  color: var(--card-track-color);
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+}
+
+.instrumentCard h3 {
+  color: var(--beige-100);
+  font-size: clamp(28px, 2.7vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  margin: 0;
+}
+
+.instrumentCard p {
+  color: rgba(232, 232, 227, 0.56);
+  font-size: 12px;
+  line-height: 1.25;
+  margin: 9px 0 0;
+}
+
+.instrumentCardDescription {
+  color: var(--beige-200) !important;
+  font-size: clamp(12px, 0.9vw, 14px) !important;
+  line-height: 1.3 !important;
+  margin-top: 14px !important;
+}
+
+.instrumentCardSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.instrumentCardSkills li {
+  border: 1px solid color-mix(in srgb, var(--card-track-color) 48%, transparent);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--card-track-color) 72%, var(--beige-100));
+  font-size: 8px;
+  line-height: 1;
+  padding: 4px 7px 5px;
+}
+
+.instrumentCards[data-visible-count="3"] .instrumentCard h3 {
+  font-size: clamp(25px, 2.3vw, 38px);
+}
+
+.flatEdition .instrumentCard h3,
+.flatEdition .instrumentCards[data-visible-count="3"] .instrumentCard h3 {
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+.instrumentCategoryCard {
+  min-height: 124px;
+}
+
+.instrumentCategoryCard > p {
+  color: var(--beige-200);
+  font-size: clamp(12px, 0.9vw, 14px);
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+.instrumentCategoryCard ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.instrumentCategoryCard li {
+  border: 1px solid color-mix(in srgb, var(--card-track-color) 48%, transparent);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--card-track-color) 72%, var(--beige-100));
+  font-size: 8px;
+  line-height: 1;
+  padding: 4px 7px 5px;
+}
+
+.careerTimeline {
+  --timeline-row: 128px;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 176px minmax(280px, 1fr);
+  grid-template-rows: repeat(27, var(--timeline-row));
+  margin: 0 auto;
+  max-width: 1440px;
+  position: relative;
+}
+
+.timelineTracks {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  pointer-events: none;
+  position: relative;
+  z-index: 4;
+}
+
+.timelineTrack {
+  background: var(--track-color);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--track-color) 24%, transparent);
+  height: calc(var(--track-span) * var(--timeline-row));
+  left: var(--track-position);
+  opacity: 0.8;
+  position: absolute;
+  top: calc(var(--track-start) * var(--timeline-row) + 14px);
+  width: 2px;
+}
+
+.timelineTrack::before,
+.timelineTrack::after {
+  background: var(--track-color);
+  border-radius: 50%;
+  content: "";
+  height: 7px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 7px;
+}
+
+.timelineTrack::before {
+  top: 0;
+}
+
+.timelineTrack::after {
+  bottom: 0;
+}
+
+.timelineTrack span {
+  background: #191b1e;
+  border: 1px solid color-mix(in srgb, var(--track-color) 58%, transparent);
+  color: var(--track-color);
+  font-size: 9px;
+  left: 7px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 8px 6px;
+  position: absolute;
+  text-transform: uppercase;
+  top: var(--track-label-shift);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.timelineYears {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  grid-template-rows: repeat(27, var(--timeline-row));
+  position: relative;
+  z-index: 5;
+}
+
+.timelineYears::before {
+  background: rgba(232, 232, 227, 0.2);
+  content: "";
+  left: 50%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.timelineYear {
+  align-items: start;
+  color: rgba(232, 232, 227, 0.48);
+  display: flex;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  padding-top: 8px;
+  position: relative;
+}
+
+.timelineYear::before,
+.timelineYear::after {
+  background: rgba(232, 232, 227, 0.34);
+  content: "";
+  height: 1px;
+  position: absolute;
+  top: 14px;
+  width: 18px;
+}
+
+.timelineYear::before {
+  left: 17px;
+}
+
+.timelineYear::after {
+  right: 17px;
+}
+
+.timelineYear:nth-child(5n + 2)::before,
+.timelineYear:nth-child(5n + 2)::after {
+  background: #ed682c;
+  width: 28px;
+}
+
+.timelineYear span {
+  background: #191b1e;
+  padding: 0 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.timelineMonths {
+  display: grid;
+  grid-template-rows: repeat(12, 1fr);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.timelineMonths i {
+  align-self: start;
+  background: rgba(232, 232, 227, 0.16);
+  display: block;
+  height: 1px;
+  justify-self: center;
+  width: 116px;
+}
+
+.timelineMonths i:nth-child(3n + 1) {
+  background: rgba(232, 232, 227, 0.27);
+  width: 148px;
+}
+
+.timelineMonths i:first-child {
+  background: rgba(237, 104, 44, 0.5);
+  height: 2px;
+  width: 164px;
+}
+
+.timelineEntry {
+  align-self: stretch;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(280px, 1fr) 176px minmax(280px, 1fr);
+  min-height: 0;
+  pointer-events: none;
+  position: relative;
+  z-index: 3;
+}
+
+.timelineEntry::before {
+  background: var(--entry-track-color);
+  content: "";
+  height: 1px;
+  left: calc(50% - 88px + var(--entry-track-offset));
+  opacity: 0.68;
+  position: absolute;
+  right: calc(50% - 124px);
+  top: 14px;
+}
+
+.timelineEntry::after {
+  background: #191b1e;
+  border: 2px solid var(--entry-track-color);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--entry-track-color) 16%, transparent);
+  content: "";
+  height: 8px;
+  left: calc(50% - 92px + var(--entry-track-offset));
+  position: absolute;
+  top: 10px;
+  width: 8px;
+}
+
+.timelineEntryLeft,
+.timelineEntryRight {
+  align-self: start;
+  background: rgba(25, 27, 30, 0.94);
+  border-top: 1px solid rgba(232, 232, 227, 0.28);
+  min-height: 150px;
+  padding: 20px 0 24px;
+  position: sticky;
+  top: 24vh;
+}
+
+.timelineEntryLeft {
+  grid-column: 1;
+  margin-right: 36px;
+  padding-right: 28px;
+}
+
+.timelineEntryRight {
+  grid-column: 3;
+  margin-left: 36px;
+  padding-left: 28px;
+}
+
+.timelineEntryRight > span {
+  color: #ed682c;
+  display: block;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.timelineEntryRight h3 {
+  color: var(--beige-100);
+  font-size: clamp(38px, 4.1vw, 70px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  margin: 0;
+}
+
+.timelineEntryRight p {
+  color: rgba(232, 232, 227, 0.56);
+  font-size: 15px;
+  line-height: 1.25;
+  margin: 14px 0 0;
+}
+
+.timelineEntryLeft > p {
+  color: var(--beige-200);
+  font-size: clamp(18px, 1.6vw, 25px);
+  line-height: 1.18;
+  margin: 0;
+  max-width: 560px;
+}
+
+.timelineEntryLeft ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.timelineEntryLeft li {
+  border: 1px solid rgba(232, 232, 227, 0.2);
+  border-radius: 999px;
+  color: rgba(232, 232, 227, 0.58);
+  font-size: 11px;
+  line-height: 1;
+  padding: 7px 10px 8px;
+}
+
+.timelineEntryParallel {
+  opacity: 0.46;
+  z-index: 1;
+}
+
+.timelineEntryParallel .timelineEntryLeft,
+.timelineEntryParallel .timelineEntryRight {
+  top: calc(24vh + 190px);
+}
+
+.timelineEntryParallel .timelineEntryLeft {
+  margin-right: 74px;
+}
+
+.timelineEntryParallel .timelineEntryRight {
+  margin-left: 74px;
 }
 
 .problemHome {
@@ -2183,6 +3533,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .globalGrain {
+    animation: none;
+  }
+
   .heroIntroduction {
     visibility: visible;
   }
@@ -2196,6 +3550,33 @@
   .scrollHighlightCharacter {
     opacity: 1;
     will-change: auto;
+  }
+
+  .instrumentDescription,
+  .instrumentCard,
+  .instrumentTrack,
+  .instrumentConnectors path,
+  .instrumentConnectors circle {
+    transition: none;
+  }
+
+  .instrumentProjectedTracks [data-instrument-track-curve],
+  .instrumentProjectedTracks [data-instrument-track-caps],
+  .instrumentProjectedTracks [data-instrument-track-ribbon],
+  .instrumentProjectedTracks [data-instrument-track-label],
+  .instrumentConnectors path {
+    transition: none !important;
+  }
+
+  .instrumentYear {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .instrumentTrack span {
+    opacity: 1 !important;
+    transition: none !important;
+    transform: translate(-50%, -50%) !important;
   }
 
 }
@@ -2236,6 +3617,11 @@
   .sectionHeader h2,
   .problemLead h2,
   .faqHeader h2 {
+    font-size: 78px;
+  }
+
+  .heroClaim h1,
+  .brandOrbitHeading .sectionTitleReveal {
     font-size: 78px;
   }
 
@@ -2414,6 +3800,11 @@
     padding-top: 82px;
   }
 
+  .approachHome {
+    min-height: auto;
+    padding: 112px var(--margin) 120px;
+  }
+
   .heroLogoMass {
     bottom: -4%;
     left: -4%;
@@ -2429,7 +3820,7 @@
   }
 
   .heroClaim h1 {
-    font-size: 29px;
+    font-size: 48px;
   }
 
   .heroClaim p {
@@ -2521,23 +3912,81 @@
 
   .brandsHome {
     min-height: 0;
-    padding-bottom: 82px;
+    padding-bottom: 0;
+  }
+
+  .worksHome {
+    background: transparent;
+    padding-top: 190px;
   }
 
   .brandOrbitStage {
-    min-height: 720px;
+    min-height: 820px;
   }
 
   .brandOrbitField {
-    inset: -100px 0;
+    inset: -120px calc(var(--margin) * -1);
+  }
+
+  .flatOrbitRing {
+    height: min(72%, 720px);
+    width: min(86vw, 600px);
+  }
+
+  .flatOrbitAxisHorizontal {
+    width: 94vw;
+  }
+
+  .flatOrbitAxisVertical {
+    height: 76%;
+  }
+
+  .flatOrbitCoordinate {
+    display: none;
+  }
+
+  .flatOrbitNode {
+    height: 76px;
+    width: 76px;
+  }
+
+  .flatOrbitNode::before {
+    left: -5px;
+    right: -5px;
+  }
+
+  .flatOrbitNode::after {
+    bottom: -5px;
+    top: -5px;
+  }
+
+  .flatOrbitIndex {
+    font-size: 6px;
+    left: 6px;
+    top: 6px;
+  }
+
+  .flatOrbitLogo {
+    height: 40px;
+    width: 52px;
+  }
+
+  .flatOrbitLogo img,
+  .flatOrbitLogo img.flatOrbitLogo_compact,
+  .flatOrbitLogo img.flatOrbitLogo_small,
+  .flatOrbitLogo img.flatOrbitLogo_chevrolet-width {
+    height: 30px;
+    width: 46px;
   }
 
   .brandOrbitCenter {
-    width: min(72vw, 320px);
+    max-width: calc(100vw - 28px);
+    top: -34px;
+    width: calc(100vw - 28px);
   }
 
   .brandOrbitHeading .sectionTitleReveal {
-    font-size: clamp(30px, 8vw, 42px);
+    font-size: 48px;
   }
 
   .brandOrbitFace {
@@ -2816,13 +4265,21 @@
   }
 
   .heroClaim h1 {
-    font-size: 18px;
+    font-size: 38px;
     white-space: normal;
+  }
+
+  .brandOrbitHeading .sectionTitleReveal {
+    font-size: 38px;
   }
 
   .heroClaim p {
     font-size: 15px;
     margin-top: 20px;
+  }
+
+  .brandsStatement {
+    font-size: 15px;
   }
 
   .principleGrid article {
@@ -2890,5 +4347,476 @@
 
   .problemRows p {
     font-size: 21px;
+  }
+}
+
+/* Monolog v3: the glass coins become the material language for the hero and timeline. */
+.glassEdition .heroHome {
+  background:
+    radial-gradient(circle at 50% 73%, rgba(55, 64, 72, 0.28), transparent 34%),
+    radial-gradient(circle at 22% 92%, rgba(237, 104, 44, 0.08), transparent 27%),
+    #101214;
+  color: var(--beige-100);
+  isolation: isolate;
+}
+
+.glassEdition .heroHome::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(237, 104, 44, 0.17),
+    rgba(79, 141, 255, 0.12) 38%,
+    transparent 72%
+  );
+  content: "";
+  filter: blur(28px);
+  inset: 52% 12% -8%;
+  opacity: 0.82;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.heroGlassLogoMount {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.heroGlassCanvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.heroGlassCaustic {
+  background: linear-gradient(90deg, transparent, rgba(237, 104, 44, 0.7), rgba(79, 141, 255, 0.55), transparent);
+  bottom: 2%;
+  filter: blur(9px);
+  height: 3px;
+  left: 18%;
+  opacity: 0.68;
+  position: absolute;
+  right: 18%;
+  transform: perspective(300px) rotateX(58deg);
+  z-index: 1;
+}
+
+.glassEdition .heroClaim {
+  transform: translateY(-17vh);
+}
+
+.glassEdition .headlineTyperChar,
+.glassEdition .heroClaim p {
+  color: var(--beige-100);
+}
+
+.glassEdition .heroClaim p {
+  color: rgba(232, 232, 227, 0.7);
+}
+
+.glassEdition .timelineInstrumentSticky {
+  perspective: 1400px;
+}
+
+.glassEdition .instrumentScaleViewport {
+  backdrop-filter: blur(9px) saturate(1.25);
+  -webkit-backdrop-filter: blur(9px) saturate(1.25);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.012));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 116px;
+  box-shadow:
+    inset 12px 0 24px rgba(255, 255, 255, 0.035),
+    inset -12px 0 24px rgba(0, 0, 0, 0.2),
+    0 34px 70px rgba(0, 0, 0, 0.24);
+  margin: 54px 0;
+}
+
+.glassEdition .instrumentDescription,
+.glassEdition .instrumentCard {
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  background:
+    radial-gradient(circle at 10% 0, color-mix(in srgb, var(--card-track-color) 16%, transparent), transparent 40%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset -14px -16px 28px rgba(0, 0, 0, 0.12),
+    0 24px 44px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.glassEdition .instrumentDescription {
+  padding: 22px 24px;
+}
+
+.glassEdition .instrumentCard {
+  padding: 22px 24px;
+}
+
+.glassEdition .instrumentDescription::after,
+.glassEdition .instrumentCard::after {
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.16) 48%, transparent 58%);
+  content: "";
+  inset: -80% -25%;
+  pointer-events: none;
+  position: absolute;
+  transform: rotate(-8deg);
+}
+
+.glassEdition .instrumentYearDial {
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  background:
+    radial-gradient(circle at 28% 16%, rgba(255, 255, 255, 0.25), transparent 22%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025));
+  border-radius: 50%;
+  box-shadow:
+    inset -10px -10px 20px rgba(0, 0, 0, 0.24),
+    inset 8px 7px 18px rgba(255, 255, 255, 0.12),
+    0 0 32px color-mix(in srgb, var(--active-track-color) 24%, transparent);
+  height: 112px;
+  width: 112px;
+}
+
+.glassEdition .instrumentYearDial::before {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), transparent 48%);
+  inset: 0;
+}
+
+.glassEdition .instrumentTrack {
+  box-shadow:
+    0 0 8px var(--instrument-track-color),
+    0 0 24px color-mix(in srgb, var(--instrument-track-color) 38%, transparent);
+  opacity: 0.72;
+}
+
+.glassEdition .instrumentConnectors path {
+  filter: drop-shadow(0 0 5px currentColor);
+  stroke-opacity: 0.82;
+}
+
+.glassEdition .instrumentConnectors circle {
+  fill: rgba(255, 255, 255, 0.12);
+  filter: drop-shadow(0 0 7px currentColor);
+}
+
+@media (max-width: 860px) {
+  .glassEdition .heroClaim {
+    transform: translateY(-16vh);
+  }
+
+  .glassEdition .instrumentScaleViewport {
+    border-radius: 72px;
+    margin: 28px 0;
+  }
+
+  .glassEdition .instrumentDescription,
+  .glassEdition .instrumentCard {
+    border-radius: 14px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .glassEdition .heroClaim {
+    transform: translateY(-17vh);
+  }
+
+  .glassEdition .instrumentYearDial {
+    height: 82px;
+    width: 82px;
+  }
+}
+
+@media (max-width: 860px) {
+  .experienceHome {
+    padding: 92px var(--margin) 120px;
+  }
+
+  .timelineInstrument {
+    height: calc(100svh + 3900px);
+    margin-left: calc(var(--margin) * -1);
+    margin-right: calc(var(--margin) * -1);
+  }
+
+  .timelineInstrumentSticky {
+    gap: 18px;
+    grid-template-columns: 72px minmax(0, 1fr);
+    height: 100svh;
+    min-height: 0;
+    padding: 0 var(--margin);
+  }
+
+  .instrumentFrame {
+    inset: 20px var(--margin);
+  }
+
+  .instrumentFrame span:last-child {
+    display: none;
+  }
+
+  .instrumentScaleViewport {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .instrumentMonths i {
+    width: 20px;
+  }
+
+  .instrumentMonths i:nth-child(3n + 1) {
+    width: 30px;
+  }
+
+  .instrumentMonths i:first-child {
+    width: 44px;
+  }
+
+  .instrumentTrack span,
+  .instrumentScaleViewport[data-project-tracks="true"] .instrumentTrack span {
+    display: none;
+  }
+
+  .instrumentScaleViewport[data-project-tracks="true"] .instrumentTrack span {
+    display: block;
+    visibility: hidden;
+  }
+
+  .instrumentFocusLine {
+    left: 0;
+    right: 0;
+  }
+
+  .instrumentConnectors {
+    display: none;
+  }
+
+  .instrumentDescriptions {
+    display: none;
+  }
+
+  .instrumentDescription {
+    background: rgba(25, 27, 30, 0.94);
+    padding: 18px 0 0 18px;
+  }
+
+  .instrumentDescription > p {
+    font-size: 16px;
+  }
+
+  .instrumentDescription ul {
+    gap: 5px;
+    margin-top: 14px;
+  }
+
+  .instrumentDescription li {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+
+  .instrumentCards {
+    align-self: stretch;
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .instrumentCard {
+    min-height: 94px;
+    padding: 14px 0 15px 16px;
+  }
+
+  .instrumentCard h3 {
+    font-size: 30px;
+  }
+
+  .instrumentCard p {
+    font-size: 11px;
+  }
+
+  .instrumentYearDial {
+    height: 42px;
+    width: 72px;
+  }
+
+  .instrumentYearDial strong {
+    font-size: 22px;
+  }
+
+  .timelineHeader {
+    display: block;
+    margin-bottom: 78px;
+  }
+
+  .timelineHeader h2 {
+    font-size: 48px;
+    margin-top: 26px;
+  }
+
+  .timelineHeader > p {
+    margin-top: 22px;
+    max-width: 420px;
+  }
+
+  .careerTimeline {
+    --timeline-row: 190px;
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .timelineTracks {
+    grid-column: 1;
+  }
+
+  .timelineTrack span {
+    display: none;
+  }
+
+  .timelineMonths i {
+    justify-self: start;
+    width: 44px;
+  }
+
+  .timelineMonths i:nth-child(3n + 1) {
+    width: 56px;
+  }
+
+  .timelineMonths i:first-child {
+    width: 64px;
+  }
+
+  .timelineYears {
+    grid-column: 1;
+  }
+
+  .timelineYear {
+    justify-content: flex-start;
+  }
+
+  .timelineYear::before {
+    display: none;
+  }
+
+  .timelineYear::after {
+    left: 42px;
+    right: auto;
+    width: 14px;
+  }
+
+  .timelineYear:nth-child(5n + 2)::after {
+    width: 20px;
+  }
+
+  .timelineYears::before {
+    left: 48px;
+  }
+
+  .timelineYear span {
+    padding-left: 0;
+  }
+
+  .timelineEntry {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    margin-left: 18px;
+  }
+
+  .timelineEntry::before {
+    left: calc(var(--entry-track-mobile-offset) - 96px);
+    right: auto;
+    width: calc(96px - var(--entry-track-mobile-offset));
+  }
+
+  .timelineEntry::after {
+    left: calc(var(--entry-track-mobile-offset) - 100px);
+  }
+
+  .timelineEntryLeft,
+  .timelineEntryRight {
+    margin-left: 0;
+    margin-right: 0;
+    min-height: 0;
+    padding: 16px 16px 18px;
+  }
+
+  .timelineEntryRight {
+    order: 1;
+    top: 112px;
+  }
+
+  .timelineEntryLeft {
+    border-top: 0;
+    order: 2;
+    position: relative;
+    top: auto;
+  }
+
+  .timelineEntryRight h3 {
+    font-size: 42px;
+  }
+
+  .timelineEntryLeft > p {
+    font-size: 17px;
+  }
+
+  .timelineEntryLeft ul {
+    margin-top: 18px;
+  }
+
+  .timelineEntryParallel {
+    opacity: 0.32;
+  }
+
+  .timelineEntryParallel .timelineEntryRight {
+    top: 250px;
+  }
+
+  .timelineEntryParallel .timelineEntryLeft {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .timelineHeader h2 {
+    font-size: 38px;
+  }
+
+  .careerTimeline {
+    --timeline-row: 178px;
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .timelineEntry {
+    margin-left: 10px;
+  }
+
+  .timelineEntry::before {
+    left: calc(var(--entry-track-mobile-offset) - 78px);
+    width: calc(78px - var(--entry-track-mobile-offset));
+  }
+
+  .timelineEntry::after {
+    left: calc(var(--entry-track-mobile-offset) - 82px);
+  }
+
+  .timelineEntryRight h3 {
+    font-size: 34px;
+  }
+
+  .timelineEntryRight p {
+    font-size: 13px;
+  }
+
+  .timelineEntryLeft > p {
+    font-size: 15px;
+  }
+
+  .timelineEntryLeft li {
+    font-size: 10px;
   }
 }

@@ -1,504 +1,500 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import ElyaPrototype from "./ElyaPrototype";
 import styles from "./elya.module.css";
 
 export const metadata: Metadata = {
-  title: "Elya — Healthcare, made reachable | Raúl Yslas",
+  title: "Elya — Redesigning healthcare access | Raúl Yslas",
   description:
-    "A Material 3 Expressive redesign of Elya, a digital healthcare product that helps patients find, book, and manage care with confidence.",
+    "Research, strategy, brand and product design for Elya: a simpler, more human way to access at-home and online healthcare.",
 };
 
-const principles = [
+const services = [
+  "UX research",
+  "Product strategy",
+  "Information architecture",
+  "UX & UI design",
+  "Branding",
+  "Interaction design",
+  "Motion design",
+  "Digital marketing",
+];
+
+const researchGoals = [
+  "Understand how people currently find and book medical attention.",
+  "Identify the delays, trust barriers and information gaps in that process.",
+  "Test whether telemedicine and at-home visits felt desirable and credible.",
+  "Define the habits, motivations and concerns of Elya’s core user.",
+];
+
+const productAreas = [
   {
     number: "01",
-    title: "Speak human",
-    body: "Replace medical-system language with clear choices based on what the patient needs right now.",
+    title: "Access",
+    items: ["Register", "Log in", "Profile"],
   },
   {
     number: "02",
-    title: "Show the next step",
-    body: "Make every screen resolve uncertainty and reveal one confident action at a time.",
+    title: "Find care",
+    items: ["At-home visit", "Online visit", "Date & time", "Confirmation"],
   },
   {
     number: "03",
-    title: "Express, then reassure",
-    body: "Use shape, color, and scale to feel warm and distinctive without losing clinical trust.",
+    title: "Care relationship",
+    items: ["Doctor profile", "Secure messages", "Follow-up"],
+  },
+  {
+    number: "04",
+    title: "Treatment",
+    items: ["Diagnosis", "Prescription", "Medication", "Progress"],
+  },
+  {
+    number: "05",
+    title: "Account",
+    items: ["Visit history", "Payment", "Help", "S.O.S."],
   },
 ];
 
-function StatusBar() {
-  return (
-    <div className={styles.statusBar} aria-hidden="true">
-      <span>9:41</span>
-      <span className={styles.statusSignals}>● ◒ ▰</span>
-    </div>
-  );
-}
-
-function BottomNav({ active }: { active: "home" | "explore" }) {
-  const items = [
-    ["home", "⌂", "Home"],
-    ["explore", "⌕", "Explore"],
-    ["visits", "▦", "Visits"],
-    ["profile", "○", "Profile"],
-  ] as const;
-
-  return (
-    <div className={styles.bottomNav} aria-label="App navigation">
-      {items.map(([key, icon, label]) => (
-        <div className={key === active ? styles.navActive : ""} key={key}>
-          <b>{icon}</b>
-          <span>{label}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Phone({
-  children,
-  label,
-  className = "",
-}: {
-  children: React.ReactNode;
-  label: string;
-  className?: string;
-}) {
-  return (
-    <div className={`${styles.phone} ${className}`} aria-label={label}>
-      <div className={styles.phoneScreen}>{children}</div>
-    </div>
-  );
-}
-
-function BrandMark() {
-  return <span className={styles.brandMark} aria-hidden="true" />;
-}
-
-function WelcomeScreen() {
-  return (
-    <Phone label="Elya welcome screen" className={styles.welcomePhone}>
-      <StatusBar />
-      <div className={styles.welcomeContent}>
-        <div className={styles.appBrand}>
-          <BrandMark />
-          <span>elya</span>
-        </div>
-        <div className={styles.welcomeArt} aria-hidden="true">
-          <span className={styles.blobPrimary} />
-          <span className={styles.blobYellow} />
-          <span className={styles.blobCoral} />
-        </div>
-        <h3>
-          Care, closer
-          <br />
-          to you.
-        </h3>
-        <p>
-          Talk to trusted doctors, book visits, and keep your health moving
-          without the friction.
-        </p>
-        <div className={styles.primaryButton}>Get started</div>
-        <span className={styles.textButton}>I already have an account</span>
-      </div>
-    </Phone>
-  );
-}
-
-function HomeScreen() {
-  return (
-    <Phone label="Elya personal home screen">
-      <StatusBar />
-      <div className={styles.appContent}>
-        <div className={styles.screenTopline}>
-          <div>
-            <p className={styles.appEyebrow}>Good morning</p>
-            <h3>Sofía</h3>
-          </div>
-          <div className={styles.avatar}>SO</div>
-        </div>
-        <div className={styles.searchField}>
-          <b>⌕</b>
-          <span>Search doctors, symptoms…</span>
-        </div>
-        <div className={styles.checkinCard}>
-          <h4>How are you feeling today?</h4>
-          <p>Tell us what’s going on and we’ll guide you.</p>
-          <span className={styles.smallButton}>Start a check-in</span>
-          <span className={styles.cardOrbit} aria-hidden="true" />
-        </div>
-        <div className={styles.sectionLabel}>
-          <h4>Coming up</h4>
-          <span>See all</span>
-        </div>
-        <div className={styles.appointmentCard}>
-          <div className={styles.dateBlock}>
-            24<small>APR</small>
-          </div>
-          <div>
-            <strong>Dra. Valeria Ortiz</strong>
-            <p>General medicine · 10:30</p>
-          </div>
-          <b>›</b>
-        </div>
-        <div className={styles.sectionLabel}>
-          <h4>Quick actions</h4>
-        </div>
-        <div className={styles.quickGrid}>
-          <div>
-            <span>✚</span>
-            <strong>Book a visit</strong>
-            <small>In-person or online</small>
-          </div>
-          <div>
-            <span>▤</span>
-            <strong>My results</strong>
-            <small>Labs and documents</small>
-          </div>
-        </div>
-      </div>
-      <BottomNav active="home" />
-    </Phone>
-  );
-}
-
-function CareScreen() {
-  return (
-    <Phone label="Elya care discovery screen">
-      <StatusBar />
-      <div className={styles.appContent}>
-        <div className={styles.screenTopline}>
-          <div>
-            <p className={styles.appEyebrow}>Find care</p>
-            <h3>
-              What do you
-              <br />
-              need today?
-            </h3>
-          </div>
-          <div className={styles.iconButton}>⌕</div>
-        </div>
-        <div className={styles.chips}>
-          <span className={styles.chipActive}>Feeling unwell</span>
-          <span>Routine care</span>
-          <span>A prescription</span>
-          <span>Lab tests</span>
-        </div>
-        <div className={styles.careGrid}>
-          <div className={styles.careCard}>
-            <b>◌</b>
-            <strong>Talk now</strong>
-            <small>A doctor in about 8 min</small>
-          </div>
-          <div className={styles.careCard}>
-            <b>⌖</b>
-            <strong>Visit nearby</strong>
-            <small>Clinics around you</small>
-          </div>
-          <div className={styles.careGuide}>
-            <strong>Not sure where to start?</strong>
-            <small>
-              Answer a few simple questions and Elya will suggest the right
-              care path.
-            </small>
-            <b>→</b>
-          </div>
-        </div>
-        <div className={styles.sectionLabel}>
-          <h4>Popular specialties</h4>
-          <span>View all</span>
-        </div>
-        <div className={styles.specialtyCard}>
-          <div>♡</div>
-          <span>
-            <strong>General medicine</strong>
-            <small>Everyday health concerns</small>
-          </span>
-          <b>›</b>
-        </div>
-      </div>
-      <BottomNav active="explore" />
-    </Phone>
-  );
-}
-
-function DoctorScreen() {
-  return (
-    <Phone label="Elya doctor profile and appointment booking screen">
-      <StatusBar />
-      <div className={styles.doctorHero}>
-        <span className={styles.backButton}>‹</span>
-        <span className={styles.doctorPortrait} aria-hidden="true" />
-      </div>
-      <div className={styles.doctorContent}>
-        <p className={styles.appEyebrow}>General medicine</p>
-        <h3>Dra. Valeria Ortiz</h3>
-        <p className={styles.rating}>
-          ★ 4.9 <span>· 128 reviews</span>
-        </p>
-        <div className={styles.doctorFacts}>
-          <div>
-            <strong>9 yrs</strong>
-            Experience
-          </div>
-          <div>
-            <strong>1,240</strong>
-            Patients
-          </div>
-          <div>
-            <strong>ES · EN</strong>
-            Languages
-          </div>
-        </div>
-        <div className={styles.sectionLabel}>
-          <h4>Choose a day</h4>
-          <span>April</span>
-        </div>
-        <div className={styles.dayPicker}>
-          {[
-            ["TUE", "22"],
-            ["WED", "23"],
-            ["THU", "24"],
-            ["FRI", "25"],
-            ["SAT", "26"],
-          ].map(([day, date]) => (
-            <span className={date === "24" ? styles.dayActive : ""} key={date}>
-              {day}
-              <b>{date}</b>
-            </span>
-          ))}
-        </div>
-        <div className={styles.sectionLabel}>
-          <h4>Available times</h4>
-        </div>
-        <div className={styles.timePicker}>
-          <span>09:30</span>
-          <span className={styles.timeActive}>10:30</span>
-          <span>12:00</span>
-        </div>
-      </div>
-      <div className={styles.bookingButton}>Book for 24 April · 10:30</div>
-    </Phone>
-  );
-}
-
-function ConfirmationScreen() {
-  return (
-    <Phone label="Elya appointment confirmation screen">
-      <StatusBar />
-      <div className={styles.confirmationContent}>
-        <div className={styles.checkBlob}>
-          <span>✓</span>
-        </div>
-        <h3>
-          You’re all set,
-          <br />
-          Sofía.
-        </h3>
-        <p>
-          Your appointment is confirmed. We’ll remind you before it starts.
-        </p>
-        <div className={styles.ticket}>
-          <div className={styles.ticketDoctor}>
-            <div>VO</div>
-            <span>
-              <strong>Dra. Valeria Ortiz</strong>
-              <small>General medicine</small>
-            </span>
-          </div>
-          <div className={styles.ticketGrid}>
-            <span>
-              Date<strong>Thu, 24 April</strong>
-            </span>
-            <span>
-              Time<strong>10:30 AM</strong>
-            </span>
-            <span>
-              Format<strong>Video visit</strong>
-            </span>
-            <span>
-              Duration<strong>30 minutes</strong>
-            </span>
-          </div>
-        </div>
-        <div className={styles.confirmActions}>
-          <div className={styles.primaryButton}>Add to calendar</div>
-          <div className={styles.tonalButton}>Back to home</div>
-        </div>
-      </div>
-    </Phone>
-  );
-}
+const materialPrinciples = [
+  {
+    title: "Recognisably Elya",
+    body: "Cyan, deep blue, warm yellow, generous white space and the original soft dimensional treatment remain the visual foundation.",
+  },
+  {
+    title: "Material, not generic",
+    body: "Material 3 supplies behaviour—state layers, focus, elevation, shape and component logic—without replacing the brand with default styling.",
+  },
+  {
+    title: "Trust through clarity",
+    body: "Persistent labels, legible contrast, understandable status and one primary decision per view reduce anxiety in a high-stakes journey.",
+  },
+];
 
 export default function ElyaCaseStudy() {
   return (
     <main className={styles.casePage}>
       <header className={styles.caseHeader}>
-        <a href="/#projects">Raúl Yslas</a>
-        <span>Elya / Digital healthcare</span>
-        <a href="/#projects">Back to work ↙</a>
+        <a href="/" aria-label="Back to Raúl Yslas portfolio">
+          RY/Y
+        </a>
+        <span>Elya / Product case</span>
+        <a href="#prototype">Interactive prototype ↘</a>
       </header>
 
-      <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <p>Product redesign · Material 3 Expressive</p>
-          <h1>
-            Healthcare,
-            <br />
-            made reachable.
-          </h1>
-          <div>
-            <p>
-              Elya helps people access everyday healthcare. The redesign turns
-              a functional but fragmented experience into a clear, warm journey
-              from uncertainty to confirmed care.
-            </p>
-            <dl>
-              <div>
-                <dt>Role</dt>
-                <dd>Product design / Art direction</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Patient journey / Mobile product</dd>
-              </div>
-              <div>
-                <dt>System</dt>
-                <dd>Material 3 Expressive</dd>
-              </div>
-            </dl>
-          </div>
+      <section className={styles.hero} aria-labelledby="case-title">
+        <Image
+          alt="Elya healthcare application being used on a phone"
+          className={styles.heroImage}
+          fill
+          priority
+          sizes="100vw"
+          src="/assets/elya/cover.jpg"
+          unoptimized
+        />
+        <div className={styles.heroShade} />
+        <div className={styles.heroTopline}>
+          <p>Research / Strategy / Brand / Product</p>
+          <p>Healthcare · Mexico</p>
         </div>
-
-        <div className={styles.heroStage}>
-          <div className={styles.heroPhoneLeft}>
-            <WelcomeScreen />
-          </div>
-          <div className={styles.heroPhoneCenter}>
-            <HomeScreen />
-          </div>
-          <div className={styles.heroPhoneRight}>
-            <CareScreen />
-          </div>
+        <div className={styles.heroTitle}>
+          <p>Elya</p>
+          <h1 id="case-title">Redesigning healthcare access.</h1>
+          <span>From refining the idea to a development-ready product.</span>
         </div>
       </section>
 
-      <section className={styles.contextSection}>
-        <p className={styles.caseLabel}>The opportunity</p>
-        <h2>
-          The original product made healthcare available. The new experience
-          makes it feel approachable.
-        </h2>
-        <div className={styles.contextGrid}>
+      <section className={styles.mission} aria-labelledby="mission-title">
+        <div className={styles.sectionLabel}>The mission</div>
+        <div className={styles.missionCopy}>
+          <h2 id="mission-title">
+            Care that is available, understandable and human.
+          </h2>
           <p>
-            The earlier interface treated registration, discovery, and booking
-            as separate system tasks. It worked, but it asked patients to
-            understand the structure of the service before getting help.
+            Elya’s mission is to facilitate access to healthcare through a
+            simple and enjoyable experience: delivering peace of mind through a
+            constant connection between doctor and patient, and promoting a
+            preventative approach to medicine.
           </p>
           <p>
-            The redesign begins with intent: how someone feels, what they need,
-            and how quickly they need it. The interface then progressively
-            reveals the right care path.
+            The service combines at-home visits and telemedicine at an
+            affordable rate, including treatment follow-ups and the information
+            a patient needs after speaking with a doctor.
           </p>
         </div>
       </section>
 
-      <section className={styles.principlesSection}>
-        <div className={styles.sectionIntro}>
-          <p className={styles.caseLabel}>Experience principles</p>
-          <h2>Expressive enough to feel alive. Structured enough to earn trust.</h2>
+      <section className={styles.roleSection}>
+        <div className={styles.roleStatement}>
+          <span>My role</span>
+          <p>
+            I helped turn the team’s vision into a brand, a tangible product and
+            an end-to-end experience—from early research and business-model
+            exercises to a user-tested, high-fidelity deliverable ready for
+            development.
+          </p>
         </div>
-        <div className={styles.principlesGrid}>
-          {principles.map((principle) => (
-            <article key={principle.number}>
-              <span>{principle.number}</span>
+        <div className={styles.services}>
+          <span>Services delivered</span>
+          <ul>
+            {services.map((service) => (
+              <li key={service}>{service}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <nav className={styles.processRail} aria-label="Elya design process">
+        {["Research", "Architecture", "Wireframing", "Testing", "Hi-fi"].map(
+          (step, index) => (
+            <a href={`#process-${index + 1}`} key={step}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {step}
+            </a>
+          ),
+        )}
+      </nav>
+
+      <section
+        className={`${styles.processSection} ${styles.researchSection}`}
+        id="process-1"
+      >
+        <div className={styles.processNumber}>01</div>
+        <div className={styles.processHeading}>
+          <span>Research</span>
+          <h2>Start with how people actually seek care.</h2>
+        </div>
+        <div className={styles.researchIntro}>
+          <p>
+            I began with desk and competitive research, followed by a survey of
+            around 120 people. The findings shaped a proto-persona and the
+            interview guide for 20 discovery conversations about access, trust,
+            digital habits and the proof of concept.
+          </p>
+        </div>
+        <div className={styles.metricGrid}>
+          <article>
+            <strong>120</strong>
+            <span>Survey participants</span>
+          </article>
+          <article>
+            <strong>20</strong>
+            <span>Discovery interviews</span>
+          </article>
+          <article>
+            <strong>06</strong>
+            <span>Concept-proof sessions</span>
+          </article>
+          <article>
+            <strong>20</strong>
+            <span>Usability sessions</span>
+          </article>
+        </div>
+        <div className={styles.researchGoals}>
+          <span>Research goals</span>
+          <ol>
+            {researchGoals.map((goal, index) => (
+              <li key={goal}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {goal}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className={styles.personaSection} aria-labelledby="persona-title">
+        <div className={styles.personaImage}>
+          <Image
+            alt="Tanya, the representative Elya user persona"
+            fill
+            sizes="(max-width: 800px) 100vw, 42vw"
+            src="/assets/elya/user-persona.jpg"
+            unoptimized
+          />
+        </div>
+        <div className={styles.personaCopy}>
+          <span>User persona</span>
+          <h2 id="persona-title">Tanya, 32.</h2>
+          <p className={styles.personaMeta}>
+            Brand manager · Mexico City · Time-poor · Digitally confident
+          </p>
+          <p>
+            Tanya uses technology to make daily life more practical. She seeks
+            professional help as soon as something feels out of balance, but
+            long delays and impersonal consultations often push her toward
+            searching online, self-medicating or simply waiting.
+          </p>
+          <dl className={styles.personaNeeds}>
+            <div>
+              <dt>Objective</dt>
+              <dd>Get professional attention without losing momentum.</dd>
+            </div>
+            <div>
+              <dt>Need</dt>
+              <dd>Fast access and enough information to feel reassured.</dd>
+            </div>
+            <div>
+              <dt>Frustration</dt>
+              <dd>Slow booking, high prices and cold, abbreviated care.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section className={styles.insightSection} aria-labelledby="insight-title">
+        <div className={styles.sectionLabel}>A pivotal insight</div>
+        <div className={styles.insightCopy}>
+          <h2 id="insight-title">
+            Access was only half the problem. People also needed peace of mind.
+          </h2>
+          <blockquote>
+            “Consultations tend to be cold, short and impersonal. You leave
+            without really understanding your condition, with a prescription
+            full of medicines you know little about—and no chance to ask the
+            questions that come later.”
+            <cite>Mariana M. · 35</cite>
+          </blockquote>
+        </div>
+        <div className={styles.insightOutcome}>
+          <span>Design response</span>
+          <ul>
+            <li>Warm, empathetic consultation standards.</li>
+            <li>Clear information about the condition and treatment.</li>
+            <li>Medication support and progress tracking.</li>
+            <li>Routine follow-up and continued access to the doctor.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.architectureSection} id="process-2">
+        <div className={styles.processNumber}>02</div>
+        <div className={styles.processHeading}>
+          <span>Information architecture</span>
+          <h2>Organise the service around a continuing care relationship.</h2>
+        </div>
+        <p className={styles.architectureIntro}>
+          Research insights became an initial information architecture. Card
+          sorting with the team and prospective patients helped establish the
+          most logical way to move from access, to consultation, to treatment
+          and follow-up.
+        </p>
+        <div className={styles.architectureMap}>
+          <div className={styles.architectureRoot}>
+            <span className={styles.brandDots} aria-hidden="true" />
+            <strong>Elya</strong>
+            <small>Patient experience</small>
+          </div>
+          <div className={styles.architectureBranches}>
+            {productAreas.map((area) => (
+              <article key={area.number}>
+                <span>{area.number}</span>
+                <h3>{area.title}</h3>
+                <ul>
+                  {area.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.wireframeSection} id="process-3">
+        <div className={styles.wireframeCopy}>
+          <div className={styles.processNumber}>03</div>
+          <div className={styles.processHeading}>
+            <span>Wireframing & prototyping</span>
+            <h2>Draw the service before decorating the interface.</h2>
+          </div>
+          <p>
+            I first mapped the architecture by hand with the team, then moved
+            into mid-fidelity screens for six concept-proof sessions. The
+            sequence below shows the same booking decision progressing from a
+            sketch to a testable structure and then to the original visual
+            design.
+          </p>
+        </div>
+        <div className={styles.wireframeImage}>
+          <Image
+            alt="Elya booking screen evolving from hand sketch to wireframe and final interface"
+            fill
+            sizes="100vw"
+            src="/assets/elya/wireframing.jpg"
+            unoptimized
+          />
+        </div>
+      </section>
+
+      <section className={styles.testingSection} id="process-4">
+        <div className={styles.processNumber}>04</div>
+        <div className={styles.processHeading}>
+          <span>User testing & iteration</span>
+          <h2>People wanted the soonest useful appointment—not a calendar.</h2>
+        </div>
+        <blockquote>
+          “I would want an appointment for today or tomorrow, not for the next
+          month or during the year.”
+          <cite>Rebeca M. · 29</cite>
+        </blockquote>
+        <p>
+          A full-month date picker reflected the system, not the patient’s
+          urgency. The final flow presents available times for today and the
+          coming week first, while keeping the complete calendar available as a
+          secondary path.
+        </p>
+        <div className={styles.iterationPair}>
+          <figure>
+            <Image
+              alt="First Elya date picker design using a full calendar"
+              height={674}
+              src="/assets/elya/iteration-before.png"
+              unoptimized
+              width={621}
+            />
+            <figcaption>First version / calendar first</figcaption>
+          </figure>
+          <figure>
+            <Image
+              alt="Iterated Elya date picker prioritising today and the next available dates"
+              height={674}
+              src="/assets/elya/iteration-after.png"
+              unoptimized
+              width={621}
+            />
+            <figcaption>Tested iteration / availability first</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className={styles.hifiSection} id="process-5">
+        <div className={styles.processNumber}>05</div>
+        <div className={styles.processHeading}>
+          <span>Hi-fi & system</span>
+          <h2>Keep the visual harmony. Strengthen the interaction grammar.</h2>
+        </div>
+        <p className={styles.hifiIntro}>
+          The refreshed system keeps the original soft depth, luminous cyan,
+          deep healthcare blue and warm yellow. Material 3 adds a consistent
+          component model, clearer states and accessible behaviour without
+          flattening Elya into a generic app.
+        </p>
+        <div className={styles.materialPrinciples}>
+          {materialPrinciples.map((principle, index) => (
+            <article key={principle.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{principle.title}</h3>
               <p>{principle.body}</p>
             </article>
           ))}
         </div>
-      </section>
-
-      <section className={styles.screenSection}>
-        <div className={styles.screenCopy}>
-          <p className={styles.caseLabel}>01 / Personal home</p>
-          <h2>Organized around the patient’s next need.</h2>
-          <p>
-            A personal greeting, symptom check-in, upcoming appointment, and
-            quick actions create a calm home base without turning health into a
-            dense dashboard.
-          </p>
-        </div>
-        <div className={styles.screenStageMint}>
-          <HomeScreen />
+        <div className={styles.originalSystemImage}>
+          <Image
+            alt="The original Elya application interface system"
+            fill
+            sizes="100vw"
+            src="/assets/elya/app-system.jpg"
+            unoptimized
+          />
         </div>
       </section>
 
-      <section className={`${styles.screenSection} ${styles.screenReverse}`}>
-        <div className={styles.screenCopy}>
-          <p className={styles.caseLabel}>02 / Care discovery</p>
-          <h2>Start with how people describe the problem.</h2>
+      <section className={styles.prototypeSection} id="prototype">
+        <div className={styles.prototypeIntro}>
+          <span>Focused reconstruction / Screen 01</span>
+          <h2>The original Elya screen, rebuilt—not reinterpreted.</h2>
           <p>
-            Plain-language needs replace rigid medical categories. Elya can
-            still route patients precisely, but the interface no longer makes
-            them diagnose themselves first.
+            This first screen establishes the standard for the rest of the
+            product. Its original composition, proportions, colour and soft
+            dimensional treatment remain intact. Google Material 3 provides the
+            interaction model, accessible states and readable typography.
           </p>
         </div>
-        <div className={styles.screenStageYellow}>
-          <CareScreen />
-        </div>
+        <ElyaPrototype />
       </section>
 
-      <section className={styles.bookingShowcase}>
-        <div className={styles.bookingCopy}>
-          <p className={styles.caseLabel}>03 / Book with confidence</p>
-          <h2>Trust, availability, and commitment in one continuous decision.</h2>
+      <section className={styles.brandSection} aria-labelledby="brand-title">
+        <div className={styles.brandIntro}>
+          <span>The brand</span>
+          <h2 id="brand-title">A name that feels like someone is there.</h2>
           <p>
-            The doctor profile surfaces only the evidence patients need, then
-            moves directly into appointment selection and a reassuring
-            confirmation.
+            Elya is a female name derived from “Elysium”—the Greek vision of a
+            place where everyone is happy and healthy. The idea was to
+            personify care: a brand that listens, accompanies and helps people
+            feel healthier.
           </p>
         </div>
-        <div className={styles.bookingPhones}>
-          <DoctorScreen />
-          <ConfirmationScreen />
-        </div>
-      </section>
-
-      <section className={styles.systemSection}>
-        <p className={styles.caseLabel}>Material 3 Expressive</p>
-        <div className={styles.systemLead}>
-          <h2>A design system with a bedside manner.</h2>
-          <p>
-            Large type makes choices legible. Tonal surfaces organize without
-            heavy borders. Characterful shapes create recognition, while color
-            stays semantic and calm across the care journey.
-          </p>
-        </div>
-        <div className={styles.systemGrid}>
-          <div className={styles.typeSpecimen}>
-            <span>Display</span>
-            <strong>Aa</strong>
-            <p>Clear hierarchy with a warm, direct voice.</p>
+        <div className={styles.brandLogoStage}>
+          <div className={styles.brandLogo}>
+            <span className={styles.brandDots} aria-hidden="true" />
+            <strong>elya</strong>
           </div>
-          <div className={styles.colorSpecimen}>
-            <span className={styles.swatchPrimary} />
-            <span className={styles.swatchMint} />
-            <span className={styles.swatchYellow} />
-            <span className={styles.swatchCoral} />
-          </div>
-          <div className={styles.shapeSpecimen}>
-            <span />
-            <span />
-            <span />
+          <p>Healthcare. Wherever you are.</p>
+        </div>
+      </section>
+
+      <section className={styles.identitySection}>
+        <div className={styles.identityCopy}>
+          <span>Identity</span>
+          <h2>Serious, yet fresh.</h2>
+          <p>
+            Early colourful directions tested poorly. Feedback moved the
+            identity toward a more sober blue foundation while keeping its
+            freshness through dimensional surfaces, high contrast, friendly
+            illustration and a personal tone of voice.
+          </p>
+          <div className={styles.palette} aria-label="Elya brand palette">
+            <span style={{ background: "#0fc6dc" }}>Cyan</span>
+            <span style={{ background: "#2f5d75" }}>Blue</span>
+            <span style={{ background: "#ffd665" }}>Yellow</span>
+            <span style={{ background: "#f1f6f8" }}>Mist</span>
           </div>
         </div>
+        <div className={styles.marketingImage}>
+          <Image
+            alt="Elya campaign illustrating at-home and online medical care"
+            fill
+            sizes="(max-width: 900px) 100vw, 60vw"
+            src="/assets/elya/marketing.jpg"
+            unoptimized
+          />
+        </div>
+      </section>
+
+      <section className={styles.touchpointsSection}>
+        <div className={styles.touchpointsCopy}>
+          <span>Points of contact</span>
+          <h2>From product promise to first real users.</h2>
+          <p>
+            Research identified the messages that resonated most with potential
+            patients. Those findings shaped the landing page and a campaign for
+            Google and Facebook—first to test pricing, then to recruit the first
+            beta users.
+          </p>
+        </div>
+        <div className={styles.websitePreview}>
+          <Image
+            alt="Original Elya marketing website"
+            height={2048}
+            src="/assets/elya/website.jpg"
+            unoptimized
+            width={901}
+          />
+        </div>
+      </section>
+
+      <section className={styles.outcomeSection}>
+        <p>Elya</p>
+        <h2>
+          A complete healthcare proposition—researched, structured, tested,
+          branded and made tangible.
+        </h2>
+        <a href="/">Next project / Selected work →</a>
       </section>
 
       <footer className={styles.caseFooter}>
-        <p>Next project</p>
-        <a href="/#projects">
-          Back to selected work <span>↗</span>
-        </a>
+        <span>Raúl Yslas / Product design</span>
+        <a href="/">Back to portfolio ↑</a>
       </footer>
     </main>
   );

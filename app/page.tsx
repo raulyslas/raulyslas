@@ -64,10 +64,10 @@ const projects = [
   {
     number: "04",
     title: "Elya",
-    type: "Digital healthcare / Product redesign",
+    type: "Digital healthcare / Brand & product",
     description:
-      "A patient experience redesigned around the moment someone needs care. Material 3 Expressive brings clarity, warmth, and confidence to discovery, doctor selection, and appointment booking.",
-    signal: "Healthcare made reachable",
+      "A technology company focused on making healthcare easier to access. A playful but trustworthy identity and a simple product experience guide people toward the right care.",
+    signal: "Access made simple",
     image: "/assets/elya-cover.jpg",
     href: "/elya",
   },
