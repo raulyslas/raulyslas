@@ -1,0 +1,122 @@
+.viewer {
+  width: 100%;
+  min-width: 0;
+}
+.stage {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  height: clamp(348px, 46vw, min(68svh, 740px));
+  background: radial-gradient(ellipse at 42% 33%, #fffefb 0%, #f4f2ee 50%, #e0ddd7 115%);
+}
+.stage img,
+.stage canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+.stage img {
+  mix-blend-mode: multiply;
+}
+.stage canvas[hidden] {
+  display: none;
+}
+.stage canvas {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.viewer canvas:focus-visible {
+  outline-offset: -5px;
+}
+.tools {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 4px;
+}
+.tools button {
+  width: 44px;
+  height: 44px;
+  font:
+    22px/1 Helvetica,
+    sans-serif;
+  border-radius: 50%;
+  background: rgb(255 255 255/0.58);
+}
+.tools button:hover {
+  background: #fff;
+}
+.hint {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  color: #56504c;
+  font-size: 13px;
+  pointer-events: none;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 68px;
+  font-size: 14px;
+  border-bottom: 1px solid rgb(29 26 23 / 17%);
+}
+.controls .lift {
+  min-height: 44px;
+  font-weight: 500;
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+.lift span {
+  font:
+    20px/1 Helvetica,
+    sans-serif;
+}
+.controls .lift:hover {
+  background: #f7f5f2;
+}
+@media (max-width: 680px) {
+  .stage {
+    height: clamp(350px, 103vw, 480px);
+  }
+  .hint {
+    bottom: 10px;
+    left: 12px;
+    font-size: 12px;
+  }
+  .tools {
+    top: 8px;
+    right: 8px;
+    flex-direction: column;
+  }
+  .tools button {
+    background: rgb(255 255 255/0.76);
+  }
+  .controls .lift {
+    font-size: 13px;
+    padding: 0 3px;
+    gap: 4px;
+  }
+  .controls select {
+    max-width: 29vw;
+  }
+}
+@media (max-width: 370px) {
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
