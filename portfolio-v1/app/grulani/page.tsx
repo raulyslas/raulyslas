@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import CaseTabs from "./CaseTabs";
 import Bottle from "./Bottle";
-import { Booklet, Labels } from "./Plates";
+import AgaveField from "./AgaveField";
+import Profiles from "./Profiles";
+import Glyphs from "./Glyphs";
+import { Film, Labels, Palette, Study, Composition } from "./Plates";
 import s from "./case.module.css";
 
 export const metadata: Metadata = {
@@ -13,8 +16,6 @@ export const metadata: Metadata = {
     "An identity, seven labels and the Zapoteca bottle for Leo Hernández’s family mezcal in Oaxaca.",
   robots: { index: false, follow: false },
 };
-
-const materials = ["Cochineal", "Charcoal", "Indigo", "Jade", "Raw cotton", "Gold leaf"];
 
 function Photo({ file, alt }: { file: string; alt: string }) {
   // Native files are already sized and encoded for the static portfolio.
@@ -89,7 +90,7 @@ export default function Grulani() {
   if (process.env.NEXT_PUBLIC_GRULANI_PREVIEW !== "1") notFound();
 
   return (
-    <div id="top" className={s.page}>
+    <div data-grulani-case id="top" className={s.page}>
       <a className={s.skip} href="#case-tabs">
         Skip to case study sections
       </a>
@@ -101,6 +102,7 @@ export default function Grulani() {
       </header>
       <main id="case-content">
         <section className={s.hero} aria-labelledby="case-title">
+          <AgaveField />
           <div className={s.heroOpening}>
             <aside className={s.heroIdentity}>
               <span className={s.wordmark} role="img" aria-label="Grulani" />
@@ -130,9 +132,9 @@ export default function Grulani() {
                 milled, fermented and distilled.
               </p>
               <p>
-                We started with a question. How could someone picking up a bottle for the first time recognize
-                the family behind it? My work took me from the shape of the agave to the piece of oak that
-                stays on the table when you pour.
+                We started with a question. How could someone picking up a bottle for the first time
+                recognize the family behind it? My work took me from the shape of the agave to the piece of
+                oak that stays on the table when you pour.
               </p>
             </Opening>
             <Summary
@@ -165,15 +167,14 @@ export default function Grulani() {
                 <li>
                   <h4>Product design</h4>
                   <p>
-                    I consulted an archaeologist about vessel forms and worked with an industrial designer to
-                    turn the sketches into bottle prototypes.
+                    I consulted an archaeologist about vessel forms and worked with an industrial designer
+                    to turn the sketches into bottle prototypes.
                   </p>
                 </li>
                 <li>
                   <h4>Launch</h4>
                   <p>
-                    I carried the identity through the packaging, stationery, sales booklet and Grulani’s
-                    first website.
+                    I carried the identity through the packaging, stationery and Grulani’s first website.
                   </p>
                 </li>
               </ol>
@@ -198,6 +199,16 @@ export default function Grulani() {
                 leaves and keep that circle at the heart of both.
               </p>
             </Opening>
+            <Plate
+              title="Oaxaca"
+              note="Three images from my research into Mexican craft, plants and pictorial writing."
+            >
+              <Study name="origin">
+                <Photo file="mask" alt="Mosaic mask made of small pieces of turquoise" />
+                <Photo file="agave" alt="Engraved study of an agave rosette" />
+                <Photo file="flame" alt="Fire drawn as a branching glyph" />
+              </Study>
+            </Plate>
             <Summary
               items={[
                 ["Scope", "Name, symbol, wordmark and lettering."],
@@ -208,21 +219,20 @@ export default function Grulani() {
             />
             <Plate
               title="Drawing the mark"
-              note="The glyph studies for fire and agave, and the final emblem."
+              note="I kept the flame’s three points, the two outer leaves and the circle where they meet."
             >
-              <div className={s.glyphs}>
-                {["Fire", "Plant", "Grulani"].map((name, i) => (
-                  <div key={name}>
-                    <span className={[s.fire, s.plant, s.mark][i]} aria-hidden="true" />
-                    {name}
-                  </div>
-                ))}
-              </div>
+              <Glyphs />
+            </Plate>
+            <Plate
+              title="The signature"
+              note="The original animation traces the emblem from the center out."
+            >
+              <Film file="emblem" label="Grulani emblem animation" />
             </Plate>
             <Story title="Scale" lead="The smallest version of the mark sits under your thumb.">
               <p>
-                On the stopper, the grain of the oak runs straight through the drawing. The open space between
-                the two leaves keeps them distinct from the flame, even at this size.
+                On the stopper, the grain of the oak runs straight through the drawing. The open space
+                between the two leaves keeps them distinct from the flame, even at this size.
               </p>
             </Story>
             <Plate title="Oak and paper" note="The emblem on the stopper and the seal across the neck.">
@@ -234,11 +244,6 @@ export default function Grulani() {
                 <Photo file="seal" alt="Paper seal with the Grulani wordmark crossing the glass neck" />
               </div>
             </Plate>
-            <Plate title="The signature" note="The horizontal lockup for narrow spaces.">
-              <div className={s.lockup}>
-                <span className={s.wordmark} role="img" aria-label="Grulani" />
-              </div>
-            </Plate>
           </article>
 
           <article className={s.tabChapter}>
@@ -248,21 +253,14 @@ export default function Grulani() {
               lead="I wanted each color to have a physical reference. I started with the red of cochineal and the black of charcoal."
             >
               <p>
-                Indigo and jade gave me a blue and a green. Unbleached cotton set the tone for the paper, and
-                gold picked out one part of each design. Each agave variety got its own combination of shape
-                and color.
+                Indigo and jade gave me a blue and a green. Unbleached cotton set the tone for the paper,
+                and gold picked out one part of each design. Each agave variety got its own combination of
+                shape and color.
               </p>
             </Opening>
             <figure className={s.materialStudy}>
-              <ul aria-label="Palette materials" role="list">
-                {materials.map((name) => (
-                  <li key={name}>
-                    <span aria-hidden="true" />
-                    {name}
-                  </li>
-                ))}
-              </ul>
-              <figcaption>Palette study · Six materials recreated for this case study.</figcaption>
+              <Palette />
+              <figcaption>Select a material to see its color in the original palette.</figcaption>
             </figure>
             <Summary
               items={[
@@ -277,16 +275,28 @@ export default function Grulani() {
               lead="A stair, a circle, a notch. Changing one part of a drawing gave me a new label."
             >
               <p>
-                I collected more than 500 shapes from Mexican art, architecture and craft. I redrew them on a
-                common grid so a stepped edge could meet a curve or a diamond without leaving a gap.
+                I traced shapes from Zapotec and Maya art and from the geometric patterns of Mudéjar
+                architecture in Mexico. I drew more than 500 of them on the same grid. That way, the end of
+                a stair could meet the edge of a circle without leaving a gap.
               </p>
             </Story>
             <Plate title="The building blocks" note="A selection from the original alphabet.">
-              <div
-                className={s.alphabet}
-                role="img"
-                aria-label="A grid of twenty-eight small geometric motifs in Grulani colors"
-              />
+              <Study name="alphabet">
+                <div
+                  className={s.alphabet}
+                  role="img"
+                  aria-label="Twenty-eight motifs changing from charcoal to the Grulani palette"
+                />
+              </Study>
+            </Plate>
+            <Plate
+              title="Compositions"
+              note="The original animation pairs shapes from the alphabet. Choose an agave to see how its pieces fit together. Espadín combines an indigo stair with a gold quarter circle."
+            >
+              <Study name="composition">
+                <Film file="alphabet" label="Original label combinations" />
+                <Composition />
+              </Study>
             </Plate>
             <Story
               title="The label"
@@ -302,10 +312,12 @@ export default function Grulani() {
               <Labels />
             </Plate>
             <Plate title="Tobalá" note="The green cross meets a quarter circle on the finished bottle.">
-              <Photo
-                file="tobala"
-                alt="Close detail of the Tobalá paper label, green stepped cross and metallic quarter circle"
-              />
+              <Study name="detail">
+                <Photo
+                  file="tobala"
+                  alt="Detail of the Tobalá paper label, green stepped cross and metallic quarter circle"
+                />
+              </Study>
             </Plate>
           </article>
 
@@ -316,9 +328,10 @@ export default function Grulani() {
               lead="When you lift the Zapoteca to pour a glass, its oak base stays behind. That small separation is the idea I wanted the bottle to express."
             >
               <p>
-                The family traces its history in Oaxaca back three centuries. I wanted the simple act of
-                pouring to carry a reminder of where the mezcal came from. We gave the bottle its own footing
-                in glass, then made a separate wooden seat for it.
+                The family traces its history in Oaxaca back three centuries. I borrowed the stepped outline
+                of a Zapotec pyramid for the oak base. It anchors the bottle to the table, a reminder of the
+                ground where the family grows its agave. The glass has a flat foot of its own so you can set
+                it down between pours.
               </p>
             </Opening>
             <Plate
@@ -337,22 +350,39 @@ export default function Grulani() {
             />
             <Story title="Proportions" lead="I started by counting curves.">
               <p>
-                After speaking with an archaeologist, I drew the outlines of pre-Hispanic vessels and studied
-                where one curve gave way to the next. From hundreds of sketches, the client and I narrowed the
-                field to ten. An industrial designer helped me turn them into three-dimensional studies.
+                After speaking with an archaeologist, I drew the outlines of pre-Hispanic vessels and
+                studied where one curve gave way to the next. From hundreds of sketches, the client and I
+                narrowed the field to ten. An industrial designer helped me turn them into three-dimensional
+                studies.
               </p>
             </Story>
-            <Plate title="On paper" note="Early pencil studies alongside the later Zapoteca drawing.">
-              <div className={s.drawings}>
-                <Photo file="sketches" alt="Hand-drawn bottle silhouettes and construction lines" />
-                <Photo file="drawing" alt="The Zapoteca from above, in perspective, face-on and in profile" />
-              </div>
+            <Plate
+              title="Vessels"
+              note="I followed the curve from the lip to the shoulder and from the shoulder to the foot."
+            >
+              <Study name="vessels">
+                <Film file="clay" label="Shaping a vessel by hand" />
+                <Photo file="vessel" alt="A painted clay vessel with a long neck and a rounded belly" />
+                <Photo file="section" alt="Hand-drawn Zapoteca outline with construction guides" />
+              </Study>
             </Plate>
-            <Plate title="January 2018" note="Seven of the bottle studies in the original presentation.">
-              <Photo
-                file="explorations"
-                alt="Seven early Grulani shapes, from a tapered vessel to a rounded flask"
-              />
+            <Plate
+              title="On paper"
+              note="A cleaned redraw of the early pencil studies, alongside the four original views of the Zapoteca."
+            >
+              <Study name="pencil">
+                <Photo file="pencil" alt="Restored studies of necks, shoulders and vessel proportions" />
+                <Photo
+                  file="drawing"
+                  alt="The Zapoteca from above, in perspective, face-on and in profile"
+                />
+              </Study>
+            </Plate>
+            <Plate
+              title="January 2018"
+              note="Select a drawing to compare seven profiles from the original presentation. Watch the shoulders, the depth of the body and the shape of the foot."
+            >
+              <Profiles />
             </Plate>
             <Story
               title="The oak base"
@@ -382,15 +412,15 @@ export default function Grulani() {
               lead="The brief for the first website was an online brochure. I started with the moment someone opens the box."
             >
               <p>
-                On the outside you see a small seal in the color of the agave. Slide the box open and you find
-                that color again on the label. In the printed booklet and on the website, I enlarged those
-                same details until they framed a page.
+                On the outside you see a small seal in the color of the agave. Slide the box open and you
+                find that color again on the label. On the website I enlarged those same details until they
+                framed a page.
               </p>
             </Opening>
             <Summary
               items={[
-                ["Scope", "Packaging, sales booklet and first website."],
-                ["Role", "Art direction, print and web design."],
+                ["Scope", "Presentation boxes and first website."],
+                ["Role", "Art direction, packaging and web design."],
                 ["Key decisions", "Use the label motifs to frame the family story."],
                 ["Result", "A single sequence from the maker to the range to the individual bottle."],
               ]}
@@ -398,8 +428,14 @@ export default function Grulani() {
             <Plate title="Presentation box" note="The pull tab and seal repeat the turquoise of Tepeztate.">
               <Photo file="box" alt="A turquoise pull tab on a partially opened Grulani presentation box" />
             </Plate>
-            <Plate title="Sales booklet" note="Selected pages from the 2018 Spanish edition.">
-              <Booklet />
+            <Plate
+              title="Paper and foil"
+              note="The color changes with the agave. The paper, gold and blind impression on the stopper tie the bottles together."
+            >
+              <Study name="details">
+                <Photo file="coyote" alt="Woven fibers in the Coyote label beside the metallic motif" />
+                <Photo file="lumbre" alt="Two Lumbre bottles and their matching presentation box" />
+              </Study>
             </Plate>
             <Story
               title="The first website"
@@ -411,7 +447,13 @@ export default function Grulani() {
               </p>
             </Story>
             <Plate title="Digital brochure" note="Scroll through the archived design.">
-              <div className={s.web} tabIndex={0} role="region" aria-label="Original Grulani website">
+              <div
+                data-lenis-prevent
+                className={s.web}
+                tabIndex={0}
+                role="region"
+                aria-label="Original Grulani website"
+              >
                 <Photo
                   file="web"
                   alt="The first website with its agave masthead, family of bottles and exploded Zapoteca"
@@ -431,8 +473,8 @@ export default function Grulani() {
       <footer className={s.footer}>
         <a className={s.signature} href="#top" aria-label="Raúl Yslas — back to top" />
         <p>
-          I’m open to design leadership and selected freelance engagements where the focus is defining how an
-          intelligent product works with people.
+          I’m open to design leadership and selected freelance engagements where the focus is defining how
+          an intelligent product works with people.
         </p>
         <a href="mailto:hola@raulyslas.com">hola@raulyslas.com ↗</a>
         <a href="https://www.linkedin.com/in/raulyslas" rel="noreferrer" target="_blank">

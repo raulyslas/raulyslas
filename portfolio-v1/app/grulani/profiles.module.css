@@ -1,0 +1,79 @@
+.sheet {
+  background: #faf9f6;
+  color: #413c36;
+  padding: clamp(12px, 3vw, 40px);
+  font:
+    13px/1.35 "RYY Text",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.drawing {
+  position: relative;
+}
+.drawing svg {
+  width: min(100%, 560px);
+  margin: auto;
+  display: block;
+}
+.legend {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 4px;
+}
+.legend span {
+  color: #a23d32;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 16px;
+  border-top: 1px solid #d6d3ce;
+}
+.sheet .row button {
+  padding-block: 12px 4px;
+  position: relative;
+  color: #6b665f;
+}
+.row button::before {
+  content: "";
+  height: 2px;
+  position: absolute;
+  inset: -1px 5% auto;
+  background: transparent;
+}
+.row button:is(:hover, [aria-pressed="true"])::before {
+  background: currentColor;
+}
+.sheet .row button[aria-pressed="true"] {
+  color: #a23d32;
+}
+.row svg {
+  width: 100%;
+  display: block;
+  max-height: 115px;
+  margin: 0 auto 6px;
+}
+@media (max-width: 1050px) {
+  .legend {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 600px) {
+  .sheet {
+    font-size: 12px;
+  }
+  .drawing svg {
+    width: 117%;
+    margin-left: -8.5%;
+  }
+  .row {
+    margin-top: 12px;
+  }
+  .sheet .row button {
+    padding-inline: 0;
+  }
+}

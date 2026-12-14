@@ -59,8 +59,8 @@
   width: 100%;
   height: auto;
 }
-.page button,
-.page select {
+.page :where(button),
+.page :where(select) {
   color: inherit;
   font: inherit;
   border: 0;
@@ -96,8 +96,11 @@
   font-size: 14px;
 }
 .siteHeader {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
   z-index: 100;
   justify-content: space-between;
   height: var(--header);
@@ -141,16 +144,17 @@
   overflow: clip;
   color: var(--masthead-ink);
   background: var(--masthead);
-  padding: clamp(76px, 9vw, 120px) var(--gutter) clamp(68px, 8vw, 104px);
+  padding: calc(var(--header) + clamp(76px, 9vw, 120px)) var(--gutter) clamp(68px, 8vw, 104px);
 }
-.hero::before,
-.tabBar::before {
-  content: "";
+.agaveField,
+.tabTexture canvas {
   position: absolute;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
   inset: 0;
-  background: var(--masthead-focus);
-  mask: url("/assets/grulani/agave.webp") right -7vw bottom calc(-12vw - 54px) / 49vw auto no-repeat;
-  opacity: 0.17;
+}
+.agaveField {
   z-index: -1;
 }
 .heroOpening,
@@ -179,7 +183,7 @@
 .wordmark {
   display: block;
   width: min(100%, 144px);
-  aspect-ratio: 4.15;
+  aspect-ratio: 247 / 61;
   background: currentColor;
   mask: url("/assets/grulani/wordmark.svg") left center / contain no-repeat;
 }
@@ -200,90 +204,364 @@
 .tabBar {
   scroll-margin-top: var(--header);
 }
-.tabBar {
-  position: sticky;
-  top: var(--header);
-  z-index: 90;
-  padding-top: 8px;
-  background: var(--masthead);
-  color: var(--masthead-ink);
+
+.page {
+  --header-height: var(--header);
+  --tab-bar-padding-top: 8px;
+  --tab-button-height: 46px;
+  --ease-ui: cubic-bezier(0.99, -0.01, 0.36, 0.94);
+  --accent: #8a2727;
+  --masthead-muted: #fff0df;
+  --masthead-line: #87504b;
 }
-.tabBar::before {
-  mask-position: right -7vw bottom -12vw;
+.tabBar {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  clip-path: inset(calc(-1 * var(--header-height)) 0 -1px);
+  position: sticky;
+  top: var(--header-height);
+  z-index: 90;
+  padding-top: var(--tab-bar-padding-top);
+}
+
+.tabTextureMask {
+  position: absolute;
   pointer-events: none;
 }
+
+.tabTexture {
+  position: absolute;
+  inset: calc(-1 * var(--header-height)) 0 0;
+  clip-path: inset(var(--header-height) 0 0);
+  overflow: hidden;
+  background: var(--masthead);
+  pointer-events: none;
+}
+
+[data-cell-tabs-pinned] .tabTexture {
+  clip-path: none;
+}
+
+.tabTextureCutoutRow {
+  transform: translateY(var(--header-height));
+}
+
+.tabBackdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 96%) 0%,
+    rgb(255 255 255 / 83%) 35%,
+    rgb(255 255 255 / 44%) 68%,
+    rgb(255 255 255 / 8%) 91%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tabBackdrop > span {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--tab-blur));
+  backdrop-filter: blur(var(--tab-blur));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 var(--tab-blur-start),
+    transparent var(--tab-blur-end)
+  );
+  mask-image: linear-gradient(to bottom, #000 var(--tab-blur-start), transparent var(--tab-blur-end));
+}
+
+.tabBackdrop > span:nth-child(1) {
+  --tab-blur: 2px;
+  --tab-blur-start: 55%;
+  --tab-blur-end: 100%;
+}
+
+.tabBackdrop > span:nth-child(2) {
+  --tab-blur: 6px;
+  --tab-blur-start: 30%;
+  --tab-blur-end: 80%;
+}
+
+.tabBackdrop > span:nth-child(3) {
+  --tab-blur: 12px;
+  --tab-blur-start: 0%;
+  --tab-blur-end: 60%;
+}
+
 .tabList {
-  font-family: "RYY Text", sans-serif;
   display: flex;
-  padding-inline: var(--gutter);
   gap: 4px;
+  margin: 0 auto;
+}
+
+.tabTrack {
+  --tab-gap: 4px;
+  --tab-radius: 10px;
+  --tab-hover-bottom-radius: calc(var(--tab-radius) - var(--tab-gap));
+  display: flex;
+  gap: var(--tab-gap);
+  position: relative;
+  width: max-content;
+  isolation: isolate;
+}
+
+.tabIndicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tabIndicator,
+.tabTextureCutout {
+  transition-property: none;
+}
+
+.tabIndicatorSurface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+}
+
+.tabOutline {
+  fill: none;
+  stroke: #d5d4d2;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.tabButton {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--masthead-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  justify-content: center;
+  margin-bottom: 0;
+  min-height: var(--tab-button-height);
+  padding: 0 19px;
+  position: relative;
+  white-space: nowrap;
+  z-index: 1;
+  transition: color 260ms var(--ease-ui);
+}
+
+.tabButton::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--tab-gap);
+  border: 1px solid var(--masthead-line);
+  border-radius: var(--tab-radius) var(--tab-radius) var(--tab-hover-bottom-radius)
+    var(--tab-hover-bottom-radius);
+  background: #612327;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 260ms var(--ease-ui);
+}
+
+.tabButton[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tabTrack[data-indicator-moving="false"] .tabButton:not([aria-selected="true"]):hover {
+  color: var(--masthead-ink);
+}
+
+.tabTrack[data-indicator-moving="false"] .tabButton:not([aria-selected="true"]):hover::before {
+  opacity: 1;
+}
+
+.tabTrack[data-indicator-moving="true"] .tabButton::before,
+.tabButton[aria-selected="true"]::before {
+  transition: none;
+}
+
+.page .tabButton:focus-visible {
+  outline: 2px solid var(--masthead-focus);
+  outline-offset: -7px;
+}
+
+.page .tabButton[aria-selected="true"]:focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabButton,
+  .tabButton::before {
+    transition: none;
+  }
+}
+
+.tabPanel {
+  scroll-margin-top: 152px;
+  opacity: 1;
+  transition: opacity 210ms var(--ease-ui);
+}
+
+.tabPanel[data-fading-out="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabPanel {
+    transition: none;
+  }
+}
+
+.tabPanel:focus-visible {
+  outline: none;
+}
+
+/* Increase the blur toward the top of the selected tab. */
+.tabBar {
+  border-bottom: 0;
+}
+.tabBackdrop > span:nth-child(1) {
+  --tab-blur: 0.5px;
+  --tab-blur-start: 92%;
+  --tab-blur-end: 100%;
+}
+.tabBackdrop > span:nth-child(2) {
+  --tab-blur: 1px;
+  --tab-blur-start: 84%;
+  --tab-blur-end: 99%;
+}
+.tabBackdrop > span:nth-child(3) {
+  --tab-blur: 2px;
+  --tab-blur-start: 70%;
+  --tab-blur-end: 97%;
+}
+.tabBackdrop > span:nth-child(4) {
+  --tab-blur: 4px;
+  --tab-blur-start: 52%;
+  --tab-blur-end: 91%;
+}
+.tabBackdrop > span:nth-child(5) {
+  --tab-blur: 8px;
+  --tab-blur-start: 28%;
+  --tab-blur-end: 78%;
+}
+.tabBackdrop > span:nth-child(6) {
+  --tab-blur: 16px;
+  --tab-blur-start: 0%;
+  --tab-blur-end: 58%;
+}
+
+.tabList {
+  padding-inline: var(--gutter);
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+  font:
+    400 14px/1.35 "RYY Text",
+    sans-serif;
 }
-.tabList button {
-  padding: 0 19px;
+.tabTrack {
   flex: none;
-  position: relative;
-  min-height: 46px;
-  font-size: 14px;
-  border-radius: 10px 10px 0 0;
 }
-.tabList button:focus-visible {
-  outline-offset: -6px;
-}
-.tabList button:not([aria-selected="true"]):hover {
-  background: #60252a;
-}
-.tabList [aria-selected="true"] {
-  color: var(--ink);
-  background: white;
-  font-weight: 600;
-}
-.tabList [aria-selected="true"]::before,
-.tabList [aria-selected="true"]::after {
-  content: "";
-  width: 10px;
-  height: 10px;
+.tabScroll {
+  --accent: var(--masthead-focus);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: absolute;
-  right: 100%;
-  bottom: 0;
-  background: radial-gradient(circle at 0 0, transparent 9.5px, white 10px);
-}
-.tabList [aria-selected="true"]::after {
-  left: 100%;
-  transform: scaleX(-1);
-}
-.tabBar :is(.earlier, .later) {
+  bottom: 3px;
+  width: 44px;
+  height: 50px;
+  border: 0;
+  color: var(--masthead-ink);
   background: var(--masthead);
-  position: absolute;
-  font-size: 26px;
-  width: 40px;
-  height: 46px;
-  bottom: 0;
-  z-index: 1;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 3;
 }
-.earlier {
+.tabScroll svg {
+  width: 24px;
+  height: 24px;
+}
+.tabScrollPrevious {
   left: 0;
+  box-shadow: 10px 0 12px var(--masthead);
 }
-.later {
+.tabScrollNext {
   right: 0;
+  box-shadow: -10px 0 12px var(--masthead);
 }
-.page .tabPanel:focus-visible {
-  outline: none;
+@media (max-width: 760px) {
+  .tabBar {
+    padding-top: 6px;
+  }
+  .tabBackdrop > span {
+    display: none;
+  }
+  .tabBackdrop {
+    background: #fff;
+  }
+  .tabBaseline,
+  .tabOutline {
+    display: none;
+  }
+  .tabList {
+    --tab-fade-left: 0px;
+    --tab-fade-right: 0px;
+    --tab-clear-left: 0px;
+    --tab-clear-right: 0px;
+    padding-bottom: 0;
+    mask-image: linear-gradient(
+      to right,
+      transparent var(--tab-clear-left),
+      #000 var(--tab-fade-left),
+      #000 calc(100% - var(--tab-fade-right)),
+      transparent calc(100% - var(--tab-clear-right))
+    );
+  }
+  .tabBar[data-overflow-left] .tabList {
+    --tab-fade-left: 58px;
+    --tab-clear-left: 38px;
+  }
+  .tabBar[data-overflow-right] .tabList {
+    --tab-fade-right: 58px;
+    --tab-clear-right: 38px;
+  }
+  .tabScroll {
+    height: 48px;
+    bottom: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tabScroll svg {
+    width: 20px;
+    height: 20px;
+  }
+  .page .tabButton {
+    min-height: 48px;
+    padding-inline: 14px;
+  }
+  .page .tabPanel {
+    transition: none;
+    scroll-margin-top: 0;
+  }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .tabPanel {
-    animation: open 0.3s ease-out;
-  }
-  @keyframes open {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
+.siteHeader,
+.tabBar {
+  translate: 0 var(--navigation-offset, 0px);
+}
+.page[data-navigation-away] :is(.siteHeader a, .tabBar button) {
+  pointer-events: none;
 }
 .tabChapter {
   padding: var(--space-section) var(--gutter);
@@ -398,96 +676,367 @@
   margin-top: var(--space-content);
 }
 .pair,
-.drawings {
+.study[data-study="pencil"],
+.study[data-study="details"],
+.study[data-study="composition"] {
   display: grid;
-  gap: 3px;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
 }
 .pair img {
   aspect-ratio: 4/3;
   object-fit: cover;
 }
-.drawings {
-  grid-template-columns: 1fr 2fr;
-  align-items: center;
+.study {
+  --progress: 0;
+  --distance: 0;
 }
-.lockup,
-.glyphs,
-.alphabet {
+.study[data-study="pencil"] {
+  align-items: center;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 2%;
+  padding: 3% 1%;
+}
+.study[data-study="pencil"] img:first-child {
+  transform: translateY(calc(-10% * var(--progress)));
+}
+.study[data-study="pencil"] img:last-child {
+  transform: translateY(calc(7% * var(--progress)));
+}
+.study[data-study="vessels"],
+.study[data-study="origin"],
+.study[data-study="glyphs"] {
   display: flex;
   align-items: center;
-  justify-content: center;
-  aspect-ratio: 2.5/1;
-  background: #cb4039;
-  color: #ffe5a0;
+  justify-content: space-evenly;
+  position: relative;
 }
-.lockup .wordmark {
-  width: 46%;
+.study[data-study="origin"] {
+  aspect-ratio: 2;
+  background: #461318;
+  overflow: hidden;
 }
-.glyphs {
+.study[data-study="origin"] img:first-child {
+  width: 24%;
+  position: absolute;
+  left: 12%;
+  top: 12%;
+  transform: translateY(calc(-18% * var(--progress))) rotate(-8deg);
+}
+.study[data-study="origin"] img:nth-child(2) {
+  width: 49%;
+  position: absolute;
+  left: 25%;
+  bottom: 4%;
+  transform: translateY(calc(8% * var(--progress)));
+  filter: sepia(1) brightness(0) invert(89%) sepia(0.35) blur(calc(var(--distance) * 2px));
+}
+.study[data-study="origin"] img:last-child {
+  width: 35%;
+  position: absolute;
+  right: 5%;
+  top: 13%;
+  transform: translateY(calc(-24% * var(--progress))) scale(calc(1 - 0.15 * var(--distance))) rotate(-8deg);
+}
+.study[data-study="vessels"] {
+  background: #f8f6f1;
+  min-height: 30vw;
+  padding: 4% 2%;
+}
+.study[data-study="vessels"] > * {
+  width: 30%;
+  min-width: 0;
+}
+.study[data-study="vessels"] img {
+  mix-blend-mode: multiply;
+  transform: translateY(calc(16% * var(--progress)));
+}
+.study[data-study="vessels"] img:last-child {
+  transform: translateY(calc(-9% * var(--progress)));
+}
+.study[data-study="vessels"] .film {
+  aspect-ratio: 1;
+  filter: blur(calc(2px * var(--distance)));
+}
+.study[data-study="details"] {
+  align-items: center;
+  grid-template-columns: 4fr 5fr;
+  gap: 3%;
+  padding: 4% 0;
+}
+.study[data-study="details"] img:first-child {
+  transform: translateY(calc(14% * var(--progress)));
+}
+.study[data-study="details"] img:last-child {
+  transform: translateY(calc(-13% * var(--progress)));
+}
+.study[data-study="detail"] {
+  overflow: hidden;
+}
+.study[data-study="detail"] img {
+  transform: translateX(calc(6% * var(--progress))) scale(1.13);
+}
+.study[data-study="glyphs"] {
+  aspect-ratio: 2.7;
+  color: #9c312b;
   background: #faf7f0;
-  color: #832b22;
   font-size: 13px;
 }
-.glyphs div {
+.study[data-study="glyphs"] div {
   display: grid;
-  width: 33.333%;
   justify-items: center;
   gap: 24px;
+  width: 30%;
+  position: relative;
 }
-.glyphs span {
-  width: 46%;
-  aspect-ratio: 1;
+.study[data-study="glyphs"] div + div::before {
+  content: "+";
+  font:
+    400 2em/1 "RYY Text",
+    sans-serif;
+  position: absolute;
+  left: -4%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  color: #ab8271;
+}
+.study[data-study="glyphs"] div:last-child::before {
+  content: "=";
+}
+
+.study[data-study="glyphs"] :is(span, svg) {
   display: block;
-  background: #ce463e;
-}
-.fire {
-  mask: url("/assets/grulani/fire.svg") center/contain no-repeat;
-}
-.plant {
-  mask: url("/assets/grulani/plant.svg") center/contain no-repeat;
+  width: 60%;
+  aspect-ratio: 1;
 }
 .mark {
-  mask: url("/assets/grulani/mark.svg") center/contain no-repeat;
+  position: relative;
+}
+.mark i {
+  position: absolute;
+  inset: 0;
+  background: #ce463e;
+  mask: url("/assets/grulani/mark.svg") center/89% auto no-repeat;
+}
+.mark i:first-child {
+  clip-path: polygon(5% 0, 95% 0, 95% 36%, 72% 51%, 50% 70%, 28% 51%, 5% 36%);
+}
+.mark i:nth-child(2) {
+  clip-path: polygon(0 30%, 28% 50%, 50% 69%, 72% 50%, 100% 30%, 100% 100%, 0 100%);
+}
+.mark i:last-child {
+  clip-path: circle(15% at 50% 77%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study[data-study="glyphs"][data-entered] svg path {
+    stroke-dasharray: 1;
+    animation: draw 1.28s cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+  .study[data-entered] .mark i {
+    animation: assemble 1s 0.75s both;
+  }
+  .mark i:first-child {
+    --fromY: -22%;
+  }
+  .mark i:nth-child(2) {
+    --fromY: 22%;
+  }
+  .mark i:last-child {
+    --fromY: 0%;
+  }
+  .study[data-entered] .steps {
+    animation: joinSteps 1.65s ease both;
+  }
+  .study[data-entered] .quarter {
+    animation: joinCurve 1.65s ease both;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes assemble {
+  from {
+    transform: translateY(var(--fromY));
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes joinSteps {
+  from {
+    transform: translate(-35px, -22px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes joinCurve {
+  from {
+    transform: translate(35px, 22px);
+  }
+  to {
+    transform: none;
+  }
+}
+.film {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #bf373c;
+}
+.film video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.film button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: #fffe;
+  color: #302723;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.film button:hover {
+  background: #fff;
+}
+.study[data-study="composition"] {
+  gap: 0;
+  align-items: stretch;
+}
+.study[data-study="composition"] .film {
+  aspect-ratio: 1.27;
+  background: #fff;
+}
+/* The archive film uses the left two thirds of a wide label sheet. */
+.study[data-study="composition"] .film video {
+  width: 82%;
+  transform: translateX(14%);
+}
+.formula {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: #f8f6f1;
+  font-size: 13px;
+}
+.formula svg {
+  width: min(81%, 440px);
+  max-height: 100%;
 }
 .alphabet {
   aspect-ratio: 1.9;
-  background: #faf9f7 url("/assets/grulani/symbols.svg") center / 74% 84% no-repeat;
+  background: #faf9f7 url("/assets/grulani/alphabet.svg") center/76% auto no-repeat;
+  position: relative;
+}
+.alphabet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #faf9f7 url("/assets/grulani/symbols.svg") center/76% auto no-repeat;
+  opacity: clamp(0, calc(1.4 - 2.3 * var(--distance)), 1);
 }
 .materialStudy ul {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--grid-gap);
 }
 .materialStudy li {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+.materialStudy button {
+  width: 100%;
   display: grid;
   justify-items: center;
-  gap: 12px;
-  font-size: 14px;
+  gap: 5px;
+  font:
+    400 14px/1.35 "RYY Text",
+    sans-serif;
 }
-.materialStudy li span {
-  width: 86%;
+.materialStudy strong {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.materialStudy strong::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--pigment);
+  border-radius: 50%;
+}
+.materialStudy small {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.materialStudy button span {
+  width: 100%;
   aspect-ratio: 1;
-  background: url("/assets/grulani/materials.webp") 0 0 / 300% 200% no-repeat;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin-bottom: 12px;
+  transform: translateY(calc(-10% * var(--progress)));
 }
-.materialStudy li:nth-child(2) span {
-  background-position: 50% 0;
+.materialStudy li:nth-child(even) button span {
+  transform: translateY(calc(10% * var(--progress)));
 }
-.materialStudy li:nth-child(3) span {
-  background-position: 100% 0;
+.materialStudy button span::before {
+  content: "";
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  background: var(--pigment);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.85);
 }
-.materialStudy li:nth-child(4) span {
-  background-position: 0 100%;
+.materialStudy button span::before,
+.materialStudy button img {
+  transition:
+    opacity 0.4s,
+    transform 0.52s var(--ease-ui);
 }
-.materialStudy li:nth-child(5) span {
-  background-position: 50% 100%;
+.materialStudy button[aria-pressed="true"] img {
+  opacity: 0;
+  transform: scale(0.88);
 }
-.materialStudy li:nth-child(6) span {
-  background-position: 100% 100%;
+.materialStudy button[aria-pressed="true"] span::before {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .materialStudy button:hover img {
+    transform: scale(1.06);
+  }
 }
 .materialStudy figcaption {
   margin-top: 24px;
   text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .materialStudy button span::before,
+  .materialStudy button img {
+    transition: none;
+  }
 }
 .web {
   max-height: 70svh;
@@ -500,20 +1049,14 @@
   aspect-ratio: 5/3;
   object-fit: contain;
 }
-.book img {
-  aspect-ratio: 1550/1024;
-  object-fit: contain;
-}
 .artwork > div,
-.book > div,
 .picker {
   display: flex;
   align-items: center;
   font-size: 14px;
   justify-content: space-between;
 }
-.artwork > div,
-.book > div {
+.artwork > div {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -552,20 +1095,19 @@
 .footer .signature {
   width: 52px;
 }
-@media (min-height: 1001px) {
-  .tabBar {
-    padding-top: 16px;
+@media (min-width: 761px) and (min-height: 1001px) {
+  .page {
+    --tab-bar-padding-top: 16px;
+    --tab-button-height: 54px;
   }
-  .hero::before {
-    mask-position: right -7vw bottom calc(-12vw - 70px);
-  }
-  .tabList button {
-    min-height: 54px;
+}
+@media (max-width: 860px) {
+  .page {
+    --header: calc(72px + env(safe-area-inset-top, 0px));
   }
 }
 @media (max-width: 900px) {
   .page {
-    --header: 72px;
     --gutter: clamp(18px, 4.6vw, 32px);
   }
   .siteHeader {
@@ -575,19 +1117,10 @@
     display: none;
   }
   .signature {
-    width: 68px;
+    width: 64px;
   }
   .hero {
-    padding-block: 40px 56px;
-  }
-  .hero::before,
-  .tabBar::before {
-    mask-size: 85vw auto;
-    mask-position: right -28vw bottom -14vw;
-    opacity: 0.13;
-  }
-  .hero::before {
-    mask-position: right -28vw bottom calc(-14vw - 54px);
+    padding-block: calc(var(--header) + 40px) 56px;
   }
   .heroIdentity {
     flex-direction: row;
@@ -643,13 +1176,6 @@
   .caseResults dd {
     margin: 0;
   }
-  .tabList {
-    padding-inline: var(--gutter);
-  }
-  .tabList button {
-    padding: 0 14px;
-    font-size: 14px;
-  }
   .tabChapter {
     padding-top: 36px;
   }
@@ -672,26 +1198,69 @@
   .materialStudy li {
     font-size: 13px;
   }
+
   .pair,
-  .drawings {
+  .study[data-study="pencil"],
+  .study[data-study="composition"] {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .drawings img:first-child {
-    width: 66%;
+  .study[data-study="composition"] .film,
+  .formula {
+    aspect-ratio: 1.5;
+  }
+  .formula svg {
+    width: 70%;
+  }
+  .study[data-study="pencil"] img:first-child {
+    width: 85%;
     margin: auto;
   }
-  .glyphs {
-    aspect-ratio: 1.85;
+  .study[data-study="pencil"] {
+    gap: 36px;
+    margin-block: 36px;
   }
-  .glyphs div {
-    gap: 14px;
+  .study[data-study="glyphs"] {
+    aspect-ratio: 1.9;
   }
-  .glyphs span {
-    width: 63%;
+  .study[data-study="glyphs"] div {
+    gap: 9px;
+  }
+  .study[data-study="glyphs"] :is(span, svg) {
+    width: 78%;
+  }
+  .study[data-study="glyphs"] div + div::before {
+    font-size: 18px;
+    top: 36%;
+  }
+  .study[data-study="origin"] {
+    aspect-ratio: 1.7;
+  }
+  .study[data-study="vessels"] {
+    padding: 9% 1%;
+  }
+  .study[data-study="vessels"] .film button {
+    height: 32px;
+    width: 32px;
+    right: 3px;
+    bottom: 3px;
+  }
+  .study[data-study="details"] {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .materialStudy button {
+    font-size: 12px;
+  }
+  .materialStudy button span {
+    margin-bottom: 4px;
   }
   .alphabet {
     aspect-ratio: 1.5;
-    background-size: 90% auto;
+  }
+  .alphabet,
+  .alphabet::after {
+    background-size: 92% auto;
   }
   .web {
     max-height: 64svh;

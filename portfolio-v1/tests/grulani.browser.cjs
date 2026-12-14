@@ -1,4 +1,6 @@
 // Run against the built site with Node and Playwright on the module path.
+// These standalone CommonJS guards resolve the browser from NODE_PATH.
+/* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const url = (process.env.PREVIEW_ORIGIN || "http://localhost:4137") + "/grulani";
@@ -34,7 +36,11 @@ async function run() {
         if (output) await page.screenshot({ path: output + "/" + width + "-" + name + ".png" });
       };
       for (let i = 0; i < 5; i++) {
-        if (i) await tabs.nth(i).click();
+        if (i) {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await tabs.nth(i).focus();
+          await page.keyboard.press("Enter");
+        }
         const panel = page.getByRole("tabpanel");
         await page.locator("#" + (await tabs.nth(i).getAttribute("aria-controls"))).waitFor();
         await panel.getByRole("heading", { level: 2 }).waitFor();
@@ -53,6 +59,14 @@ async function run() {
           await samples.evaluate((e) => e.scrollIntoView({ block: "center" }));
           await page.mouse.move(0, 0);
           await shot("materials");
+          const film = panel.locator("video");
+          await film.scrollIntoViewIfNeeded();
+          assert.equal(await film.evaluate((v) => v.paused), true, "Respect reduced motion");
+          await panel.getByRole("button", { name: "Play Original label combinations" }).click();
+          await page.waitForFunction(
+            () => document.querySelector("[role=tabpanel] video").currentTime > 0.18,
+          );
+          await panel.getByRole("button", { name: "Pause Original label combinations" }).click();
         }
         if (i === 3) {
           const viewer = page.locator("[data-bottle=ready]");
@@ -92,9 +106,9 @@ async function run() {
           await page.keyboard.press("ArrowRight");
           await page.keyboard.press("Home");
         }
-        if (i === 2 || i === 4) {
-          const gallery = panel.getByRole("combobox");
-          const count = i === 2 ? 7 : 4;
+        if (i === 2) {
+          const gallery = panel.getByRole("combobox", { name: "label", exact: true });
+          const count = 7;
           assert.equal(await gallery.locator("option").count(), count);
           for (let index = 0; index < count; index++) {
             await gallery.selectOption(String(index));
@@ -104,11 +118,14 @@ async function run() {
               .evaluate((im) => im.decode());
           }
         }
-        for (const img of await panel.locator("img").all()) await img.evaluate((im) => im.decode());
+        for (const img of await panel.locator("img").all()) {
+          await img.scrollIntoViewIfNeeded();
+          await img.evaluate((im) => im.decode());
+        }
       }
       await page.goBack();
       await page.locator("#bottle-panel").waitFor();
-      console.log(width, "chapters, images, seven labels, booklet, drag, lift, zoom, reset and back passed");
+      console.log(width, "chapters, images, seven labels, drag, lift, zoom, reset and back passed");
       await page.close();
     }
     const fallback = await browser.newPage();

@@ -1,6 +1,5 @@
 import {
   CanvasTexture,
-  CircleGeometry,
   DirectionalLight,
   Group,
   HemisphereLight,
@@ -17,6 +16,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { footShape, glassShape, labelShape, rimShape, sealShape, stopperShape } from "./bottleGeometry";
+import { carvedOak } from "./oak";
 import { blownGlass } from "./glass";
 
 function paperLabel(art: Texture, fiber: Texture) {
@@ -39,21 +39,32 @@ function paperLabel(art: Texture, fiber: Texture) {
       void main(){
         // Map each half of the source separately. The side band needs its own
         // area on the roll so it never paints over the maker's notes.
-        float page=tex.x<.5 ? (tex.x-.046)/.852 : .5+(tex.x-.55)/.812;
+        float page=tex.x<.5 ? (tex.x-.051)/.84 : .5+(tex.x-.55)/.812;
         vec2 inside=vec2(page,(tex.y-.05)/.90);
         vec3 ink=texture2D(printMap,inside).rgb;
         if (min(inside.x,inside.y)<0. || max(inside.x,inside.y)>1.) ink=vec3(.953);
+        // Fine foil rule, registration dots and a fibrous uncoated stock.
         float edge=min(min(tex.x,1.-tex.x)*1.67,min(tex.y,1.-tex.y));
-        ink=mix(ink,vec3(.79,.57,.29),1.-smoothstep(.001,.005,abs(edge-.021)));
-        if (tex.x>.472 && tex.x<.55) ink=texture2D(printMap,vec2(.182,.692)).rgb;
-        float grain=texture2D(fiber,tex).r-.76;
-        vec3 normal=normalize(N);
-        float diffuse=.83+.19*dot(normal,normalize(vec3(-.6,.6,1.)));
-        vec3 paper=ink*vec3(1.,.959,.913)*diffuse + grain*.145;
-        float gold=smoothstep(.22,.38,ink.g-ink.b)*smoothstep(.59,.8,ink.r);
-        float shine=dot(reflect(-normalize(V),normal),normalize(vec3(-.72,.1,1.)));
-        vec3 foil=mix(vec3(.58,.33,.13),vec3(.99,.835,.46),.32+.67*pow(max(0.,shine),7.));
-        gl_FragColor=vec4(mix(paper,foil+grain*.39,gold),1.);
+        if (tex.x>.471 && tex.x<.55) ink=texture2D(printMap,vec2(.182,.692)).rgb;
+        float rule=1.-smoothstep(.001,.005,abs(edge-.021));
+        float dotDist=length(vec2(1.67*tex.x-.021,min(tex.y,1.-tex.y)-.021));
+        float pin=1.-smoothstep(.019,.024,dotDist);
+        ink=mix(ink,vec3(.9,.68,.22),max(pin,rule));
+        vec3 stock=texture2D(fiber,vec2(tex.x,tex.y*.62+.14)).rgb;
+        float grain=stock.g-.74;
+        vec2 relief=vec2(dFdx(grain),dFdy(grain));
+        vec3 normal=normalize(N+vec3(relief*.38,0.));
+        vec3 R=reflect(-normalize(V),normal);
+        float diffuse=.79+.23*dot(normal,normalize(vec3(-.62,.35,1.)));
+        vec3 paper=ink*vec3(.99,.961,.937)*diffuse + grain*.25 + vec3(.105*relief.x-.07*relief.y);
+        float gold=smoothstep(.23,.38,ink.g-ink.b)*smoothstep(.58,.8,ink.r);
+        float shine=smoothstep(.38,.95,dot(R,normalize(vec3(-.72,.35,1.))));
+        float streak=smoothstep(.88,.995,dot(R,normalize(vec3(.8,-.25,1.))));
+        vec3 foil=mix(vec3(.48,.255,.11),vec3(.926,.709,.413),.25+.75*shine);
+        foil+=grain*.43+vec3(.34,.32,.2)*streak;
+        vec3 finish=mix(paper,foil,gold);
+        finish*=.82+.18*smoothstep(0.,.006,edge);
+        gl_FragColor=vec4(finish,1.);
       }
     `,
   });
@@ -78,10 +89,10 @@ function neckSeal(
   g.fillStyle = "#945225";
   g.fillRect(0, 0, 160, 700);
   g.globalCompositeOperation = "destination-over";
-  g.fillStyle = "#fff6ec";
+  g.fillStyle = "#f2eade";
   g.fillRect(0, 0, 160, 700);
   g.globalCompositeOperation = "multiply";
-  g.globalAlpha = 0.22;
+  g.globalAlpha = 0.38;
   g.drawImage(fiber.image, 0, 0, 700, 700);
   const seal = new CanvasTexture(paper);
   seal.colorSpace = SRGBColorSpace;
@@ -139,30 +150,20 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
   const vessel = new Group();
   scene.add(model);
   model.add(vessel);
-  oak.colorSpace = SRGBColorSpace;
-  const wood = new MeshStandardMaterial({ map: oak, roughness: 0.74, bumpMap: oak, bumpScale: 0.15 });
-  const glass = blownGlass();
+  const wood = carvedOak(oak, emblem);
+  const glass = blownGlass(paper, oak);
   const label = paperLabel(art, paper);
   model.add(new Mesh(footShape(), wood), new Mesh(rimShape(), wood));
   vessel.add(new Mesh(glassShape(), glass), new Mesh(labelShape(), label), new Mesh(stopperShape(), wood));
 
-  // The original emblem is pressed into the crown of the stopper.
+  // Agave-paper tamper strip follows the neck and flared crown.
   const band = neckSeal(emblem, type, paper);
-  vessel.add(new Mesh(sealShape(), new MeshStandardMaterial({ map: band, roughness: 0.88 })));
-  const stamp = new Mesh(
-    new CircleGeometry(11, 64),
-    new MeshBasicMaterial({
-      color: 0x64371f,
-      map: emblem,
-      transparent: true,
-      opacity: 0.67,
-      depthWrite: false,
-    }),
+  vessel.add(
+    new Mesh(
+      sealShape(),
+      new MeshStandardMaterial({ map: band, roughness: 0.88, bumpMap: paper, bumpScale: 0.055 }),
+    ),
   );
-  stamp.rotation.x = -Math.PI / 2;
-  stamp.position.y = 197.46;
-  vessel.add(stamp);
-
   const shade = shadow();
   const contact = new Mesh(
     new PlaneGeometry(167, 112),
@@ -176,14 +177,14 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
   contact.position.set(4, -0.1, 0);
   model.add(contact);
   const core = contact.clone();
-  core.scale.set(0.63, 0.77, 1);
-  core.position.set(1, -0.05, 6);
+  core.scale.set(0.72, 0.81, 1);
+  core.position.set(1, -0.05, 2);
   model.add(core);
   const spill = contact.clone();
-  spill.scale.set(1.7, 1.15, 1);
+  spill.scale.set(2.15, 1.42, 1);
   spill.position.set(36, -0.3, -4);
   spill.material = contact.material.clone();
-  spill.material.opacity = 0.29;
+  spill.material.opacity = 0.35;
   scene.add(spill);
   scene.add(new HemisphereLight(0xfffaf0, 0xbda288, 1.7));
   const key = new DirectionalLight(0xfff6ea, 1.94);
@@ -194,9 +195,9 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
 
   // Only draw on interaction, resize and while the base motion is settling.
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const front = -0.21;
+  const front = -0.18;
   let yaw = front,
-    pitch = 0.145,
+    pitch = 0.115,
     zoom = 1,
     lift = 0,
     target = 0,
@@ -212,6 +213,8 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     model.rotation.y = yaw;
     vessel.position.y = lift * 52;
     glass.uniforms.lift.value = lift;
+    wood.uniforms.lift.value = lift;
+    spill.material.opacity = 0.35 - lift * 0.16;
     const center = 98 + lift * 26;
     const distance = Math.max(536 + lift * 121, 365 / camera.aspect) / zoom;
     camera.position.set(0, center + Math.sin(pitch) * distance, Math.cos(pitch) * distance);
@@ -226,7 +229,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2, 2000 / w));
+    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.5, 2300 / w));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -261,7 +264,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     },
     reset() {
       yaw = front;
-      pitch = 0.145;
+      pitch = 0.115;
       zoom = 1;
       target = 0;
       invalidate();

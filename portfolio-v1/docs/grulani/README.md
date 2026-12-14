@@ -1,6 +1,15 @@
-# Grulani · first draft for review
+# Grulani · revised draft for review
 
-## Work order · 14 December 2026
+## Revision for review · 14 December 2026
+
+1. Match the Sanofi navigation and use the portfolio's motion language with Grulani artwork.
+2. Recover the WordPress parallax, glyph construction and animated label compositions.
+3. Restore the original palette and material photographs, remove the booklet.
+4. Clean up the pencil studies and give the seven prototype profiles a rotating technical view.
+5. Refine the interactive bottle, including the oak, glass, seal and printed paper.
+6. Verify in the built preview on desktop and phone layouts. Keep the route gated for review.
+
+## Original work order · 14 December 2026
 
 1. Recover the WordPress article and published artwork. Follow the local Sanofi case structure in English.
 2. Build the six-material study and show the original design work, photographs and booklet.
@@ -12,48 +21,52 @@
 - The default branch lacks the ignored build/sites-vite-plugin.ts module required by vite.config.ts. Local builds used the existing module from the portfolio checkout.
 - Before adding Grulani, npm test failed on the Monolog page's outdated text expectation in tests/rendered-html.test.mjs. This is outside the work order.
 
-## Image sources
+## Current draft
 
-The photographs, fire and plant drawings, emblem, logotype, symbols, website, sketches and exploded view come from the Grulani WordPress article. Bottle studies come from the January 2018 Keynote and Nueva Zapoteca drawings. The seven labels are the February print artwork. The booklet uses selected March 2018 spreads, excluding prices and contact details. The six palette specimens and the oak surface are new illustrations generated with the built-in ImageGen tool for this draft. They do not document the original suppliers.
+[Grulani](http://127.0.0.1:4145/grulani/) and [Sanofi](http://127.0.0.1:4145/sanofi/) are available in the local review export. The homepage, Sanofi source and production route list are unchanged. Grulani remains behind NEXT_PUBLIC_GRULANI_PREVIEW=1. The portfolio checkout with the Sanofi template is newer than the GitHub default branch, so the editorial tab component and its scroll behavior are adapted locally in this route.
 
-### materials.webp
+### Sources and interpretation
 
-Use case: photorealistic-natural. A single high-resolution photographic specimen plate, exactly 3:2 landscape, consisting of SIX isolated real material samples, precision arranged as a 3-column by 2-row invisible grid of equal squares on a seamless pure white background. This image will be sliced into six individual square images. True top-down view, no horizon, crisp sharp macro editorial photography, real textures, neutral diffused light, tiny soft contact shadows. Each object alone fills about 62 percent of the width and height of its own square, with generous completely white empty margins all around, equal visual weight, no touching. Center points at x 16.67%, 50%, 83.33% and y 25%, 75%. Top row left to right: 1) a loose circular heap of fine rich crimson cochineal red pigment powder, dark claret, a few stray grains, 2) a single irregular charcoal black chunk of burnt wood, distinctive delicate cracked grain, 3) a small loose mound of intense deep indigo blue dye powder with tiny uneven clumps. Bottom row left to right: 4) a single irregular chunky jade-green raw jade stone, slightly translucent along mineral edges, softly variegated natural green, 5) a single small folded swatch of off-white natural unbleached raw cotton fabric, coarse visible weave and lightly frayed edges, laid at a small angle, 6) a torn small sheet of lightly crumpled real metallic gold leaf foil with ragged edges, lustrous warm gold. Authentic tactile museum material studies, restrained. No containers, no bowls, no typography, no letters, no borders, no grid lines, no decoration, no other elements.
+- The [recovered WordPress article](wordpress.md) is the original text. The [case page](../../app/grulani/page.tsx) condenses it in English. The saved Elementor settings supply the motion references for the mask, agave, fire, palette and alphabet. Distances and timing are adapted to the tabbed layout.
+- The six material photographs and colors come from the original WordPress uploads. The material buttons toggle between a photograph and its corresponding swatch. The original Emblem film, Etisgif label motion and clay sequence are encoded as silent MP4 files. The emblem uses the opening segment of Grulani-Logo.mp4.
+- The two source glyphs use the original Fire-2 and Plant SVG paths, with space around the stroke ends. The seven animated motif studies are vector interpretations of the February print artwork. The original unfolded print sheets are shown separately.
+- The pencil sheet is an AI-assisted redraw using the supplied screenshot. It retains the group of vessel studies, with differences in individual lines. The four-view drawing comes from Nueva Zapoteca. The seven turning profiles use estimated proportions from the January 2018 presentation. They are illustrative comparisons, not manufacturing drawings.
+- The interactive model uses the early Dimension proportions, the later detachable seat and the original labels. The wood shader maps the draft oak texture over the foot, rim and stopper, including the relief of the brand. The agave paper texture comes from Materials/Papel.jpg. Glass uses the refraction of rays through nested ellipses, an approximate liquid surface and simulated studio lighting.
+- The booklet, earlier photocopy, montage of seven renders and generated palette are absent from this edition.
 
-### oak.webp
+### Checks and evidence
 
-Use case: product-mockup. One photorealistic square PBR diffuse albedo texture for a 3D object. Straight-on flat scan of a single continuous piece of fine-grained light honey natural white oak wood, very close detail, authentic small pores, fine growth rings running left to right with gentle curves, a few medullary rays, light warm pale beige and tan variations with some russet grain details. Scale is 14 cm across. Edge-to-edge even neutral scan of sanded untreated hardwood, no shading, no edges, no shadows, no boards, no seams, no knots, no cuts, no objects, no watermarks, no text, no perspective.
+The motion guard caught the missing moving tab indicator on the previous built draft. The review export passed the build and TypeScript. Both browser guards passed against the built site. Sanofi and Grulani matched at 1440 × 960 and 390 × 844. The bars were 54 pixels high and ended 134 and 126 pixels from the top respectively. Checks cover scroll hide and reveal, tab positioning, keyboard and history, parallax, material swatches, seven motif combinations, the rotating study, all seven print labels, rotation, lift, reset, zoom, reduced motion and WebGL fallback.
 
-## Preview and evidence
+[Opening](proof/1440-intro.webp) · [Research](proof/1440-sources.webp) · [Identity](proof/1440-glyphs.webp) · [Materials](proof/1440-materials.webp) · [Composition](proof/1440-assembled.webp) · [Pencil](proof/1440-pencil.webp) · [Technical sheet](proof/1440-profiles.webp) · [Mid-turn](proof/1440-turn.webp) · [Fourth shape](proof/1440-study4.webp) · [Lift](proof/1440-separated.webp) · [Mobile](proof/390-intro.webp) · [Paper and foil](proof/1440-finish.webp) · [Touch](proof/touch.webp) · [WebKit](proof/webkit.webp)
 
-[Recovered WordPress copy](wordpress.md) and [the new case](../../app/grulani/page.tsx) are separate. The five tabs, opening media, results, contributions, chapter summaries and footer follow the current local Sanofi template. The GitHub default branch predates that template, so the Grulani styles are scoped to this route. No homepage or production export list changed.
+The Grulani lint check passed. The repository build succeeded with the existing local build helper. With the preview gate off, the route returned 404. The wider npm test still fails on the same Monolog copy expectation as the original baseline. The touch check at 375 × 812 and WebKit lift at 430 × 932 used emulation. No physical phone, actual bottle or production site was tested. Independent review and visual approval are pending.
 
-The model is a reconstruction. The early Adobe Dimension study supplies the body and stopper proportions. The later drawings and booklet show the detachable oak base. Refraction uses an approximation of the oval section, with a simulated studio, liquid surface and paper backing. The seven switchable labels adapt the original print sheets to the curved body. They are design studies, not exact scans of the production bottles.
-
-The route requires NEXT_PUBLIC_GRULANI_PREVIEW=1 at build time. Keep that setting out of releases. From this portfolio-v1 directory, the local preview can be served again with the following command while the review export is present.
+The review export is local and ignored by Git. It uses an isolated copy of the current portfolio with only the Grulani route and assets added. From this portfolio-v1 directory, serve an existing export with the following command.
 
 ```sh
 python3 -m http.server 4145 --bind 127.0.0.1 --directory outputs/grulani-preview
 ```
 
-Open [Grulani](http://127.0.0.1:4145/grulani/) or [Sanofi](http://127.0.0.1:4145/sanofi/). The review export is local and ignored by Git. It uses an isolated copy of the current portfolio with only the Grulani route and assets added. On a clean checkout, install dependencies and use the following local development command to view Grulani independently.
+For a clean checkout, install dependencies and use this command to view Grulani independently.
 
 ```sh
 NEXT_PUBLIC_GRULANI_PREVIEW=1 ./node_modules/.bin/next dev --webpack --hostname 127.0.0.1 --port 4146
 ```
 
-For the browser guard use Playwright on the Node module path and a running built preview. CHROME can specify a local Chromium executable. GRULANI_PROOF can specify a screenshot directory.
+For the guards use Playwright on the Node module path. CHROME can specify a local Chromium executable. GRULANI_PROOF can specify a screenshot directory. The motion comparison requires the export with Sanofi included.
 
 ```sh
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani.browser.cjs
+PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-motion.browser.cjs
 ```
 
-### Checks on 14 December 2026
+## Generated artwork prompts
 
-- The [browser guard](../../tests/grulani.browser.cjs) returned 404 before the route existed. The built route also returned 404 with the switch off.
-- The combined local Next static export of the homepage, Sanofi and Grulani compiled and passed TypeScript. The Chromium guard passed at 1440 × 960 and 390 × 844. It covers the five chapters, seven labels, four booklet views, rotation, lift, zoom, reset, history and the WebGL fallback.
-- Additional checks covered touch drag and lift with motion enabled at 375 × 812, and a WebKit lift at 430 × 932. These used browser emulation. No physical phone, actual bottle or production site was tested.
-- ESLint passed on the Grulani source. The default branch build succeeded with the existing local build helper. The unrelated Monolog assertion failed before and after the change. Standalone repository-wide TypeScript also reports errors in app/page.tsx, db/index.ts and worker/index.ts.
-- Awaiting independent review and visual approval. No merge or deployment.
+### pencil.webp
 
-[Introduction](proof/1440-intro.webp) · [Materials](proof/1440-materials.webp) · [Separated base](proof/1440-separated.webp) · [Mobile](proof/390-intro.webp) · [Touch rotation](proof/touch.webp) · [WebKit](proof/webkit.webp)
+Edit the provided screenshot of the designer's ORIGINAL pencil sketches of mezcal vessels. Restore this drawing as a high resolution pure white page for a design archive. Preserve faithfully the exact individual bottle concepts, their proportions, relative positions, the varied cap shapes, elliptical construction lines, center lines, lightly sketched overlapping geometric arcs and the small circled annotations. Fine crisp graphite pencil marks, natural hatching and spontaneous subtle exploratory strokes, a lighter tighter industrial designer's hand. Keep ALL the original bottles, including the side views, fully visible. Clean up the dark areas particularly on the lower left two bottles by retracing their actual thin pencil outlines and removing all the photocopier artifacts, large black solid areas, dirt, gray blocks, background gradients, collage seams, cast shadows and smears. No bold black fills, no marker. No typed text, no fragment of text from the left of the screenshot, no new annotations or decoration. Square-ish portrait page, center the group with white margin all around. Solid flat pure white #ffffff background right to all four edges, no paper edge or border.
+
+### oak.webp
+
+Use case: product-mockup. One photorealistic square PBR diffuse albedo texture for a 3D object. Straight-on flat scan of a single continuous piece of fine-grained light honey natural white oak wood, very close detail, authentic small pores, fine growth rings running left to right with gentle curves, a few medullary rays, light warm pale beige and tan variations with some russet grain details. Scale is 14 cm across. Edge-to-edge even neutral scan of sanded untreated hardwood, no shading, no edges, no shadows, no boards, no seams, no knots, no cuts, no objects, no watermarks, no text, no perspective.

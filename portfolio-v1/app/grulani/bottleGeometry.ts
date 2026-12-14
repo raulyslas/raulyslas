@@ -5,9 +5,8 @@ import { BufferGeometry, Float32BufferAttribute, Shape, ExtrudeGeometry } from "
 type Ring = [height: number, xRadius: number, zRadius?: number];
 const steps = 192;
 
-function shell(profile: Ring[], wood = false) {
+function shell(profile: Ring[]) {
   const pos: number[] = [],
-    uv: number[] = [],
     faces: number[] = [];
   for (const [j, [y, a, b = a]] of profile.entries()) {
     for (let i = 0; i < steps; i++) {
@@ -15,8 +14,6 @@ function shell(profile: Ring[], wood = false) {
       const x = a * Math.sin(t),
         z = b * Math.cos(t);
       pos.push(x, y, z);
-      if (y > 175) uv.push(0.5 + (x + 0.32 * z) / 51, 0.5 + (z * 0.64 + y - 190 + x * 0.27) / 51);
-      else uv.push(0.5 + (x + 0.34 * z) / 148, 0.5 + (z * 0.66 + y * 0.74 + x * 0.24) / 148);
       if (j === 0) continue;
       const left = (j - 1) * steps + i,
         right = (j - 1) * steps + ((i + 1) % steps);
@@ -25,7 +22,6 @@ function shell(profile: Ring[], wood = false) {
   }
   const geo = new BufferGeometry();
   geo.setAttribute("position", new Float32BufferAttribute(pos, 3));
-  if (wood) geo.setAttribute("uv", new Float32BufferAttribute(uv, 2));
   geo.setIndex(faces);
   geo.computeVertexNormals();
   return geo;
@@ -83,45 +79,39 @@ export function glassShape() {
 }
 
 export function stopperShape() {
-  return shell(
-    [
-      [180.9, 0.001],
-      [180.9, 14.5],
-      [181.1, 15],
-      [181.6, 15.2],
-      [184.7, 15.2],
-      [185.5, 15.27],
-      [192.9, 16.69],
-      [193.8, 16.71],
-      [194.6, 16.3],
-      [195.25, 15.5],
-      [196.1, 13.6],
-      [196.7, 10.7],
-      [197.1, 7],
-      [197.3, 0.001],
-    ],
-    true,
-  );
+  return shell([
+    [180.9, 0.001],
+    [180.9, 14.5],
+    [181.1, 15],
+    [181.6, 15.2],
+    [184.7, 15.2],
+    [185.5, 15.27],
+    [192.9, 16.69],
+    [193.8, 16.71],
+    [194.6, 16.3],
+    [195.25, 15.5],
+    [196.1, 13.6],
+    [196.7, 10.7],
+    [197.1, 7],
+    [197.3, 0.001],
+  ]);
 }
 
 export function rimShape() {
-  return shell(
-    [
-      [17.3, 0.001],
-      [17.3, 64.5, 32.2],
-      [17.5, 65.2, 32.7],
-      [18.1, 65.5, 33],
-      [25.8, 65.5, 33],
-      [26.5, 65.3, 32.8],
-      [26.8, 64.7, 32.3],
-      [26.8, 59, 27],
-      [26.4, 58.4, 26.6],
-      [21.7, 56, 24.8],
-      [21.4, 55, 24],
-      [21.4, 0.001],
-    ],
-    true,
-  );
+  return shell([
+    [17.3, 0.001],
+    [17.3, 64.5, 32.2],
+    [17.5, 65.2, 32.7],
+    [18.1, 65.5, 33],
+    [25.8, 65.5, 33],
+    [26.5, 65.3, 32.8],
+    [26.8, 64.7, 32.3],
+    [26.8, 59, 27],
+    [26.4, 58.4, 26.6],
+    [21.7, 56, 24.8],
+    [21.4, 55, 24],
+    [21.4, 0.001],
+  ]);
 }
 
 // The revised foot combines the original oval with a transverse support.
@@ -146,13 +136,11 @@ export function footShape() {
   });
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, 0.65, 0);
-  const { position, uv } = geo.attributes;
+  const { position } = geo.attributes;
   for (let i = 0; i < position.count; i++) {
-    const y = position.getY(i),
-      z = position.getZ(i);
+    const y = position.getY(i);
     const x = position.getX(i) * (1 + y * 0.022);
     position.setX(i, x);
-    uv.setXY(i, 0.5 + (x + z * 0.55) / 120, 0.5 + (y * 0.85 + z * 0.35 - x * 0.45) / 120);
   }
   geo.computeVertexNormals();
   return geo;
@@ -170,7 +158,7 @@ export function labelShape() {
     lastX = 0,
     lastZ = 0;
   for (let i = 0; i <= count; i++) {
-    const t = -0.105 + (Math.PI * i) / count;
+    const t = -0.042 + (Math.PI * i) / count;
     const x = 64.23 * Math.sin(t),
       z = 32.23 * Math.cos(t);
     if (i) length += Math.hypot(x - lastX, z - lastZ);
