@@ -1,4 +1,5 @@
 import {
+  BufferGeometryLoader,
   CanvasTexture,
   DirectionalLight,
   Group,
@@ -16,18 +17,11 @@ import {
   WebGLRenderer,
 } from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
-import {
-  cut,
-  carvedFace,
-  footShape,
-  glassShape,
-  labelShape,
-  rimShape,
-  sealShape,
-  stopperShape,
-} from "./bottleGeometry";
+import { cut, carvedFace, glassShape, labelShape, sealShape, stopperShape } from "./bottleGeometry";
 import { carvedOak } from "./oak";
 import { blownGlass } from "./glass";
+import { Slosh } from "./slosh";
+import { printWrap } from "./printWrap";
 
 function paperLabel(art: Texture, fiber: Texture) {
   return new ShaderMaterial({
@@ -56,7 +50,9 @@ function paperLabel(art: Texture, fiber: Texture) {
         float disk=length(corner)-${cut.radius};
         float pin=1.-smoothstep(-aa,aa,disk);
         float rule=1.-smoothstep(.085-aa,.085+aa,abs(edge));
-        vec3 ink=texture2D(printMap,(tex+5.)/vec2(161.,107.)).rgb;
+        float frontHeight=${cut.height.toFixed(1)};
+        float paperY=tex.y<frontHeight ? 90.*tex.y/frontHeight : tex.y+90.-frontHeight;
+        vec3 ink=texture2D(printMap,(vec2(tex.x,paperY)+5.)/vec2(161.,107.)).rgb;
         if (min(corner.x,corner.y)<0. && abs(tex.x-${cut.spine.toFixed(1)})>${cut.archRadius.toFixed(1)}) ink=vec3(1.);
         ink=mix(vec3(1.),ink,smoothstep(-aa,aa,edge));
         ink=mix(ink,vec3(.86,.67,.19),max(pin,rule));
@@ -66,12 +62,15 @@ function paperLabel(art: Texture, fiber: Texture) {
         vec3 normal=normalize(N+vec3(relief*.38,0.));
         vec3 R=reflect(-normalize(V),normal);
         float diffuse=.79+.23*dot(normal,normalize(vec3(-.62,.35,1.)));
-        vec3 paper=ink*vec3(.977,.937,.887)*diffuse + grain*.14 + vec3(.105*relief.x-.07*relief.y);
+        vec3 paper=ink*vec3(.959,.916,.876)*diffuse + grain*.112 + vec3(.105*relief.x-.07*relief.y);
         float gold=smoothstep(.23,.38,ink.g-ink.b)*smoothstep(.58,.8,ink.r);
         float shine=smoothstep(.38,.95,dot(R,normalize(vec3(-.72,.35,1.))));
         float streak=smoothstep(.88,.995,dot(R,normalize(vec3(.8,-.25,1.))));
-        vec3 foil=mix(vec3(.48,.255,.11),vec3(.895,.659,.402),.25+.75*shine);
+        vec3 foil=mix(vec3(.40,.219,.12),vec3(.829,.544,.331),.28+.68*shine);
         foil+=grain*.32+vec3(.34,.32,.2)*streak;
+        // Copper on the side catches a darker return from the studio.
+        float spine=1.-smoothstep(8.7,9.,abs(tex.x-${cut.spine.toFixed(1)}));
+        foil*=1.-.39*spine*smoothstep(82.,84.,tex.y);
         vec3 finish=mix(paper,foil,gold);
         finish*=.82+.18*smoothstep(-1.45,-1.13,max(edge,-disk));
         gl_FragColor=vec4(finish,1.);
@@ -145,12 +144,13 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     maps.set(name, texture);
     return texture;
   }
-  const [oak, art, paper, emblem, type, logo] = await Promise.all([
+  const [oak, art, paper, emblem, type, pedestal, logo] = await Promise.all([
     load("oak.webp"),
     load("wrap-1.webp"),
     load("paper.webp"),
     load("mark.svg"),
     load("type.svg"),
+    new BufferGeometryLoader().loadAsync("/assets/grulani/pedestal.json"),
     new SVGLoader().loadAsync("/assets/grulani/mark.svg"),
   ]);
   if (signal.aborted) return;
@@ -162,9 +162,15 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
   scene.add(model);
   model.add(vessel);
   const wood = carvedOak(oak, emblem);
-  const glass = blownGlass(paper, oak);
-  const label = paperLabel(art, paper);
-  model.add(new Mesh(footShape(), wood), new Mesh(rimShape(), wood));
+  const slosh = new Slosh();
+  const glass = blownGlass(paper, oak, slosh.surface);
+  const print = new CanvasTexture(document.createElement("canvas"));
+  print.anisotropy = 8;
+  printWrap(print, art.image, 0);
+  const label = paperLabel(print, paper);
+  // Original Rhino pedestal, fitted to the earlier Dimension glass seat.
+  pedestal.scale(0.986, 26.8 / 33, 0.986);
+  model.add(new Mesh(pedestal, wood));
   vessel.add(
     new Mesh(glassShape(), glass),
     new Mesh(labelShape(), label),
@@ -211,9 +217,10 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
 
   // Only draw on interaction, resize and while the base motion is settling.
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const front = -0.18;
+  const front = -0.79,
+    elevation = 0.397;
   let yaw = front,
-    pitch = 0.115,
+    pitch = elevation,
     zoom = 1,
     lift = 0,
     target = 0,
@@ -233,7 +240,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
         ? Math.max(321, 259 / camera.aspect)
         : Math.max(536 + lift * 121, 365 / camera.aspect);
     const goal: Pose = {
-      x: back ? -19 : 0,
+      x: back ? -1 : 0,
       y: stopper ? 192 + lift * 52 : back ? 76 + lift * 52 : 98 + lift * 26,
       distance: distance / zoom,
       pitch,
@@ -262,6 +269,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     lift = reduced.matches ? target : lift + (target - lift) * (1 - Math.exp(-delta / 105));
     if (Math.abs(target - lift) < 0.001) lift = target;
     current = pose(time);
+    const moving = slosh.update(time, current.yaw, current.pitch, lift, reduced.matches);
     model.rotation.y = current.yaw;
     vessel.position.y = lift * 52;
     glass.uniforms.lift.value = lift;
@@ -271,7 +279,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     camera.position.set(x, y + Math.sin(angle) * distance, Math.cos(angle) * distance);
     camera.lookAt(x, y, 0);
     renderer.render(scene, camera);
-    if (target !== lift || tween) invalidate();
+    if (target !== lift || tween || moving) invalidate();
   }
   function invalidate() {
     if (!frame && !signal.aborted) frame = requestAnimationFrame(paint);
@@ -301,6 +309,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
         }
       });
       maps.forEach((t) => t.dispose());
+      print.dispose();
       shade.dispose();
       band.dispose();
       renderer.dispose();
@@ -317,15 +326,16 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
       if (current && !reduced.matches) tween = { start: performance.now(), from: current };
       focus = detail;
       zoom = 1;
-      yaw = detail === "back" ? -Math.PI + 0.34 : detail === "stopper" ? -0.48 : front;
-      pitch = detail === "stopper" ? 1.02 : detail === "back" ? 0.04 : 0.115;
+      yaw = detail === "back" ? -Math.PI + 0.92 : detail === "stopper" ? -0.48 : front;
+      pitch = detail === "stopper" ? 1.02 : detail === "back" ? 0.04 : elevation;
       invalidate();
     },
     reset() {
+      slosh.reset(front, elevation, 0);
       tween = undefined;
       focus = "bottle";
       yaw = front;
-      pitch = 0.115;
+      pitch = elevation;
       zoom = 1;
       target = 0;
       invalidate();
@@ -334,7 +344,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
       if (focus !== "bottle") {
         tween = undefined;
         focus = "bottle";
-        pitch = 0.115;
+        pitch = elevation;
         yaw = front;
       }
       target = Number(on);
@@ -349,7 +359,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
       nextLabel = index;
       const map = await load(`wrap-${index + 1}.webp`);
       if (nextLabel !== index || signal.aborted) return false;
-      label.uniforms.printMap.value = map;
+      printWrap(print, map.image, index);
       invalidate();
       return true;
     },

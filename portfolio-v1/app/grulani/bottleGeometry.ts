@@ -15,14 +15,26 @@ import {
 type Ring = [height: number, xRadius: number, zRadius?: number];
 const steps = 192;
 
-function shell(profile: Ring[]) {
+// Shared offsets keep the paper seated on the subtly uneven outer wall.
+// The shoulder is free-blown, while the sides are constrained by the mould.
+function irregularity(t: number, y: number) {
+  const freedom = Math.max(0, Math.min(1, (y - 130) / 8, (165 - y) / 5));
+  const size = 0.07 + 0.3 * freedom;
+  return (
+    size *
+    (Math.sin(t * 3 + 0.07 * y) + 0.55 * Math.cos(t * 7 - 0.082 * y) + 0.28 * Math.sin(t * 11 + 0.23 * y))
+  );
+}
+
+function shell(profile: Ring[], handmade = false) {
   const pos: number[] = [],
     faces: number[] = [];
   for (const [j, [y, a, b = a]] of profile.entries()) {
     for (let i = 0; i < steps; i++) {
       const t = (2 * Math.PI * i) / steps;
-      const x = a * Math.sin(t),
-        z = b * Math.cos(t);
+      const shift = handmade && a > 12 ? irregularity(t, y) : 0;
+      const x = (a + shift) * Math.sin(t),
+        z = (b + shift) * Math.cos(t);
       pos.push(x, y, z);
       if (j === 0) continue;
       const left = (j - 1) * steps + i,
@@ -47,51 +59,54 @@ const shoulder: [number, number, number][] = [
 ];
 
 export function glassShape() {
-  return shell([
-    [25, 0.001],
-    [24, 34, 14],
-    [22, 49, 20],
-    [21.5, 53, 22],
-    [21.7, 54, 23],
-    [22.4, 55, 24],
-    [25.4, 56.5, 25],
-    [26, 57, 25.5],
-    [26.5, 58, 26],
-    [26.8, 62.2, 30.2],
-    [27.2, 63.4, 31.4],
-    [28.3, 63.9, 31.9],
-    [30, 64, 32],
-    [33, 64, 32],
-    [52, 64, 32],
-    [84, 64, 32],
-    [110, 64, 32],
-    ...shoulder,
-    [138, 61.8, 30.98],
-    [141, 59.9, 30.22],
-    [143.5, 57.4, 29.3],
-    [145.5, 54.1, 28.2],
-    [147, 50.4, 27],
-    [150, 42.4, 24],
-    [154, 32, 20.6],
-    [157, 24.3, 18.1],
-    [159, 19.5, 16.3],
-    [160.3, 16.9, 15.2],
-    [161.5, 15.4, 14.55],
-    [163, 14.45, 14.1],
-    [165, 14],
-    [170.8, 14],
-    [171.4, 14.35],
-    [172.1, 15.7],
-    [172.9, 16.1],
-    [174, 16.2],
-    [179.2, 16.2],
-    [180.6, 15.9],
-    [181.1, 15.1],
-    [181.2, 13.2],
-    [181, 12.4],
-    [180, 12.15],
-    [170, 12.15],
-  ]);
+  return shell(
+    [
+      [25, 0.001],
+      [24, 34, 14],
+      [22, 49, 20],
+      [21.5, 53, 22],
+      [21.7, 54, 23],
+      [22.4, 55, 24],
+      [25.4, 56.5, 25],
+      [26, 57, 25.5],
+      [26.5, 58, 26],
+      [26.8, 62.2, 30.2],
+      [27.2, 63.4, 31.4],
+      [28.3, 63.9, 31.9],
+      [30, 64, 32],
+      [33, 64, 32],
+      [52, 64, 32],
+      [84, 64, 32],
+      [110, 64, 32],
+      ...shoulder,
+      [138, 61.8, 30.98],
+      [141, 59.9, 30.22],
+      [143.5, 57.4, 29.3],
+      [145.5, 54.1, 28.2],
+      [147, 50.4, 27],
+      [150, 42.4, 24],
+      [154, 32, 20.6],
+      [157, 24.3, 18.1],
+      [159, 19.5, 16.3],
+      [160.3, 16.9, 15.2],
+      [161.5, 15.4, 14.55],
+      [163, 14.45, 14.1],
+      [165, 14],
+      [170.8, 14],
+      [171.4, 14.35],
+      [172.1, 15.7],
+      [172.9, 16.1],
+      [174, 16.2],
+      [179.2, 16.2],
+      [180.6, 15.9],
+      [181.1, 15.1],
+      [181.2, 13.2],
+      [181, 12.4],
+      [180, 12.15],
+      [170, 12.15],
+    ],
+    true,
+  );
 }
 
 export function stopperShape() {
@@ -150,67 +165,19 @@ export function carvedFace([emblem, dot]: ShapePath[]) {
   return carved;
 }
 
-export function rimShape() {
-  return shell([
-    [17.3, 0.001],
-    [17.3, 64.5, 32.2],
-    [17.5, 65.2, 32.7],
-    [18.1, 65.5, 33],
-    [25.8, 65.5, 33],
-    [26.5, 65.3, 32.8],
-    [26.8, 64.7, 32.3],
-    [26.8, 59, 27],
-    [26.4, 58.4, 26.6],
-    [21.7, 56, 24.8],
-    [21.4, 55, 24],
-    [21.4, 0.001],
-  ]);
-}
-
-// The revised foot combines the original oval with a transverse support.
-// Loft the cross section inward using the bevel as a small chamfer.
-export function footShape() {
-  const cross = new Shape();
-  cross.moveTo(-9, -30);
-  cross.lineTo(9, -30);
-  cross.lineTo(16, -12);
-  cross.bezierCurveTo(36, -8, 36, 8, 16, 12);
-  cross.lineTo(9, 30);
-  cross.lineTo(-9, 30);
-  cross.lineTo(-16, 12);
-  cross.bezierCurveTo(-36, 8, -36, -8, -16, -12);
-  cross.closePath();
-  const geo = new ExtrudeGeometry(cross, {
-    depth: 16.5,
-    bevelEnabled: true,
-    bevelThickness: 0.65,
-    bevelSize: 0.6,
-    bevelSegments: 4,
-  });
-  geo.rotateX(-Math.PI / 2);
-  geo.translate(0, 0.65, 0);
-  const { position } = geo.attributes;
-  for (let i = 0; i < position.count; i++) {
-    const y = position.getY(i);
-    const x = position.getX(i) * (1 + y * 0.022);
-    position.setX(i, x);
-  }
-  geo.computeVertexNormals();
-  return geo;
-}
-
-// The 2019 Illustrator keyline runs through the four foil centres.
+// The four foil centres follow the 2019 keyline. The photo leaves an
+// extra 5 mm of exposed glass at the heel and brings the spine forward.
 // Work in mm on the flat sheet before wrapping it around the glass.
 export const cut = {
   width: 151,
-  height: 90,
-  base: 34,
+  height: 85,
+  base: 39,
   start: 0.9,
   radius: 2.5,
   margin: 1.45,
-  spine: 85,
-  archY: 89.16,
-  archRadius: 10,
+  spine: 70.5,
+  archY: 84.16,
+  archRadius: 9,
 };
 
 export function labelShape() {
@@ -246,7 +213,8 @@ export function labelShape() {
       rx = a + (c - a) * f;
       rz = b + (d - b) * f;
     }
-    pos.push((rx + 0.23 - inset) * Math.sin(t), level, (rz + 0.23 - inset) * Math.cos(t));
+    const offset = 0.245 - inset + irregularity(t, level);
+    pos.push((rx + offset) * Math.sin(t), level, (rz + offset) * Math.cos(t));
     uv.push(x, y);
     return uv.length / 2 - 1;
   }
@@ -292,7 +260,7 @@ export function labelShape() {
       const lip = Math.max(m, circle(Math.min(x, w - x), r));
       const crest = archY + circle(x - spine, arch);
       const top = Math.max(h + lip, crest);
-      return [-lip, ...shoulder.map(([height]) => Math.min(top, height - base))];
+      return [-lip, 14, 33, 50, 67, 82, ...shoulder.map(([height]) => Math.min(top, height - base))];
     },
   );
   for (const side of [-1, 1]) {

@@ -1,12 +1,17 @@
 import { cut } from "./bottleGeometry";
-import { ShaderMaterial, type Texture } from "three";
+import { ShaderMaterial, type Vector3, type Texture } from "three";
 
 // Direct lighting from a virtual photo studio, evaluated per fragment. Trace
 // the second intersection in bottle space so the far face still bends light
 // when the bottle is seen edge on. The neck and shoulder use local radii.
-export function blownGlass(paper: Texture, oak: Texture) {
+export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
   return new ShaderMaterial({
-    uniforms: { paperMap: { value: paper }, oakMap: { value: oak }, lift: { value: 0 } },
+    uniforms: {
+      swing: { value: swing },
+      paperMap: { value: paper },
+      oakMap: { value: oak },
+      lift: { value: 0 },
+    },
     vertexShader: `
       varying vec3 p, n, eye;
       varying mat3 world;
@@ -22,6 +27,7 @@ export function blownGlass(paper: Texture, oak: Texture) {
       varying vec3 p, n, eye;
       varying mat3 world;
       uniform float lift;
+      uniform vec3 swing;
       float band(float a, float b, float w, float x) {
         return smoothstep(a-w,a+w,x)*(1.-smoothstep(b-w,b+w,x));
       }
@@ -33,7 +39,7 @@ export function blownGlass(paper: Texture, oak: Texture) {
         float y=q.y-${cut.base.toFixed(1)};
         float end=min(y,${cut.height.toFixed(1)}-y);
         float corner=${cut.radius}-length(vec2(x,end));
-        float crown=${cut.archRadius.toFixed(1)}-length(vec2(q.z+7.7,y-${cut.archY}));
+        float crown=${cut.archRadius.toFixed(1)}-length(vec2(q.z-6.4,y-${cut.archY}));
         return max(max(min(x,end),corner),min(q.x-45.,crown))+${cut.margin};
       }
       // Studio sweep behind the bottle, dark cards just outside the image,
@@ -67,24 +73,29 @@ export function blownGlass(paper: Texture, oak: Texture) {
         // Low frequency waviness and small seeds in the blown glass.
         vec3 ripple=.003*sin(p.zxy*.34+p.yzx*.09)+.0015*sin(p.yzx*1.17);
         float rough=texture2D(paperMap,uv).g-.74;
-        vec3 N=normalize(n+ripple+.006*sin(.125*p.zxy+.05*p.xyz)+.018*rough);
+        // Long, non-periodic folds on the inside of the blown wall.
+        float waves=sin(.134*p.x+.088*y+.046*p.z)+.59*sin(.211*y-.167*p.z+.048*p.x)
+          +.33*sin(.428*p.x+.342*p.z-.081*y)+rough*.18;
+        vec3 folds=sin(.28*p.zxy+.136*p.xyz+waves)+.34*sin(.73*p.yzx+.62*p.zxy);
+        vec3 N=normalize(n+ripple+.009*folds+.016*rough);
         float angle=max(0.,dot(-incident,N));
         float fresnel=.042+.958*pow(1.-angle,5.);
         vec3 bounce=studio(world*reflect(incident,N));
         float neck=smoothstep(143.,165.,y);
         vec2 radius=mix(vec2(64.,32.),vec2(14.),neck);
-        float wall=2.5+.24*sin(.18*y+.07*p.z)+1.4*smoothstep(170.,172.,y);
-        vec2 inside=radius-wall;
-        float fill=1.-smoothstep(148.,149.,y);
+        float wall=2.87+.34*waves+1.4*smoothstep(170.,172.,y)+2.4*(1.-smoothstep(29.,41.,y));
+        vec2 inside=radius-wall+vec2(.34,-.29)*waves;
+        float fill=1.-smoothstep(147.5,148.7,y-dot(swing.xy,p.xz/vec2(46.3,24.9)));
         vec3 r1=refract(incident,N,1./1.51);
         vec3 entry=p+r1*(wall/max(.36,dot(-r1,N)));
-        vec3 innerN=mix(N,normalAt(entry,inside),band(30.,128.,7.,y)*.8);
+        vec3 innerN=normalize(mix(N,normalAt(entry,inside),band(30.,128.,7.,y)*.8)+.026*folds);
         float index=mix(1.,1.36,fill);
         vec3 r2=refract(r1,normalize(innerN),1.51/index);
         if(dot(r2,r2)<.01)r2=reflect(r1,innerN);
         float travel=chord(entry.xz,r2.xz,inside);
         vec3 through=entry+travel*r2;
-        vec3 r3=refract(r2,-normalAt(through,inside),index/1.51);
+        vec3 returnN=normalize(normalAt(through,inside)+.023*sin(.257*through.yzx+waves)+.014*folds);
+        vec3 r3=refract(r2,-returnN,index/1.51);
         vec3 farP=through+chord(through.xz,r3.xz,radius)*r3;
         vec3 farN=normalAt(farP,radius);
         vec3 outgoing=refract(r3,-farN,1.51);
@@ -98,49 +109,105 @@ export function blownGlass(paper: Texture, oak: Texture) {
         transmitted=mix(transmitted,vec3(.745,.716,.657)+.18*backing,paper*(1.-tir)*.82);
         // Paper thickness and the fine shadow cast where the cut edge meets glass.
         transmitted*=1.-.16*band(-.7,.18,.38,paperEdge(p));
-        // The liquid level stays horizontal when the camera orbits. A curved
-        // meniscus reflects a thin bright line just inside the dark contour.
-        vec2 surface=p.xz+(148.5-y)*incident.xz/(abs(incident.y)<.001?.001:incident.y);
-        float level=length(surface/vec2(44.,23.));
-        float width=clamp(fwidth(level)*.8,.012,.27);
-        float visible=step(0.,(148.5-y)*incident.y);
-        float line=visible*(1.-smoothstep(1.-width,1.+width,level));
-        float grazing=1.-smoothstep(.05,.64,abs(incident.y));
-        float water=visible*band(.96,1.02,width,level)*(.08+.92*grazing);
-        transmitted=mix(transmitted,vec3(.765,.79,.74),line*.47);
-        transmitted*=1.-.62*water;
-        transmitted+=vec3(.24)*band(.88,.94,width,level)*visible*(.13+.87*grazing);
+        // Intersect each eye ray with the free surface in bottle space.
+        // Its footprint changes as the contact line climbs the shoulder.
+        vec2 axis=vec2(46.3,24.9);
+        vec2 slope=swing.xy/axis;
+        float denom=incident.y-dot(slope,incident.xz);
+        float rayLength=(148.1+dot(slope,p.xz)-y)/(abs(denom)<.001?.001:denom);
+        vec2 sampleAt=(p.xz+incident.xz*rayLength)/axis;
+        // One correction for torsion and the small return wave at the rim.
+        vec2 q=clamp(sampleAt,vec2(-1.),vec2(1.));
+        float wobble=2.*swing.z*q.x*q.y+.14*dot(swing.xy,sin(4.6*q));
+        vec2 gradient=slope+(2.*swing.z*q.yx+.644*swing.xy*cos(4.6*q))/axis;
+        float d=incident.y-dot(gradient,incident.xz);
+        rayLength+=wobble/(abs(d)<.015?.015:d);
+        vec2 at=p.xz+incident.xz*rayLength;
+        float planeY=y+incident.y*rayLength;
+        vec2 radiusAtLevel=axis-clamp(planeY-148.1,-5.,5.)*vec2(2.55,1.02);
+        vec2 hit=at/radiusAtLevel;
+        float level=length(hit)+.011*sin(at.x*.35+at.y*.08)+.007*sin(at.y*.76-at.x*.18)
+          +.018*sin(.197*at.y-.074*at.x)+.003*waves;
+        float width=clamp(.65*fwidth(level),.003,.095);
+        float visible=step(-.8,rayLength)*(1.-smoothstep(102.,115.,rayLength));
+        float line=visible*(1.-smoothstep(.995-width,1.+width,level));
+        float water=visible*band(.974,1.003,width,level);
+        vec3 surfaceN=normalize(vec3(-gradient.x,1.,-gradient.y)-
+          vec3(hit.x,0.,hit.y)*.17*smoothstep(.90,1.,level));
+        vec3 waterRay=refract(incident,surfaceN,1./1.36);
+        vec3 reflected=studio(world*reflect(incident,surfaceN));
+        float grazing=pow(1.-clamp(abs(dot(surfaceN,incident)),0.,1.),4.);
+        // Refracted shoulder and distorted return from the far wall beneath
+        // the meniscus. Imperfections follow the bottle as the liquid moves.
+        vec2 floorUV=(at+waterRay.xz*28.)/vec2(58.,30.);
+        float bend=length(floorUV)+.045*sin(.32*at.x+.47*at.y)+.018*sin(.71*at.x-.31*at.y)+rough*.23;
+        vec3 pool=mix(vec3(.665,.683,.591),vec3(.817,.835,.764),smoothstep(.22,.85,bend));
+        pool-=vec3(.21,.22,.186)*band(.82,1.,.04,bend);
+        pool+=vec3(.084,.122,.115)*band(.65,.73,.041,bend);
+        pool=mix(pool,min(reflected,vec3(1.15)),.11+.49*grazing);
+        transmitted=mix(transmitted,pool,line*.86);
+        transmitted+=vec3(.29)*band(.924,.954,width,level)*visible;
+        transmitted*=1.-.52*water;
         // Recessed end of the stopper is seen through the heavy rolled lip.
         float lip=band(170.8,173.,.45,y)+band(179.4,181.,.26,y);
         float plug=smoothstep(165.,168.,y)*smoothstep(.35,.76,angle);
         vec3 cork=texture2D(oakMap,vec2(uv.x,fract(y*.014))).rgb;
         transmitted=mix(transmitted,cork*.68+.07*rough,plug*.93);
         transmitted*=1.-.49*lip;
-        // Caustic at the thick rounded heel, with warm bounce from the oak
-        // only when the two parts are together.
-        float bottom=1.-smoothstep(27.,35.,farP.y);
-        float heel=1.-smoothstep(30.,38.,y);
-        vec3 floorLight=mix(vec3(.69,.568,.386),vec3(.89,.898,.876),lift);
-        transmitted=mix(transmitted,floorLight*(.86+.25*transmitted),bottom*.76);
-        float arch=y+.0007*p.x*p.x+.09*sin(.195*p.x+.03*p.z);
-        transmitted*=1.-heel*(.26+.18*sin(1.73*arch)+.055*sin(4.4*arch));
-        transmitted+=vec3(.24)*band(31.5,32.4,.48,arch);
+        // The thick return at the bottom contains a second, hand-blown
+        // outline. Its top follows the glass, not the flat underside of
+        // the timber. Light traverses a longer green path near both edges.
+        float rimY=34.55+.68*sin(.085*p.x+.049*p.z)+.31*sin(.205*p.z-.137*p.x)+.075*sin(.64*p.x);
+        float lower=y-rimY;
+        float heel=1.-smoothstep(-.55,1.55,lower);
+        float farHeel=1.-smoothstep(30.,36.,farP.y+waves);
+        vec3 floorLight=mix(vec3(.77,.76,.693),vec3(.84,.88,.84),lift);
+        transmitted=mix(transmitted,floorLight*(.73+.26*transmitted),farHeel*.49);
+        float caustic=.5+.5*sin(p.z*.17+p.x*.15+.67*sin(p.x*.31)+rough*1.7);
+        vec3 dense=mix(vec3(.144,.183,.131),vec3(.47,.597,.522),caustic*.54+.28*angle);
+        transmitted=mix(transmitted,dense+vec3(.09*lift),heel*.77);
+        transmitted+=vec3(.20,.235,.215)*band(-1.27,-.78,.31,lower)*(.46+caustic);
+        transmitted+=vec3(.095,.164,.147)*band(-.25,.25,.13,lower);
+        float glint=band(-5.4,-4.92,.17,lower+.18*waves);
+        transmitted+=vec3(.27,.34,.31)*glint*(.48+.85*caustic);
+        transmitted*=1.-.22*band(-3.2,-2.14,.32,lower);
         float wallBand=band(.255,.39,.036,angle)*band(30.,143.,6.,y);
         float thickness=(1.+heel*5.+travel*.007)/max(angle,.24);
-        transmitted*=exp(-vec3(.024,.012,.020)*thickness);
+        transmitted*=exp(-vec3(.029,.014,.025)*thickness);
+        float shoulder=band(131.,157.,5.,y);
+        float returnLight=dot(world*normalize(N+folds*.013),normalize(vec3(.82,.18,.46)));
+        float shade=smoothstep(.60,.99,returnLight+.031*waves)*smoothstep(120.,140.,y);
+        transmitted*=1.-vec3(.48,.382,.43)*shade*shoulder*(1.-line);
+        transmitted+=vec3(.102)*band(.75,.82,.031,returnLight)*shoulder*(1.-line);
+        transmitted+=.017*shoulder*waves;
         transmitted*=1.-.22*wallBand;
-        transmitted+=vec3(.042,.039,.037)*band(35.,132.,16.,y);
+        transmitted+=vec3(.071,.064,.061)*band(37.,132.,15.,y);
+        transmitted*=1.-vec3(.20,.17,.19)*smoothstep(.85,1.04,returnLight+.031*folds.x)*band(123.,147.,10.,y);
         float critical=1.-pow(1.51,2.)*(1.-pow(abs(dot(r3,farN)),2.));
         transmitted+=.13*band(-.035,.035,.038,critical);
         transmitted+=.08*band(.39,.45,.028,angle);
         transmitted+=.018*sin(.114*p.x+.04*y)*sin(.105*p.z-.027*y)+rough*.036;
         transmitted*=.48+.52*smoothstep(.04,.5,angle);
-        vec3 c=mix(transmitted,bounce,fresnel);
+        // Thick glass softens the return of the long light box over the liquid.
+        vec3 c=mix(transmitted,bounce,fresnel*(1.-line*.81));
+        float farSide=dot(hit,normalize(incident.xz+vec2(.0001)));
+        float shoulderReturn=farSide+.11*hit.x+.048*waves+.021*sin(.65*at.x)
+          +dot(gradient,vec2(.72,1.31))+.045*swing.z*hit.x;
+        float neckShadow=band(.48,.71,.036,shoulderReturn+.17*hit.x*hit.x);
+        float edgeReturn=band(.53,.73,.041,shoulderReturn)*smoothstep(.42,.9,level);
+        vec3 body=vec3(.673,.694,.601)+.027*waves+.048*rough;
+        body=mix(body,pool,.51);
+        body-=vec3(.29,.284,.265)*edgeReturn+vec3(.276,.266,.24)*neckShadow;
+        body+=.057*sin(bend*6.+.77*waves)+.025*rough;
+        body+=vec3(.22,.241,.205)*band(.17,.28,.036,shoulderReturn)*smoothstep(.2,.8,abs(hit.x));
+        body+=vec3(.05,.101,.082)*band(.58,.68,.035,bend);
+        c=mix(c,body,line*.76);
+        c+=vec3(.125,.151,.117)*band(.89,.917,.017,level)*visible;
         // Dark return in the far side of the liquid surface and a brighter
         // crease where the side turns into the shoulder.
-        c*=1.-.46*water;
+        c*=1.-.45*water;
         c+=.12*band(.38,.4,.022,angle)*band(42.,135.,14.,y);
-        c+=max(bounce-1.,vec3(0.))*.044;
+        c+=max(bounce-1.,vec3(0.))*.044*(1.-line);
         c+=.045*pow(1.-angle,3.);
         // Preserve the softness of the large strip reflection in highlights.
         c=min(c,vec3(.89))+.11*(1.-exp(-max(vec3(0.),c-.89)*9.));

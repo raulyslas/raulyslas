@@ -29,8 +29,21 @@ export default function Bottle() {
     node.addEventListener("webglcontextlost", fallback);
     import("./studio")
       .then(({ createStudio }) => createStudio(node, controller.signal))
-      .then((view) => {
+      .then(async (view) => {
         if (!view || controller.signal.aborted) return;
+        const requested = new URLSearchParams(location.search).get("agave");
+        const selected = varieties.findIndex(
+          (name) =>
+            name
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .toLowerCase() === requested,
+        );
+        if (selected > 0 && (await view.variety(selected))) {
+          if (controller.signal.aborted) return;
+          setIndex(selected);
+        }
+        if (controller.signal.aborted) return;
         scene.current = view;
         setStatus("ready");
       })

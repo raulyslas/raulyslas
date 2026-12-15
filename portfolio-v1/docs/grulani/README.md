@@ -1,6 +1,23 @@
 # Grulani · revised draft for review
 
-## Bottle details · 15 December 2026
+## Liquid and the Jabalí reference · 15 December 2026
+
+1. Show the mezcal responding to rotation and lift, then coming to rest.
+2. Follow the uneven inner wall, green heel and shoulder reflections in the Jabalí photograph.
+3. Fit the original pedestal and match the wood on the foot and stopper.
+4. Move the arched band towards the front and reproduce the photographed Jabalí label, preserving the original reverse.
+
+[Open Jabalí](http://127.0.0.1:4145/grulani/?agave=jabali#bottle) · [Watch the drag and release](proof/jabali-motion.mp4) · [Bottle](proof/jabali.webp) · [Reverse](proof/jabali-back.webp) · [Lift](proof/jabali-lift.webp) · [Stopper](proof/jabali-stopper.webp)
+
+The camera and material references are the supplied photograph and the original Grulani upload jabali-700ml-premium-2.jpeg. The mesh in pedestal.json is a triangulated export of Grulani_base_final.obj from the Grulani_botella_final Rhino archive dated 29 March 2018. It retains the original normals, with the height and oval adjusted to the seat of this glass study. The timber uses the oak texture from the Dimension archive with separate grain directions on the plinth and the closure.
+
+The label uses the January 2019 Grulani proof for the reverse, original motifs and signatures. The photographed version places the coloured spine further forward. Its positioning and the lower cut are estimated from the photograph. The Jabalí front and short white inscription are reconstructed from the photograph. The other six varieties retain their respective artwork and use the revised layout for the side fields. Dashes stand in for the lot, bottle number and harvest values that cannot be read with certainty.
+
+Three damped wave modes move the refracting surface. The simulation responds to turning speed, stopping, changes of elevation and lifting. Glass thickness, irregularities and fluid response are visual approximations. The viewer stops rendering when the waves settle and suppresses slosh for reduced motion.
+
+The new browser check failed on the previous build with no movement after release. The revised build passed at desktop and mobile widths, including rest, a stationary base, the red band and reduced motion. The attached recording samples the exported viewer at 25 frames per second using scripted pointer input. It illustrates the response and does not measure device performance. WebKit touch checks used a 430 × 932 emulated screen. Visual approval, independent review and testing on physical phones are pending. The route remains gated.
+
+## Previous bottle details · 15 December 2026
 
 1. Recess the original agave emblem into the wood. Preserve the printed paper seal.
 2. Follow the round foil corners and the arched band around the oval bottle.
@@ -76,6 +93,7 @@ For the guards use Playwright on the Node module path. CHROME can specify a loca
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-motion.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-details.browser.cjs
+PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-liquid.browser.cjs
 ```
 
 ## Generated artwork prompts
