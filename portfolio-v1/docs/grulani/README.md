@@ -1,5 +1,22 @@
 # Grulani · revised draft for review
 
+## Grulani · Leyenda Contemporánea. · 15 December 2026
+
+[Local V4](http://127.0.0.1:4145/grulani/mezcal/v4/) · [Before and after](muse/pruebas/comparacion.webp) · [Scroll recording](muse/pruebas/papel.mp4) · [Desktop](muse/pruebas/1440-full.webp) · [Mobile](muse/pruebas/390-full.webp)
+
+1. Recover the exact Muse text, including spelling and punctuation. Make “Leyenda Contemporánea.” the main claim. Move “Una nueva tradición.” to the family section.
+2. Use Galano Grotesque, the original lettering and the original high resolution TIFFs. Cut the steps into the photo and color blocks. Restore the rhythm of red and black, indigo, turquoise, paper, charcoal and red. Use the actual foil texture for the light response.
+3. Present the seven bottles together without the stone scene. Retain the interactive bottle, including the camera position as the label changes. Use the original tasting and botanical notes.
+4. Verify both languages against the archive on the built site. Check keyboard navigation, motion preferences and the phone layout, then attach evidence for review.
+
+The [Spanish transcript](muse/es.txt) comes from grulani---bienvenido---es.html. Its language link selects [the English version](muse/en.txt) in grulani---welcome---en.html. The two pages in GRULANI FINAL/Website link directly to each other. [The larger archive](muse/archivo.txt) contains the text of the first Muse layout of each of the 58 HTML files, including the separate phone directory. Four shell pages have empty bodies. The text was extracted from the documents in source order without executing their scripts. This order sometimes differs from the intended reading order. White space between blocks is normalized. Artwork, text embedded in photographs and code are excluded. The transcript retains historical prices, form responses and age prompts.
+
+The [preview](../../app/grulani/mezcal/v4) uses the desktop copy across breakpoints. The redesign changes the reading order. It retains all 68 Spanish and 54 English public home blocks, with additional interactive controls and selections from the product, community, history and process pages. The original form status messages and the English age widget remain in the transcript. The contact form prepares a mail draft. The archive had no usable blog or policy pages. Blog opens the original history excerpt and legal links prepare email requests. No messages or orders were sent. Check historic claims and contacts before publication.
+
+The photograph P1050933.tif is the high resolution source of the original Muse jimador image. Seven more photographs from Fotos Grulani appear on the page and in the reading panels. The signature is from Logo+posicionamiento.png. The moving foil uses an approximation of surface slope and roughness derived from Materials/Oro.jpg. The group is a new Cycles render on a light studio background. The independent WebGL viewer is shared with the existing portfolio.
+
+The preview route returned 404 before implementation. The [browser guard](../../tests/grulani-imprenta.browser.cjs) compares the original blocks with the rendered page, allowing white space changes for wrapping. It also checks that all editorial strings in muse.json occur in the transcribed archive. The gated export, TypeScript, scoped lint, Chrome at 1440 and 390 CSS pixels and WebKit at 390 passed. An automated accessibility check caught a duplicated landmark name, corrected before the final run. Physical phones, a screen reader and independent visual approval remain outstanding. The unrelated Monolog check remains parked. V4 stays behind NEXT_PUBLIC_GRULANI_PREVIEW=1.
+
 ## Grulani · the stone courtyard · 15 December 2026
 
 [Local V3](http://127.0.0.1:4145/grulani/mezcal/v3/) · [V2 and V3 side by side](solar/comparison.webp) · [Light study in the browser](solar/light.mp4) · [Desktop](solar/desktop.webp) · [Mobile](solar/mobile.webp) · [Full page](solar/site.webp) · [Interactive bottle](solar/viewer.webp)

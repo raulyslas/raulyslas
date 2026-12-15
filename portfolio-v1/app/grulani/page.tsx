@@ -448,6 +448,11 @@ export default function Grulani() {
                 off its base to show how the pieces fit together.
               </p>
               <p>
+                <a href="/grulani/mezcal/v4/">
+                  <u>Leyenda Contemporánea. Visit Grulani</u> ↗
+                </a>
+              </p>
+              <p>
                 <a href="/grulani/mezcal/v3/">
                   <u>Visit the stone courtyard</u> ↗
                 </a>

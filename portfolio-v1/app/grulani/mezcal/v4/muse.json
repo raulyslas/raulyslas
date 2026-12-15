@@ -1,0 +1,376 @@
+[
+  {
+    "nav": ["Grulani", "Productos", "El Mezcal", "Comunidad Grulani", "ENGLISH"],
+    "claim": "Leyenda Contemporánea.",
+    "legend": [
+      "La marca Grulani está construida con las piezas del México ancestral y sus grandes culturas, sumadas a fragmentos del México colonial y su imponente belleza, hasta finalizarse y pulirse en el México de hoy: moderno, sofisticado y universal.",
+      "Cada gota de nuestro mezcal, nuestros colores, nuestro diseño y nuestra botella están pensados para ser eso: Todos los Méxicos que existen y han existido."
+    ],
+    "tradition": "Una nueva tradición.",
+    "family": [
+      "Hace 300 años que comenzó la historia de Grulani. La herencia ancentral de 5 generaciones de maestros mezcaleros hoy se consolida en una nueva tradición.",
+      "En la comunidad de San Baltazar Guelavila, en Oaxaca, el maestro mezcalero Leo Hernández selecciona los mejores agaves de nuestros propios cultivos para elaborar un mezcal que repesenta siglos de tradición."
+    ],
+    "product": "Conoce nuestros mezcales:",
+    "cta": "ir al catálogo",
+    "title": "El Mezcal Grulani",
+    "overview": "Grulani está destilado con la más auténtica y artesanal de las tradiciones oaxaqueñas transmitiendo a nuestras bebidas el espíritu de la tierra y su poder ancestral para conectarnos con nuestras raíces más profundas. Durante los últimos 300 años, hemos dedicado nuestras vidas a la elaboración de mezcales artesanales con agaves de especies silvestres, nativas de la región y recolectadas en la comunidad de San Baltazar Guelavila.",
+    "plants": [
+      {
+        "name": "tobalá",
+        "species": "(A. POTATORUM)",
+        "notes": "notas de cata:",
+        "taste": "Visual: Es transparente, al fotarlo en las manos tiene aromas a maguey cocido. Experiencia aromática: en aromas presencia de madera, ahumado y seco. Experiencia gustativa: Los sabores se desarrollan hacia maderas, cuero y es seco en retrogusto. Complejo en paladar, recomendable para paladares medio y expertos.",
+        "botany": "apuntes de botánica: (A. Potatorum)",
+        "plant": "Este tipo de agave es característico de las partes interiores y secas de la Sierra Madre del Sur y Sierras de Oaxaca.  Es un maguey silvestre que se desarrolla en terrenos montañosos, suelos pobres y pedregosos. Estas características son las que le dan los tonos a madera, paja, hierbas silvestres y tonos dulces. Su distribución abarca el extremo oriental de la cuenca del río Balsas, el Valle de Tehuacán– Cuicatlán, pie de monte de las sierras Mixtecas y montañas que rodean los Valles Centrales de Oaxaca."
+      },
+      {
+        "name": "espadín",
+        "species": "(A. ANGUSTIFOLIA)",
+        "notes": "notas de cata:",
+        "taste": "Ahumado y especiado desde el inicio, seguido por fruta y una leve astringencia. De igual manera en ataque, con especias en aumento y ahumado en todo momento; en el paladar, las especias y el humo dan paso a frutos dulces y tonos cítricos. Final seco y especiado. Bien balanceado con un gran perfil de sabor",
+        "botany": "apuntes de botánica (A. Angustifolia):",
+        "plant": "Esta es una especie muy variable y tiene muchas variedades cultivadas y silvestres. Es la especie con la distribución más amplia entre los agaves del mundo. Se encuentra desde el nivel del mar y hasta altitudes mayores a los 2000 msnm; es común en climas secos, en la selva baja caducifolia, el matorral xerófito, aunque también en aquellos que tienen humedad moderada en los bosques de encino y pino-encino."
+      },
+      {
+        "name": "coyote",
+        "species": "(A. AMERICANA)",
+        "notes": "notas de cata:",
+        "taste": "Visual: Es transparente con densidad media en copa, perla chica y de duración corta. Al fotarlo en las manos tiene aromas a maguey cocido y madera. Experiencia aromática: en intensidad aromática es complejo con presencia de madera, raíces húmedas,acetonas, tierra mojada y musgo, muy fresco. Experiencia gustativa: tiene una intensidad gustativa alta y una densidad media en paladar, los sabores se desarrollan hacia lo herbal, tierra mojada y musgo, toques astringentes y ácidosy terrozo, tiene un retrogusto complejo y permanece a los lados de la lengua. Complejo en paladar, recomendable para paladares medio y expertos. Muy buena conservación de aromas y sabores pese a graduación alcohólica.",
+        "botany": "apuntes de botánica (A. Americana):",
+        "plant": "Le gusta crecer solitario. Tiene un tiempo de vida de 15 años y su piña alcanza un tamaño mediano. Nos regala pencas largas que pueden alcanzar los dos metros de alto. Produce mezcales de gran cuerpo, densos y con olores apenas perceptibles."
+      },
+      {
+        "name": "jabalí",
+        "species": "(A. CONVALLIS",
+        "notes": "notas de cata:",
+        "taste": "Visual: Es transparente, al fotarlo en las manos tiene aromas a maguey cocido. Experiencia aromática: En nariz es herbal, fresco y mineral. Experiencia gustativa: Los sabores se desarrollan hacia lo herbal, mineral y terroso, es fresco en restrogusto. Complejo en paladar, recomendable para paladares medio y expertos.",
+        "botany": "apuntes de botánica (A. Convallis):",
+        "plant": "Este maguey es utilizado por algunas comunidades del Estado de Oaxaca para elaborar cuerdas, estas se elaboran con el ixtle que contienen las pencas de este maguey, las cuales son llamadas comúnmente como jabalínas . Es un maguey con mucha presencia en la sierra sur del estado de Oaxaca, de clima seco. Es un maguey que no se cultiva, es totalmente silvestre."
+      },
+      {
+        "name": "tepeztate",
+        "species": "(A. MARMORATA)",
+        "notes": "notas de cata:",
+        "taste": "Visual: Es transparente con poca densidad en copa, perla chica y algunas medianas de duración corta. Al fotarlo en las manos tiene aromas a maguey cocido y madera. Experiencia aromática: La intensidad aromática es media con presencia de acetonas, madera, picoso y toques ácidos. Experiencia gustativa: Tiene una intensidad gustativa baja debido al volumen de alcohol y poca densidad en paladar, los sabores se desarrollan hacia maderas, despues acetonas, toques astringentes y tiene un retrogusto seco y maderoso, permanece en la parte trasera de la lengua.",
+        "botany": "apuntes de botánica:",
+        "plant": "Es uno de los agaves más longevos, vive aproximadamente de 15 a 25 años. Le gusta desarrollarse en suelos secos y a poca profundidad. Sus pencas son anchas en su nacimiento y tienen una pequeña ondulación en la punta. Cuando es destilado en olla de barro, hay sensación de frescura. En nariz encontramos una gran fuerza mineral, acentos florales."
+      },
+      {
+        "name": "tobasiche",
+        "species": "(A. KARWINSKII)",
+        "notes": "notas de cata:",
+        "taste": "Visual: Es transparente con densidad media en copa, perla chica y con duración media. Al frotarlo en las manos tiene aromas a madera y es herbal. Experiencia aromática: tiene una alta intensidad aromática presencia de humedad, es herbal, terrozo y picoso a la nariz, es fresco. Experiencia gustativa: tiene una intensidad gustativa alta y una densidad media en paladar, los sabores se desarrollan hacia las raíces húmedas, es herbal, salado y picoso, permanece en la punta de la lengua. Complejo en paladar, recomendable para paladares medio y expertos.",
+        "botany": "apuntes de botánica (A. Karwinskii):",
+        "plant": "El Agave Karwinskii, es una especie microendémica limita su distribución en las zona áridas del valle de Tehuacán y los valles centrales de Oaxaca. A diferencia de otros magueyes mezcaleros, es una planta que crece en áreas de suelos calizos y poca lluvia, donde las colonias formadas por hijuelos dan sombra y humedad a las plantas más pequeñas."
+      },
+      {
+        "name": "lumbre",
+        "species": "(A. SIN CLASIFICAR)",
+        "notes": "notas de cata:",
+        "taste": "Visual: Es transparente con densidad media en copa, perla chica \ncon duración media. Al frotarlo en las manos tiene aromas a maguey cocido y madera. Experiencia aromática: en intensidad aromática presencia de madera, mineral y salado, cascáras de cacahuate húmedas, pimientas y planta cruda. Experiencia gustativa: tiene una intensidad gustativa media y una densidad media en paladar, los sabores se desarrollan hacia madera, cuero y notas ácidas, es aceitoso y seco en retrogusto, permanece en la parte trasera de la lengua. Tiene una fuerte personalidad en sabores y aromas aún con la corta edad de maduración del agave.",
+        "botany": "apuntes de botánica:",
+        "plant": "Variedad botánica sin clasificar."
+      }
+    ],
+    "art": "El arte al servicio del mezcal.",
+    "vessel": [
+      "La botella Zapoteca de Grulani está inspirada en el arte zapoteca, épico y ancestral, reinterpretado en una pieza de alto diseño. Es una botella  única y singular tal como la forma de elaborar nuestro mezcal.",
+      "Está hecha de vidrio reciclado, bajo la técnica de soplado, representando el proceso artesanal de Grulani, su base y tapón, son piezas de encino y cedro, la misma madera que empleamos en los hornos, y el mecate que une ambas piezas es fibra de maguey.",
+      "Todos los materiales que la componen están relacionados con el ciclo del mezcal."
+    ],
+    "materials": ["Madera de Encino", "Madera de Cedro", "Vidrio Soplado Reciclado"],
+    "base": "Con los pies en la tierra.",
+    "roots": "La base de la botella permanece siempre en la superficie. Es un símbolo que representa la permanente conexión con nuestras raíces, inamovibles e intransmutables.",
+    "drink": "Beber de nuestras raíces.",
+    "land": "Grulani está destilado con la más auténtica y artesanal de las tradiciones oaxaqueñas transmitiendo a la bebida el espíritu de la tierra y su poder ancestral para conectarnos con nuestras raíces más profundas.",
+    "values": [
+      [
+        "artesanal",
+        "Grulani se elabora de manera artesanal\ntal y como reconoce la  antigua tradición. Siguiendo los mismo procesos\ny con las mismas herramientas\nque usaban nuestros ancestros hace 300 años."
+      ],
+      [
+        "100% orgánico",
+        "Hace más de un siglo que cultivamos y cosechamos nuestros propios agaves, y reforestamos la región con especies endémicas. Desde el desarrollo del agave hasta la fermentación no se involucra nunca ningún componente artificial en nuestros procesos."
+      ],
+      [
+        "silvestre",
+        "Grulani es el auténtico sabor de la tierra. Producimos 6 mezcales de variedades silvestres\nque crecen sin la intervención del hombre\ny forman parte de los impresionantes paisajes naturales de San Baltazar Guelavila."
+      ]
+    ],
+    "contact": [
+      "Conversemos",
+      "Si estás interesado en saber más sobre Grulani ponte en contacto con nosotros:",
+      "hola@grulani.com",
+      "México +52 55 66962092",
+      "Whatsapp +34 669897164",
+      "Deja tus datos y te enviaremos un catálogo.",
+      "Nombre Apellido",
+      "Correo Electrónico"
+    ],
+    "submit": "enviar",
+    "proud": "Orgullosamente hecho en:",
+    "drinkSafe": "El abuso en el consumo de este producto es nocivo para la salud. Grulani recomienda el consumo responsable.",
+    "legal": ["Aviso de Privacidad", "Términos y Condiciones", "Blog"],
+    "mezcal": "El Mezcal.",
+    "intro": "El mezcal es milenario, es ancestral, espiritual y mítico. El mezcal no solo se bebe, se vive y se conversa. Es un ritual que nos congrega y nos hermana cuando hay algo que celebrar, es el espíritu de este país y de los que lo habitamos. El mezcal es historia, es ritual y es  cultura  transformadas en un líquido ancestral.",
+    "process": "proceso",
+    "steps": [
+      [
+        "RITUAL",
+        "En la antigüedad, el mezcal se bebía exclusivamente en rituales y se usaba como ofrenda para las divinidades, su elaboración se dejaba en manos sagradas y se seguía un proceso solemne y cuidadoso. Para nosotros, este proceso es aún sagrado, y seguimos cada paso con ese mismo respeto para conseguir más que una bebida, una experiencia que nos conecte con nuestras raíces más profundas."
+      ],
+      [
+        "CULTIVO",
+        "El terruño es donde la cultura echa raíz.\nGran parte de nuestro Espadín se elabora con agaves cultivados en la comunidad de San Baltazar Guelavila y las comunidades limítrofes, estos agaves endémicos están cultivados de manera natural sin utilizar ningún tipo de Fertilizantes ni sustancias químicas. GRULANI lleva casi un siglo, cultivando, cosechando y reforestando de manera natural, sus propios agaves, en busca de la protección y conservación de todas las especies endémicas que se dan en la región"
+      ],
+      [
+        "SELECCIÓN Y CORTE",
+        "Seleccionamos minuciosamente los especímenes que están listos para ofrecer un buen mezcal siendo respetuosos de su su ciclo de maduración y regeneración. Una vez seleccionado un agave, se despenca (corte de hojas) y se recolecta el corazón que es lo que se utiliza para la obtención del mezcal."
+      ],
+      [
+        "RECOLECCIÓN",
+        "En el caso de nuestros agaves silvestres, los agaves son recolectados a mano directamente en  su hábitat en la región de San Baltazar Guelavila."
+      ],
+      [
+        "COCCIÓN",
+        "Los corazones se cuecen en un enorme horno cónico de piedra que se excava directamente en la tierra, tal y como lo hacían nuestros ancestros. Ahí dentro, los corazones de agave pasarán al menos 72 hrs, en un lento proceso de cocción, cediendo sus propiedades al calor de la tierra."
+      ],
+      [
+        "MOLIENDA",
+        "Cuando los corazones de agave están cocidos se introducen en la “tahona” una enorme piedra colocada sobre un eje que es tirada por un animal para moler \"piedra contra piedra” cada uno de los corazones para extraer su jugo a la manera artesanal."
+      ],
+      [
+        "FERMENTACIÓN",
+        "Los corazones triturados se introducen en tinas de madera de pino junto con agua de manantial donde se fermentarán durante 20 días dejando al tiempo hacer su magia."
+      ],
+      [
+        "DESTILACIÓN",
+        "El líquido que queda después de la fermentación del agave se llama tepache y es el que se pasará por los alambiques para separar las sustancias volátiles, de las no volátiles. El someter el líquido al calor hace que los alcoholes se evaporen, estos son colectados, enfriados y así devueltos a su estado natural, este producto final es lo que llamamos mezcal."
+      ],
+      [
+        "2ª Y 3ª DESTILACIÓN.",
+        "Muchos de nuestros mezcales se destilan más de una vez. Esto con el fin de potenciar las propiedades del mezcal y obtener un líquido aún más fino y puro"
+      ],
+      [
+        "MADURACIÓN.",
+        "Grulani siempre guarda una parte de cada una de sus destilaciones, en recipientes de vidrio durante más de 12 meses, bajo tierra en condiciones estables de oscuridad, temperatura y humedad. Guardamos estas joyas en nuestras damajuanas d cristal, para poder presentarlas en ediciones especiales y únicas."
+      ]
+    ],
+    "community": "Comunidad Grulani:",
+    "about": [
+      "Las tradiciones sobreviven y perduran\ngracias a las comunidades que las valoran y las conservan.\nEn el caso de la tradición mezcalera sus guardianes\nsomos todos los que formamos parte del ciclo del mezcal:\nLos jimadores, los productores y quienes disfrutamos de esta bebida milenaria.",
+      "La Comunidad Grulani es una iniciativa que busca promover y preservar la tradición mezcalera en su más puro estado, y para ello es necesario un cúmulo de personas verdaderamente apasionadas por el mezcal."
+    ],
+    "benefit": "Formar parte de esta comunidad tiene beneficios:",
+    "benefits": [
+      [
+        "El mezcal llega a ti.",
+        "No pagarás envíos, y esta tradición estará siempre cerca de ti. (necesario pedido mínimo)"
+      ],
+      [
+        "Compartamos la cosecha.",
+        "Este mezcal es tuyo al formar parte de la comunidad, por lo que recibirás descuentos únicos  y otros beneficios."
+      ],
+      [
+        "Conoce las joyas de la familia.",
+        "Tendrás acceso a ediciones exclusivas para la comunidad y antes que nadie te enterarás de ediciones especiales."
+      ],
+      ["Compartamos experiencias.", "Acompáñanos en todas nuestras catas y visita nuestro palenque."]
+    ],
+    "history": "Bebida Milenaria.",
+    "story": [
+      "El mezcal es una antiquísima herencia ancestral. Beberlo es un ritual que en cada una de sus gotas nos cuenta una historia de más de 25 siglos llena de misticismo y de una cosmogonía propia. El mezcal es sin duda, una de las bebidas más fascinantes del mundo por su historia y su complejidad.",
+      "Del Náhuatl Mexcalli (Metl: Maguey e Ixcalli: Cocido). El mezcal es un aguardiente que se obtiene por fermentación y destilación de las cabezas del agave. Cuenta con denominación de origen y su producción se extiende por 9 estados de México. Se produce a partir de 52 variedades de agave que otorgan cada una diferentes propiedades al producto final.",
+      "Grulani se produce en el estado de Oaxaca, en la Comunidad de San Baltazar Guelavila.",
+      "En el 2017, Leo Hernández, heredero de una tradición mezcalera de más de 300 años decidió compartir sus mejores mezcales con el mundo y crear Grulani."
+    ]
+  },
+  {
+    "nav": ["Grulani", "Products", "Mezcal", "Grulani Community", "ESPAÑOL"],
+    "claim": "Contemporary legend",
+    "legend": [
+      "Grulani’s brand was made out of pieces from the ancestral Mexico and it’s great cultures,\nadded to fragments of our colonial history and it’s imposing beauty,\njust to be finished and polished in Mexico as it is today: universal and sophisticated.",
+      "Every drop of our mezcal, our colors, our design and our bottle are meant to be that: Everything that exists and have existed in Mexico."
+    ],
+    "tradition": "A new tradition",
+    "family": [
+      "Grulani’s History started 300 years ago. The ancestral heritage of 5 gerenations of mezcalero masters\nconsolidases today into a new tradition.",
+      "In San Baltazar Guelavila, Oaxaca.\nLeo Hernandez, our mezcalero master selects the best agaves from our crops\nto make a Mezcal which representa centuries of tradition."
+    ],
+    "product": "Visit our catalogue:",
+    "cta": "go to catalogue",
+    "title": "Mezcal Grulani",
+    "overview": "Grulani was distilled following the most authentic Oaxacan tradition. Transmitting the spirit of the earth and its ancestral power to a drink that connects us with our deepest roots. During 300 years we have dedicated our lifes to handcraft mezcal using wild native varieties collected by hand in San Baltazar Guelavila, Oaxaca.",
+    "plants": [
+      {
+        "name": "tobalá",
+        "species": "(A. POTATORUM)",
+        "notes": "tasting notes:",
+        "taste": "Visual: It's transparent. Aromatic experience: Presence of wood, smoked and dry. When rubbing it in the hands it has aromas of cooked maguey. Gustatory experience: The flavors develop towards woods, leather and it is dry in aftertaste. Complex on the palate, recommended for medium and expert palates.",
+        "botany": "botanical notes: (A. Potatorum)",
+        "plant": "This type of agave is characteristic of the interior and dry parts of the sierra madre del sur and Oaxacan mountains. It is a wild maguey that develops in poor and stony soils of mountainous terrain. Its distribution covers the eastern end of the balsas river basin, the Tehuacán-Cuicatlán valley, piedmont of the mixteca mountain range and mountains that surround the central valleys of Oaxaca."
+      },
+      {
+        "name": "espadín",
+        "species": "(A. ANGUSTIFOLIA)",
+        "notes": "tasting notes:",
+        "taste": "Smoked and spicy in the beginning, followed by fruit and a slight astringency. In the same way in attack, with increasing and smoked spices at all times; On the palate, spices and smoke give way to sweet fruits and citrus tones. Dry and spicy finish. Well balanced with a great flavor profile.",
+        "botany": "botanical notes (A. Angustifolia):",
+        "plant": "This species has many cultivated and wild varieties.\nIt has the widest distribution among the agaves of the world and It's found from sea level up to altitudes above 2000 MAMSL, it's very common in dry climates, in the low deciduous forest, the xerophytic scrub, and also in the forests of oak and pine."
+      },
+      {
+        "name": "coyote",
+        "species": "(A. AMERICANA)",
+        "notes": "tasting notes:",
+        "taste": "Visual: It is transparent with medium density in cup, small pearl of short duration. Aromatic experience: In aromatic intensity it is complex with presence of wood, wet roots, acetones, wet earth and moss, very fresh. When rubbing it in the hands it has aromas of cooked maguey and wood. Gustative experience: it has a high intensity of taste and a medium density on the palate, the flavors develop towards the herbal, wet earth and moss, astringent and acid touches, and terrozo, it has a complex aftertaste and remains on the sides of the tongue. Complex on the palate, recommended for medium and expert palates.",
+        "botany": "botanical notes (A. Americana):",
+        "plant": "This agave grows lonely. It has a life time of 15 years and its heart reaches a medium size. It gives us long leafs that can reach two meters high. It produces large body mezcales, dense and with barely perceptible smell."
+      },
+      {
+        "name": "jabalí",
+        "species": "(A. CONVALLIS",
+        "notes": "tasting notes:",
+        "taste": "Visual: It is transparent. Aromatic experience: Herbal, fresh and mineral.  When rubbed in the hands it has cooked maguey aromas. Gustatory experience: The flavors develop towards the herbal, mineral and earthy, its after taste is fresh. Complex on the palate, recommended for medium and expert palates.",
+        "botany": "botanical notes (A. Convallis):",
+        "plant": "This maguey is used in some communities of Oaxaca to produce ropes out of the fiber in the leafs of this maguey, which are commonly known as javelins. This is a totally wild maguey that grows by its own in the southern dry highlands of Oaxaca."
+      },
+      {
+        "name": "tepeztate",
+        "species": "(A. MARMORATA)",
+        "notes": "tasting notes:",
+        "taste": "Visual: It is transparent with little density in the cup, small pearls and some medium of short lenght. Aromatic experience: The aromatic intensity is medium with presence of acetones, wood, spicy and acidic touches. When rubbing it in the hands it has aromas of cooked maguey and wood. Gustatory experience: The flavors develop towards woods, then acetones, astringent touches and has a dry and woody aftertaste, remains on the back of the tongue.",
+        "botany": "botanical notes:",
+        "plant": "It is one of the longest living agaves, lives up to 25 years. Develops in dry and shallow soils. Their leafs are wide at birth and have a small ripple at the tip."
+      },
+      {
+        "name": "tobasiche",
+        "species": "(A. KARWINSKII)",
+        "notes": "tasting notes:",
+        "taste": "Visual:\nIt is transparent with medium density in glass, small pearl and with average duration. Aromatic experience:\nWhen rubbing it in the hands it’s herbal and has wood aromas. It’s fresh and has a high aromatic intensity presence of humidity, earth and it’s spicy to the nose. Gustatory experience:\nit has a high intensity of taste and a medium density on the palate, the flavors develop towards the moist roots, herbs, salt and spices. It remains at the tip of the tongue. Complex, recommended for medium and expert palates.",
+        "botany": "botanical notes (A. Karwinskii):",
+        "plant": "The Agave Karwinskii, is a microendemic species that limits its distribution to the arid zones of the Tehuacán and the central valleys of Oaxaca. Unlike other mezcal agaves, it is a plant that grows in areas of limestone soils and little rain, where the colonies formed by shoots give shade and humidity to smaller plants."
+      },
+      {
+        "name": "lumbre",
+        "species": "(A. SIN CLASIFICAR)",
+        "notes": "tasting notes:",
+        "taste": "Visual: It is transparent with medium density in the cup, small pearl with medium duration. Aromatic experience: Aromatic intensity of wood, mineral and salty, hulls of wet peanuts. peppers and raw plant, When rubbing it in the hands it has aromas of cooked maguey and wood. Gustatory experience: it has an average intensity of flavor. and a medium density palate, develops into wood, leather and acid notes, it is fatty and dry in aftertaste, it estas on the back of the tongue. It has a strong personality in flavors and aromas even with the short maturation age of the agave.",
+        "botany": "botanical notes:",
+        "plant": "Unclasified variety."
+      }
+    ],
+    "art": "Art in the service of mezcal.",
+    "vessel": [
+      "Grulani's Zapoteca Bottle is inspired in the Zapotec art, epic and acestral. Reinterpreted into a piece of haute design. It’s an unique and singular bottle, just as our mezcal.",
+      "Made out of recyled glass molded by blowing piece by piece, Its base and cap are made with oak and cedar, which is the same wood we use to cook the agave in our ovens.",
+      "All of its composing materials are related with the mezcal cycle."
+    ],
+    "materials": ["Oak", "Cedar", "Recycled Glass"],
+    "base": "Feet firmly on the groud.",
+    "roots": "The bottle's base remains always on the ground. It's a symbol representing our permanet connection with our roots, immovable and intransmutable.",
+    "drink": "To drink from our roots.",
+    "land": "Grulani was distilled following the most authentic Oaxacan tradition. Transmitting the spirit of the earth and its ancestral power to the drink that connects us with our deepest roots.",
+    "values": [
+      [
+        "hand crafted",
+        "Grulani is made in an artisanal way.\nFollowing the same processes and with the same tools that our ancestors used 300 years ago."
+      ],
+      [
+        "100% organic",
+        "It’s been more than a century that we harvest our own agaves and we reforest the region with its natural endemic species. From the development of the agave to fermentation, no artificial components are involved in our processes."
+      ],
+      [
+        "wild",
+        "Grulani’s taste comes from the land. We produce 6 mezcales of wild varieties that grow without man’s intervention and are part of the impressive natural landscapes of\nSan Baltazar Guelavila."
+      ]
+    ],
+    "contact": [
+      "Let's talk",
+      "Contact us if you want to talk about Grulani:",
+      "hola@grulani.com",
+      "México +52 55 66962092",
+      "Whatsapp +34 669897164",
+      "Fill this form and we will send you our catalogue.",
+      "Name",
+      "e-mail"
+    ],
+    "submit": "send",
+    "proud": "Proudly from",
+    "drinkSafe": "Drink responsibly.",
+    "legal": ["Privacy", "Terms and Conditions", "Blog"],
+    "mezcal": "Mezcal.",
+    "intro": "Mezcal is millenary, ancestral and mythical, it's not only to be drink, it's to lived. It's  a ritual that brings us together when there is something to celebrate, it's the spirit of Mexico,  history and culture transformed into an ancestral liquid.",
+    "process": "process",
+    "steps": [
+      [
+        "RITUAL",
+        "In ancient times, mezcal was exclusively used during rituals, and offering for deities and gods. Its elaboration was left in sacred hands of experts who followed a solemn and careful process. For us, this process is still sacred and we follow each step with that same respect to get a drink that will offer an experience to connect us with our deepest roots."
+      ],
+      [
+        "CULTIVATION",
+        "The terroir is where culture takes root. A part of our mezcal (espadín) is made with agaves we cultivated in San Baltazar Guelavila and neighboring communities, these endemic agaves are cultivated naturally without using any type of Fertilizers or chemical substances. GRULANI has been cultivating, harvesting and reforesting its own agaves for almost a century, in search of the protection and conservation of all the endemic species that grow in the region."
+      ],
+      [
+        "SELECTION & CUT",
+        "We meticulously select every agave when it’s ready to offer a great mezcal, being respectful of its cycle of maturation and regeneration. Once an agave has been selected, its leafs are cutted off and the heart is collected to be sent to the grinder."
+      ],
+      [
+        "HARVEST",
+        "Our wild agaves are hand-picked directly in their habitat in the region of San Baltazar Guelavila."
+      ],
+      [
+        "COOKING",
+        "Agave hearts are cooked in a huge conical stone oven that is dug directly into the ground, as our ancestors did before us. Inside, agave hearts will pass at least 72 hrs, in a slow cooking process, yielding its properties to the heat of the earth."
+      ],
+      [
+        "GRINDING",
+        "When agave hearts are cooked they are introduced in the \"tahona\" a huge stone placed on an axis that is pulled by an animal to grind \"stone against stone\" each of the hearts to extract its juice in the traditional way."
+      ],
+      [
+        "FERMENTATION",
+        "The crushed hearts are introduced into pine wood tubs with spring water where they will ferment for 20 days, letting time and nature do its magic."
+      ],
+      [
+        "DISTILLATITON",
+        "The liquid that remains after fermentation of the agave is called tepache and it's the one that goes through the stills to separate volatile substances from solids. When the liquid is heated the alcohol evaporates and then it is collected, cooled and thus returned to its natural state, this final product is what we call mezcal."
+      ],
+      [
+        "2nd & 3rd DISTILLATION",
+        "Some of our mezcales are distilled more than once. This in order to enhance its properties and get the finest and purest liquid."
+      ],
+      [
+        "MATURATION",
+        "Grulani always keeps a small part of each distillation in glass containers wich are kept underground for more than 12 months, where stable conditions of darkness, temperature and humidity produce a very unique mezcal that will become a special edition."
+      ]
+    ],
+    "community": "Comunidad Grulani:",
+    "about": [
+      "Traditions survive and endure due to the communities that value and conserve them. In the case of the mezcal tradition, its guardians are all of us who are part of the mezcal cycle: the jimadores, the producers and those who enjoy this millenary drink.",
+      "The Grulani Community is an initiative that looks to promote and preserve the mezcal tradition in its purest state, and to get it it's necessary to gather a group of truly passionate people like you."
+    ],
+    "benefit": "Being part of this community has benefits:",
+    "benefits": [
+      [
+        "Mezcal comes to you.",
+        "You will not pay for shipping and this tradition will always be close to you. (minimum order is necessary)"
+      ],
+      [
+        "Let's share the harvest.",
+        "This mezcal is yours since you are part of the community, and you will receive exclusive discounts and other benefits."
+      ],
+      [
+        "Know the family's gems.",
+        "You'll have access to exclusive editions and you will know before about special editions and news before anyone else."
+      ],
+      ["Let's share experiences.", "Come with us to all of our tastings and visit our palenque."]
+    ],
+    "history": "Millenary Drink.",
+    "story": [
+      "Mezcal is an ancient ancestral heritage. Drinking it is a ritual that in each of its drops tells us a history of more than 25 centuries\nfull of mysticism and its own cosmogony. Mezcal is undoubtedly one of the most fascinating drinks in the world for its history and its complexity.",
+      "From Nahuatl Mexcalli (Metl: Agave e Ixcalli: Cooked). Mezcal is a hard liquor obtained by fermentation and distillation of the hearts of the agave. It has a designation of origin and its production is spread across 9 states of Mexico. It is produced from 52 varieties of agave that each give different properties to the final product.",
+      "Grulani is produced in the state of Oaxaca, in the Community of San Baltazar Guelavila.",
+      "In 2017, Leo Hernández, heir of a mezcal tradition of more than 300 years decided to créate Grulani to share his best mezcales with the world."
+    ]
+  }
+]
