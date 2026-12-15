@@ -83,7 +83,9 @@ export default function Vessel({ index, en }: { index: number; en: boolean }) {
       current = false;
     };
   }, [scene, plate]);
-  const visible = !!scene && ready === plate && !failed;
+  // Keep the current frame and controls until the replacement ink has loaded.
+  const visible = !!scene && ready !== undefined && !failed;
+  const displayed = collection.find((item) => item.plate === ready)?.name ?? name;
   function lift() {
     view.current?.raise(!raised);
     setRaised(!raised);
@@ -101,20 +103,23 @@ export default function Vessel({ index, en }: { index: number; en: boolean }) {
     ? "Drag or use the arrow keys to turn, space to lift, Home to reset."
     : "Arrastra o usa las flechas para girar, espacio para levantar e Inicio para restablecer.";
   return (
-    <div className={s.vessel} data-vessel={failed ? "still" : visible ? "ready" : "loading"}>
+    <div
+      className={s.vessel}
+      data-vessel={failed ? "still" : visible ? (ready === plate ? "ready" : "changing") : "loading"}
+    >
       <div className={s.stage}>
         {!visible && (
           <img
             className={s.still}
             loading="lazy"
-            src={`/assets/grulani/patio/mezcal-${plate}.webp`}
+            src={`/assets/grulani/fuego/bottle-${plate}.webp`}
             alt={"Grulani " + name}
           />
         )}
         <canvas
           ref={node}
           role="img"
-          aria-label={name + ". " + label}
+          aria-label={displayed + ". " + label}
           aria-hidden={!visible}
           tabIndex={visible ? 0 : -1}
           onPointerDown={(e) => {

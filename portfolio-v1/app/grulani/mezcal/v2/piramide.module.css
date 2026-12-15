@@ -1,0 +1,1161 @@
+@font-face {
+  font-family: "Galano";
+  src: url("/assets/grulani/fuego/galanogrotesque-regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Galano";
+  src: url("/assets/grulani/fuego/galanogrotesque-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Galano";
+  src: url("/assets/grulani/fuego/galanogrotesque-italic.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+:global(html):has(.page) {
+  color-scheme: light;
+  scrollbar-gutter: auto;
+  background: #fff;
+  scroll-behavior: smooth;
+}
+:global(body):has(.page)::before {
+  display: none;
+}
+:global(body):has(.dialog[open]) {
+  overflow: hidden;
+}
+.page {
+  --aqua: #07b7b9;
+  --charcoal: #2c2b2a;
+  --white: #fff;
+  --unit: 2.4vw;
+  --deep: #062f31;
+  --brick: #c63119;
+  --port: var(--brick);
+  --outline: polygon(0 0, 100% 0, 100% 100%, 75% 100%, 75% 50%, 50% 50%, 50% 25%, 0 25%);
+  background: #fff;
+  color: var(--charcoal);
+  font:
+    400 clamp(16px, 1.27vw, 24px)/1.45 Galano,
+    Arial,
+    sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  overflow: clip;
+}
+.page :where(button, a, input) {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+.page :where(a) {
+  text-decoration: none;
+}
+.page :where(button) {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+}
+.page :where(h1, h2, h3, p, figure, figcaption) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+.page :is(h2, h3) {
+  font-weight: 700;
+  text-wrap: balance;
+  line-height: 1.13;
+}
+.page h2 {
+  font-size: clamp(36px, 3.8vw, 82px);
+  letter-spacing: -0.034em;
+  margin-bottom: 0.6em;
+}
+.page h3,
+.wall h2 {
+  font-size: clamp(24px, 2.1vw, 48px);
+  letter-spacing: -0.028em;
+}
+.page :is(h1, h2, h3, p) {
+  font-family: Galano, Arial, sans-serif;
+}
+.page p {
+  text-wrap: pretty;
+}
+.page p + p {
+  margin-top: 0.95em;
+}
+.page :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.page ::selection {
+  background: #ffdf88;
+  color: #332009;
+}
+.page :is(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
+.skip,
+.sr {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus-visible {
+  z-index: 20;
+  inset: 10px auto auto 15px;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  background: white;
+  color: #111;
+  padding: 14px;
+}
+.head {
+  position: relative;
+  z-index: 6;
+  background: white;
+}
+.trim {
+  background: linear-gradient(to right, #fff 50%, var(--red) 50%);
+  height: clamp(40px, 3.4vw, 70px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2.7vw;
+  color: white;
+}
+.trim a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+}
+.head nav {
+  height: clamp(64px, 5.3vw, 102px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  position: relative;
+  font-size: clamp(15px, 1.17vw, 23px);
+  font-weight: 700;
+}
+.head nav > div {
+  display: flex;
+}
+.head nav :is(a, button) {
+  padding: 0 3vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.head nav :is(a, button)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.28s;
+}
+.head nav :is(a, button):hover::after,
+.head nav .top::after {
+  transform: scaleX(1);
+}
+.head nav .top::after {
+  background: var(--charcoal);
+}
+.head nav .lang {
+  position: absolute;
+  right: 2.45vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: max(0.75em, 13px);
+  padding: 0 0.4em;
+  color: #bd2a14;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.head nav .menu {
+  display: none;
+}
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: max(38.35vw, 392px);
+  background: var(--red);
+}
+.field,
+.cover h1 {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.field {
+  background: #262523;
+}
+.field img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 108%;
+  object-position: center top;
+  object-fit: cover;
+  filter: brightness(1.95) contrast(1.45) brightness(0.77);
+  transform: translateY(calc((var(--travel, 0) + 0.5) * -4%));
+}
+.cover h1 {
+  background:
+    radial-gradient(105% 140% at 20% 14%, #f24620, transparent 71%),
+    linear-gradient(150deg, #eb361e, #ce2714);
+}
+.stamp,
+.logo,
+.sun,
+.moon,
+.gold,
+.dot {
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+.stamp,
+.logo {
+  background: var(--art) center/contain no-repeat;
+  mask: var(--art) center/contain no-repeat;
+}
+.stamp {
+  --art: url("/assets/grulani/fuego/isotipo.webp");
+  aspect-ratio: 1;
+  width: clamp(54px, 4.6vw, 104px);
+  margin: 0 auto;
+}
+.field .stamp {
+  width: 48%;
+  transform: translateY(calc(-4% - var(--travel, 0) * 7%));
+}
+.logo {
+  --art: url("/assets/grulani/fuego/logotipo.webp");
+  aspect-ratio: 1203/491;
+  width: 67%;
+}
+.stamp::after,
+.logo::after,
+.sun::after,
+.moon::after,
+.gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      117deg,
+      transparent 12%,
+      #753f086b 23%,
+      #f6942421 34%,
+      #ffef9bd1 44%,
+      #fffde8 48%,
+      #ffeba3b5 52%,
+      transparent 61%,
+      #51270199 73%,
+      transparent 84%
+    )
+    var(--light, 45%) 50% / 255% 100% no-repeat;
+  mix-blend-mode: overlay;
+}
+.gold::before {
+  z-index: -1;
+}
+.dot {
+  --d: clamp(20px, 2.15vw, 44px);
+  width: var(--d);
+  height: var(--d);
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at var(--light, 30%) 18%,
+    #fff8c0,
+    #ffdc6b 28%,
+    #d89b2f 69%,
+    #ac6b16 95%
+  );
+  box-shadow:
+    0 2px 3px #50230030,
+    inset 0 1px 2px #fff3af96;
+  z-index: 3;
+}
+.tradition,
+.contact,
+.footer,
+.roots,
+.values article,
+.rise,
+.art,
+.foot,
+.wall,
+.samples {
+  position: relative;
+}
+.tradition,
+.contact {
+  color: var(--deep);
+  background: var(--aqua);
+}
+.tradition {
+  display: grid;
+  align-content: center;
+  min-height: 38.35vw;
+  padding: clamp(90px, 9vw, 200px) 0;
+}
+.tradition > .dot,
+.contact > .dot,
+.rise > .dot,
+.footer > .dot,
+.values article > .dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.copy {
+  max-width: 42em;
+  width: 58%;
+  margin-inline: auto;
+  position: relative;
+}
+.sun,
+.moon {
+  isolation: isolate;
+  position: absolute;
+  overflow: hidden;
+  width: 19.2vw;
+  aspect-ratio: 1;
+  background:
+    url("/assets/grulani/patio/oro.webp") center / 138% auto,
+    #e1b144;
+}
+.sun {
+  left: 0;
+  top: 0;
+  border-bottom-right-radius: 100%;
+}
+.moon {
+  right: 0;
+  bottom: 0;
+  border-top-left-radius: 100%;
+  transform: rotate(180deg);
+  border-radius: 0 0 100% 0;
+}
+.corner,
+.steps::after,
+.steps::before {
+  width: calc(4 * var(--unit));
+  aspect-ratio: 1;
+  position: absolute;
+  background: var(--step, var(--red));
+  clip-path: var(--outline);
+  display: block;
+  right: 0;
+  top: -1px;
+}
+.steps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.steps::after,
+.steps::before {
+  content: "";
+}
+.steps::before {
+  left: 0;
+  transform: scaleX(-1);
+}
+.rise {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: calc(2 * var(--unit));
+  background: linear-gradient(to right, transparent 45.2%, white 45.2%, white 54.8%, transparent 54.8%)
+    bottom/100% 50% no-repeat;
+  --step: white;
+}
+.rise::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline: 50% auto;
+  transform: translateX(-50%);
+  width: calc(2 * var(--unit));
+  background: #fff;
+}
+.rise .steps {
+  transform: rotate(180deg);
+}
+.legend {
+  padding: 3vw 0 clamp(58px, 6.6vw, 128px);
+}
+.family {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 91%;
+  margin: 0 auto 3vw;
+  height: 32vw;
+}
+.family a {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  z-index: calc(5 - var(--layer));
+}
+.family img {
+  height: calc(103% - var(--layer) * 2%);
+  max-width: none;
+  pointer-events: none;
+  width: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, calc(-50% + var(--travel, 0) * var(--layer) * 1.15%));
+  transition:
+    scale 0.3s ease,
+    filter 0.3s;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 8px 6px #4325012e);
+}
+.family a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(5% + var(--layer) * 1%);
+  width: 108%;
+  height: 8%;
+  background: #49280540;
+  filter: blur(0.5vw);
+  border-radius: 50%;
+}
+/* Four outer vessels sit directly on glass. Their contact shadows
+   meet the glass heel, higher than the three central wooden feet. */
+.family a:is(:nth-child(-n + 2), :nth-child(n + 6))::before {
+  bottom: calc(11% + var(--layer) * 1%);
+  height: 6%;
+}
+.family a:is(:hover, :focus-visible) {
+  z-index: 6;
+}
+.family a:is(:hover, :focus-visible) img {
+  scale: 1.06;
+  filter: drop-shadow(0 12px 12px #36210645);
+}
+.legend > .dot {
+  margin-block: 2.9vw;
+}
+.legend > h2 {
+  font-size: clamp(29px, 3vw, 66px);
+}
+.gold {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 56px;
+  min-width: 12em;
+  padding: 0.95em 2.35em;
+  background: url("/assets/grulani/fuego/pan-de-oro.jpg") center/cover;
+  color: #3c2408;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 #fffabc,
+    0 6px 12px #4925002b;
+  transition: box-shadow 0.3s;
+}
+.gold::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, #fff3a7, #ca9215 93%, transparent) 0 0/9px 9px space;
+  mask:
+    linear-gradient(to bottom, black 9px, transparent 9px calc(100% - 9px), black calc(100% - 9px))
+      intersect,
+    linear-gradient(to right, black 9px, transparent 9px calc(100% - 9px), black calc(100% - 9px));
+}
+.gold:hover {
+  box-shadow:
+    inset 0 0 0 1px #59300c,
+    0 9px 20px #572b0a32;
+}
+.rail {
+  display: flex;
+  flex-wrap: wrap;
+  width: 94%;
+  justify-content: center;
+  gap: 0 2vw;
+  border-block: 1px solid #d5cfbf;
+  margin: auto;
+  padding: 1.15vw 0;
+  position: relative;
+  z-index: 3;
+}
+.rail button {
+  font-weight: 700;
+  min-height: 46px;
+  padding: 0 0.28em;
+  position: relative;
+}
+.rail button[aria-pressed="true"],
+.rail button:hover {
+  color: #bc260e;
+}
+.rail button[aria-pressed="true"]::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: currentColor;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  position: relative;
+}
+.gallery {
+  padding: 4vw 0 6vw;
+}
+.object {
+  position: sticky;
+  top: 3vh;
+}
+.object [data-vessel] > div:first-child {
+  height: clamp(420px, 65svh, 55vw);
+  background: transparent;
+}
+.object [data-vessel] button {
+  font-family: Galano, Arial, sans-serif;
+}
+.object [data-vessel] img {
+  object-fit: contain;
+  object-position: 50% 50%;
+  clip-path: none;
+}
+.object [data-vessel] canvas {
+  mask-image: none;
+}
+.notes {
+  width: 80%;
+  max-width: 31em;
+  margin: 1.75vw auto 0;
+  min-height: 10em;
+}
+.notes i {
+  font-size: 0.92em;
+  display: block;
+  margin: 0.25em 0 0.85em;
+}
+.notes p {
+  line-height: 1.4;
+  font-size: 0.95em;
+}
+.wall {
+  margin-top: calc(4 * var(--unit));
+  padding-bottom: calc(3 * var(--unit));
+  color: white;
+  isolation: isolate;
+  background: var(--brick);
+}
+.wall::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  inset-inline: 0;
+  height: calc(4 * var(--unit));
+  background: var(--brick);
+  clip-path: polygon(
+    0 100%,
+    0 75%,
+    5% 75%,
+    5% 50%,
+    10% 50%,
+    10% 25%,
+    20% 25%,
+    20% 0,
+    80% 0,
+    80% 0,
+    90% 0,
+    90% 0,
+    100% 0,
+    100% 100%
+  );
+}
+.wall .dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+.art,
+.foot {
+  padding: 3vw 6.6vw 5vw;
+}
+.wall p {
+  font-size: 0.97em;
+}
+.samples {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  padding: 2vw 0;
+  margin: 0 calc(2 * var(--unit));
+  gap: 1vw;
+}
+.samples::before,
+.samples::after {
+  content: "";
+  position: absolute;
+  inset: -10% 100% -10% auto;
+  background: white;
+  width: calc(var(--unit) * 2 + 1px);
+  clip-path: polygon(0 0, 50% 0, 50% 25%, 100% 25%, 100% 75%, 50% 75%, 50% 100%, 0 100%);
+}
+.samples::after {
+  inset-inline: 100% auto;
+  transform: scaleX(-1);
+}
+.samples figure {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1em;
+  font-size: 0.91em;
+}
+.samples img {
+  width: clamp(64px, 6.5vw, 150px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.samples figcaption {
+  max-width: 9em;
+  text-wrap: balance;
+}
+.foot {
+  padding-top: 6vw;
+}
+.roots {
+  isolation: isolate;
+  --step: white;
+  background: var(--charcoal);
+  color: white;
+  padding-top: 5.7vw;
+}
+.roots > .steps::after {
+  --step: var(--brick);
+}
+.roots > .copy {
+  padding-bottom: 7vw;
+}
+.values {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: linear-gradient(var(--charcoal) 50%, white 50%);
+}
+.values article {
+  background: #fff;
+  color: var(--charcoal);
+  --step: var(--charcoal);
+  padding: 3.4vw 3.2vw 5.2vw;
+}
+.values article > .dot {
+  --d: clamp(15px, 1.3vw, 32px);
+}
+.values h3 {
+  margin: 0.5em 0 1.3em;
+}
+.values p {
+  font-size: 0.94em;
+}
+.contact {
+  padding: 5.7vw 6vw 7vw;
+  --step: white;
+}
+.addresses {
+  display: flex;
+  justify-content: center;
+  gap: 6.5vw;
+  margin: 4vw auto;
+  align-items: flex-start;
+}
+.addresses a {
+  display: grid;
+  justify-items: center;
+  font-size: 0.96em;
+  gap: 0.8em;
+}
+.addresses svg {
+  border-radius: 50%;
+  padding: 10px;
+  background: white;
+  width: 3em;
+  height: 3em;
+  color: #006e71;
+}
+.addresses a:hover {
+  text-decoration: underline;
+}
+.request {
+  margin-top: 1.7em;
+}
+.request > div {
+  display: flex;
+  justify-content: center;
+  gap: 1.2em;
+  margin-bottom: 1.5em;
+}
+.request label {
+  display: grid;
+  gap: 0.35em;
+  font-size: 0.93em;
+  text-align: left;
+  font-weight: 700;
+}
+.request input {
+  width: 17em;
+  border: 0;
+  background: #fff;
+  color: #161616;
+  padding: 0.72em 0.85em;
+  border-radius: 0;
+  font-weight: 400;
+}
+.request small {
+  display: block;
+  font-size: 0.9em;
+  margin-top: 1.44em;
+}
+.footer {
+  --step: var(--aqua);
+  padding: 4vw 12vw 3vw;
+  color: white;
+  background: var(--brick);
+  font-size: 0.9em;
+}
+.footer :is(strong, img) {
+  display: block;
+  margin: 0.4em auto;
+}
+.footer img {
+  max-width: 72%;
+  width: 23em;
+  height: auto;
+}
+.footer > div:not(.steps) {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1em 2.5em;
+  align-items: center;
+  margin-top: 2em;
+}
+.footer > div:last-child {
+  font-size: 0.93em;
+}
+.footer > div a:hover,
+.footer button:hover {
+  text-decoration: underline;
+}
+.footer p {
+  max-width: 46em;
+  font-size: 0.92em;
+  margin: 2.8em auto 0;
+}
+.dialog {
+  color: var(--charcoal);
+  background: #fff;
+  border: 0;
+  padding: 0;
+  position: fixed;
+  max-height: 88svh;
+  width: min(760px, 94vw);
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: #100906ad;
+}
+.dialog > div {
+  padding: 0 8% 8%;
+}
+.dialog .close {
+  position: sticky;
+  top: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: -6%;
+  width: 46px;
+  background: #fff;
+  font-size: 32px;
+  line-height: 1;
+}
+.dialog img {
+  width: 100%;
+}
+.dialog > div > img {
+  max-height: 31vh;
+  object-fit: cover;
+  margin-bottom: 1.3em;
+}
+.dialog article {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  text-align: left;
+  gap: 5%;
+  align-items: center;
+  margin-top: 2em;
+}
+.dialog h3 {
+  font-size: 1.3em;
+  margin-bottom: 0.45em;
+}
+.dialog .gold {
+  margin-top: 2em;
+}
+@media (max-width: 980px) {
+  .head nav :is(a, button) {
+    padding: 0 2vw;
+  }
+  .head nav {
+    justify-content: flex-start;
+    padding: 0 2vw;
+  }
+  .copy {
+    width: 69%;
+  }
+  .object [data-vessel] > div:first-child {
+    height: 55vw;
+  }
+  .samples figcaption {
+    font-size: 0.95em;
+  }
+  .addresses {
+    gap: 4vw;
+  }
+  .notes {
+    margin-top: 3vw;
+  }
+  .values article {
+    padding-top: 5vw;
+  }
+  .wall p,
+  .values p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 740px) {
+  .page {
+    --unit: 4vw;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .head .trim {
+    height: 32px;
+    padding-right: 3vw;
+  }
+  .trim svg {
+    width: 19px;
+  }
+  .head nav {
+    height: 59px;
+    align-items: center;
+    padding: 0 4vw;
+  }
+  .head nav .lang {
+    right: 17vw;
+    font-size: 12px;
+  }
+  .head nav .top {
+    font-size: 19px;
+  }
+  .head nav .menu {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    font-size: 30px;
+    line-height: 1;
+    min-width: 44px;
+  }
+  .head nav > div {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: white;
+    padding: 2vw 0 7vw;
+    box-shadow: 0 10px 24px #0001;
+  }
+  .head nav > div[data-open="true"] {
+    display: grid;
+  }
+  .head nav > div :is(a, button) {
+    min-height: 54px;
+  }
+  .cover {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+  .cover .field,
+  .cover h1 {
+    height: clamp(185px, 57vw, 355px);
+  }
+  .cover .field {
+    height: clamp(202px, 62vw, 390px);
+  }
+  .cover .stamp {
+    width: 41%;
+  }
+  .logo {
+    width: 65%;
+  }
+  .page h2 {
+    font-size: clamp(31px, 7vw, 42px);
+  }
+  .page h3,
+  .wall h2 {
+    font-size: clamp(23px, 6.1vw, 30px);
+  }
+  .copy {
+    width: 84%;
+  }
+  .tradition {
+    padding: 21vw 0 24vw;
+  }
+  .rise {
+    background-size: 161% 50%;
+  }
+  .family {
+    height: auto;
+    width: 94%;
+    margin: 1em auto 2.4em;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    row-gap: 0;
+  }
+  .family a {
+    grid-column: span 2;
+    height: 37vw;
+    margin-block: 2vw;
+  }
+  .family a:nth-child(4) {
+    grid-row: 1;
+    grid-column: 4/6;
+  }
+  .family a:nth-child(3) {
+    grid-column: 2/4;
+  }
+  .family a:nth-child(5) {
+    grid-column: 6/8;
+    grid-row: 1;
+  }
+  .family a:is(:nth-child(1), :nth-child(2)) {
+    grid-row: 2;
+  }
+  .family img {
+    height: 110%;
+  }
+  .family a:is(:nth-child(-n + 2), :nth-child(n + 6))::before {
+    bottom: 10%;
+  }
+  .family a::before {
+    bottom: 0;
+  }
+  .legend {
+    padding: 6vw 0 11vw;
+  }
+  .legend > .dot {
+    margin-block: 2.5em;
+  }
+  .legend > h2 {
+    max-width: 83%;
+    margin: 0 auto 0.8em;
+  }
+  .rail {
+    width: 94%;
+    gap: 0 3vw;
+    padding: 12px 0;
+  }
+  .rail button {
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+  .split {
+    display: block;
+  }
+  .gallery {
+    padding: 3vw 0 7vw;
+  }
+  .object {
+    position: relative;
+    top: 0;
+  }
+  .object [data-vessel] > div:first-child {
+    height: clamp(335px, 111vw, 570px);
+  }
+  .object [data-vessel] button {
+    font-size: clamp(14px, 3.8vw, 17px);
+  }
+  .notes {
+    width: 85%;
+    margin-top: 5vw;
+    min-height: 11em;
+  }
+  .art,
+  .foot {
+    padding: 9vw 8vw 11vw;
+  }
+  .wall .dot {
+    left: 50%;
+    top: 0;
+  }
+  .foot .dot {
+    display: none;
+  }
+  .samples {
+    padding: 7vw 1vw;
+  }
+  .samples img {
+    width: 17vw;
+  }
+  .samples figcaption {
+    font-size: 14px;
+  }
+  .wall {
+    padding-bottom: 0;
+  }
+  .wall::before {
+    clip-path: polygon(
+      0 100%,
+      0 75%,
+      4% 75%,
+      4% 50%,
+      8% 50%,
+      8% 25%,
+      16% 25%,
+      16% 0,
+      84% 0,
+      84% 25%,
+      92% 25%,
+      92% 50%,
+      96% 50%,
+      96% 75%,
+      100% 75%,
+      100% 100%
+    );
+  }
+  .roots {
+    --step: var(--brick);
+    padding-top: 20vw;
+  }
+  .roots > .copy {
+    padding-bottom: 20vw;
+  }
+  .values {
+    grid-template-columns: 1fr;
+    background: var(--charcoal);
+  }
+  .values article {
+    padding: 7vw 9vw 16vw;
+  }
+  .values article + article {
+    --step: white;
+  }
+  .values article + article::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 76%;
+    left: 12%;
+    border-top: 1px solid #d5cfbf;
+  }
+  .values h3 {
+    margin: 0.5em 0 0.8em;
+  }
+  .contact {
+    padding: 20vw 8vw 15vw;
+  }
+  .addresses {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin: 2.25em auto;
+  }
+  .addresses a {
+    display: flex;
+    align-items: center;
+  }
+  .request > div {
+    display: grid;
+    gap: 12px;
+  }
+  .request input {
+    width: min(78vw, 360px);
+  }
+  .footer {
+    padding: 13vw 8vw 9vw;
+  }
+  .footer img {
+    max-width: 95%;
+  }
+  .footer > div:last-child {
+    flex-direction: column;
+    gap: 0;
+  }
+  .footer :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer .stamp {
+    width: 68px;
+  }
+  .dialog > div {
+    padding-inline: 6%;
+  }
+  .dialog article {
+    display: block;
+    margin-top: 1em;
+  }
+  .dialog article img {
+    max-height: 150px;
+    object-fit: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.page) {
+    scroll-behavior: auto;
+  }
+  .page * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .family a:is(:hover, :focus-visible) img {
+    scale: 1;
+  }
+}

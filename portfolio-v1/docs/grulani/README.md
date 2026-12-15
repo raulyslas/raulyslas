@@ -1,5 +1,22 @@
 # Grulani · revised draft for review
 
+## Grulani · the stepped design · 15 December 2026
+
+[Version 2](http://127.0.0.1:4145/grulani/mezcal/v2/) · [Archive and V2](fuego/compare.webp) · [Desktop](fuego/desktop.webp) · [Mobile](fuego/mobile.webp) · [Turn, change labels and lift](fuego/turn.mp4) · [Portfolio viewer](http://127.0.0.1:4145/grulani/?agave=jabali#bottle)
+
+1. Recover the Spanish and English welcome pages, Galano Grotesque, gold artwork, harvest image and stepped sequence from the family’s archive.
+2. Restore the family portrait, catalogue, three bottle materials, grounding of the base, roots, values and contact invitation.
+3. Bring the warmer red to both interpretations and the case, including the print sheets, Jabalí, films and studio label. Keep Lumbre fuchsia.
+4. Let the gold catch the light on scroll and respect reduced motion.
+5. Match the rotating Zapoteca to the light and materials of the product renders. Hold the camera, rotation and lift through a change of variety.
+6. Compare the rendered result to the archive and check desktop, mobile, keyboard, touch and motion behaviour.
+
+The layout follows the two Muse welcome pages in GRULANI FINAL/Website. The archive's Galano webfonts, gold marks, signature, material samples and photograph of the jimador are local. Spelling and punctuation have been edited. The text on turquoise is dark for contrast. The product and community links open within the page. The shop icon leads to the catalogue, and the original blog entry opens the mezcal story. The catalogue form prepares an email draft. The legal links request the documents by email because the archive did not include policies. No orders, messages or form submissions were sent. The historical contact details and claims are reproduced from the archive and need verification before publication.
+
+The shared viewer projects ray-traced light from 48 Cycles angles onto the moving glass mesh. Adjacent samples blend in bottle coordinates. The live shader still calculates the moving meniscus, steep angles and the exposed base. Rotation, the carved cap, lift, liquid and label remain interactive. The glass uses studio lighting against the light background of the original site. This is a real-time approximation. V1 keeps its layout and shares the warmer ink and aligned product shots. The camera is now identical across the seven cover variants, so one two-light surface map serves all of them.
+
+The new URL initially returned 404 and the earlier header failed the new ink check. The gated export, TypeScript, scoped lint and browser checks passed. Chromium tested 1440 and 390 px, including all seven labels while turned and lifted, matching stopper pixels, gold reflection, reduced motion and automated accessibility. WebKit tested the menu, language, selection, rotation and lift at 430 px. The earlier case checks for glass, liquid, cuts, colour and V1 navigation passed. The older unrelated Monolog item remains parked. Physical phones, screen reader review, independent visual approval and production release are pending.
+
 ## Liquid in motion · 15 December 2026
 
 [Compare the cover and the catalogue in motion](patio/inertia.mp4) · [Local cover](http://127.0.0.1:4145/grulani/mezcal/) · [Local 3D catalogue](http://127.0.0.1:4145/grulani/mezcal/#mezcales)
@@ -140,6 +157,7 @@ PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-liquid.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-grana.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-mezcal.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-inertia.browser.cjs
+PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-fuego.browser.cjs
 ```
 
 ## Generated artwork prompts

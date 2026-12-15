@@ -27,7 +27,7 @@ import { printWrap } from "./printWrap";
 
 function paperLabel(art: Texture, fiber: Texture) {
   return new ShaderMaterial({
-    uniforms: { printMap: { value: art }, fiber: { value: fiber } },
+    uniforms: { printMap: { value: art }, fiber: { value: fiber }, sun: { value: 0 } },
     vertexShader: `
       varying vec2 tex;
       varying vec3 N, V;
@@ -42,6 +42,7 @@ function paperLabel(art: Texture, fiber: Texture) {
       varying vec2 tex;
       varying vec3 N, V;
       uniform sampler2D printMap, fiber;
+      uniform float sun;
       void main(){
         // Registration is in millimetres, relative to the bottom left foil
         // centre. Clip the printer's bleed to the finished keyline.
@@ -75,7 +76,8 @@ function paperLabel(art: Texture, fiber: Texture) {
         float shine=smoothstep(.38,.95,dot(R,normalize(vec3(-.72,.35,1.))));
         float streak=smoothstep(.88,.995,dot(R,normalize(vec3(.8,-.25,1.))));
         vec3 foil=mix(vec3(.40,.219,.12),vec3(.829,.544,.331),.28+.68*shine);
-        foil+=grain*.32+vec3(.34,.32,.2)*streak;
+        float glint=1.-smoothstep(0.,19.,abs(tex.x+.44*tex.y-67.+sun*134.));
+        foil+=grain*.32+vec3(.34,.32,.2)*streak+vec3(.37,.37,.22)*glint;
         // Copper on the side catches a darker return from the studio.
         float spine=1.-smoothstep(8.7,9.,abs(tex.x-${cut.spine.toFixed(1)}));
         foil*=1.-.39*spine*smoothstep(82.,84.,tex.y);
@@ -152,7 +154,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     maps.set(name, texture);
     return texture;
   }
-  const [oak, art, paper, emblem, type, pedestal, logo] = await Promise.all([
+  const [oak, art, paper, emblem, type, pedestal, logo, lighting] = await Promise.all([
     load("oak.webp"),
     load("wrap-1.webp"),
     load("paper.webp"),
@@ -160,6 +162,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     load("type.svg"),
     new BufferGeometryLoader().loadAsync("/assets/grulani/pedestal.json"),
     new SVGLoader().loadAsync("/assets/grulani/mark.svg"),
+    gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 3840 ? load("fuego/studio.webp").catch(() => null) : null,
   ]);
   if (signal.aborted) return;
   const renderer = new WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
@@ -171,7 +174,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
   model.add(vessel);
   const wood = carvedOak(oak, emblem);
   const slosh = new Slosh();
-  const glass = blownGlass(paper, oak, slosh.surface);
+  const glass = blownGlass(paper, oak, slosh.surface, lighting);
   const print = new CanvasTexture(document.createElement("canvas"));
   print.anisotropy = 8;
   printWrap(print, art.image, 0);
@@ -225,8 +228,8 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
 
   // Only draw on interaction, resize and while the base motion is settling.
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const front = -0.79,
-    elevation = 0.397;
+  const front = -Math.PI / 4,
+    elevation = 0.24;
   let yaw = front,
     pitch = elevation,
     zoom = 1,
@@ -279,6 +282,11 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     current = pose(time);
     const moving = slosh.update(time, current.yaw, current.pitch, lift, reduced.matches);
     model.rotation.y = current.yaw;
+    // 48 evenly spaced views beginning at the photographic three-quarter angle.
+    glass.uniforms.turn.value = (((((current.yaw - front) * 24) / Math.PI) % 48) + 48) % 48;
+    glass.uniforms.weight.value = lighting
+      ? Math.max(0, 1 - Math.abs(current.pitch - elevation) / 0.27)
+      : 0;
     vessel.position.y = lift * 52;
     glass.uniforms.lift.value = lift;
     wood.uniforms.lift.value = lift;
@@ -305,7 +313,19 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
   const observer = new ResizeObserver(size);
   observer.observe(canvas);
   size();
-  const stopScroll = observeLiquid(canvas, 0.82, (mm) => {
+  function sunlight() {
+    const { top, height, bottom } = canvas.getBoundingClientRect();
+    if (bottom < 0 || top > innerHeight) return;
+    const sun = reduced.matches ? 0 : (innerHeight - height - 2 * top) / (innerHeight + height);
+    if (sun !== label.uniforms.sun.value) {
+      label.uniforms.sun.value = sun;
+      invalidate();
+    }
+  }
+  window.addEventListener("scroll", sunlight, { signal, passive: true });
+  reduced.addEventListener("change", sunlight, { signal });
+  sunlight();
+  const stopScroll = observeLiquid(canvas, 0.85, (mm) => {
     glass.uniforms.surge.value = mm;
     invalidate();
   });

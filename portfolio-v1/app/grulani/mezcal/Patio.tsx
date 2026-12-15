@@ -289,7 +289,7 @@ export default function Patio() {
                 src={photos + "luz-" + collection[shown].plate + ".webp"}
               />
             )}
-            {lighting && <Surface key={shown} plate={collection[shown].plate} />}
+            {lighting && <Surface />}
           </div>
           <div className={s.lead}>
             <div className={s.kicker}>

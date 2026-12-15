@@ -1,4 +1,4 @@
-export const GRANA = "#A6193E";
+export const GRANA = "#DF341E";
 
 // The same ink was digitised differently in the print proofs, photographs
 // and two films. Calibrate to the solid red in each source, in display RGB.

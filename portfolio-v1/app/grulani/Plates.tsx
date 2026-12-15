@@ -182,7 +182,7 @@ export function Film({ file, label }: { file: "emblem" | "clay" | "alphabet"; la
 }
 
 const materials = [
-  ["grana", "Grana red", GRANA, "Cochineal"],
+  ["grana", "Fire red", GRANA, "Cochineal"],
   ["charcoal", "Carbon", "#282c2e", "Charcoal"],
   ["cotton", "Raw cotton", "#d4d6d5", "Cotton cloth"],
   ["jade", "Jade", "#52b5ba", "Jade"],

@@ -26,8 +26,8 @@ async function check(browser, width) {
     await page.waitForTimeout(200);
     const png = await el.screenshot({ path: path(name) });
     const pixels = await sharp(png).removeAlpha().raw().toBuffer();
-    let grana = 0,
-      scarlet = 0,
+    let fire = 0,
+      wine = 0,
       pink = 0,
       gold = 0;
     for (let i = 0; i < pixels.length; i += 3) {
@@ -37,13 +37,13 @@ async function check(browser, width) {
       if (r > 170 && g > 125 && b < 90) gold++;
       if (r - g < 60 || r < 80) continue;
       const hue = (b - g) / (r - g);
-      if (hue > 0.13 && hue < 0.39 && r < 218) grana++;
-      if (Math.abs(hue) < 0.12 && r > 150) scarlet++;
+      if (hue > -0.3 && hue < 0.035 && r > 125) fire++;
+      if (hue > 0.13 && hue < 0.39 && r < 218) wine++;
       if (hue > 0.42 && hue < 0.62) pink++;
     }
-    console.log(width, name, { grana, scarlet, pink, gold });
+    console.log(width, name, { fire, wine, pink, gold });
     if (name === "lumbre" && pink < 150) failures.push("Lumbre must stay fuchsia");
-    if (grana < 40 || scarlet > grana * 0.12) failures.push(name + " should use grana");
+    if (fire < 40 || wine > fire * 0.12) failures.push(name + " should use fire red");
     if (name === "sheet" && gold < 100) failures.push("Jabalí should keep its gold");
   }
   await open("identity");
@@ -63,7 +63,7 @@ async function check(browser, width) {
   await film("emblem");
   await open("materials");
   const swatch = page.locator('[aria-label="Palette materials"] button').first();
-  if (!(await swatch.innerText()).includes("#A6193E")) failures.push("Palette hex");
+  if (!(await swatch.innerText()).includes("#DF341E")) failures.push("Palette hex");
   await sample("cochineal", swatch.locator("img"));
   await film("alphabet");
   await page.locator('select[aria-label="motif"]').selectOption("2");

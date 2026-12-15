@@ -448,6 +448,11 @@ export default function Grulani() {
                 off its base to show how the pieces fit together.
               </p>
               <p>
+                <a href="/grulani/mezcal/v2/">
+                  <u>Explore the stepped design</u> ↗
+                </a>
+              </p>
+              <p>
                 <a href="/grulani/mezcal/">
                   <u>Explore the new Grulani website</u> ↗
                 </a>

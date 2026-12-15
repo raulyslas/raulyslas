@@ -4,10 +4,13 @@ import { ShaderMaterial, type Vector3, type Texture } from "three";
 // Direct lighting from a virtual photo studio, evaluated per fragment. Trace
 // the second intersection in bottle space so the far face still bends light
 // when the bottle is seen edge on. The neck and shoulder use local radii.
-export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
+export function blownGlass(paper: Texture, oak: Texture, swing: Vector3, lighting: Texture | null) {
   return new ShaderMaterial({
     uniforms: {
       swing: { value: swing },
+      turn: { value: 0 },
+      field: { value: lighting },
+      weight: { value: 0 },
       surge: { value: 0 },
       paperMap: { value: paper },
       oakMap: { value: oak },
@@ -27,7 +30,21 @@ export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
     fragmentShader: `
       varying vec3 p, n, eye;
       varying mat3 world;
-      uniform float lift, surge;
+      uniform float lift, surge, turn, weight;
+      uniform sampler2D field;
+
+      // Project each point on the moving vessel into a neighbouring Cycles
+      // camera. The two samples agree in object space through a full turn.
+      vec4 capture(float index, vec3 point) {
+        float a=index*.130899694-.785398163;
+        float x=dot(point.xz,vec2(cos(a),sin(a)));
+        float z=dot(point.xz,vec2(-sin(a),cos(a)));
+        float y=point.y-98.;
+        float depth=536.-(.971338*z+.237703*y);
+        vec2 st=.5+vec2(x/.75,.971338*y-.237703*z)/(.4433893*depth);
+        vec2 tile=vec2(mod(index,8.),5.-floor(mod(index,48.)/8.));
+        return texture2D(field,(tile+clamp(st,.002,.998))/vec2(8.,6.));
+      }
       uniform vec3 swing;
       float band(float a, float b, float w, float x) {
         return smoothstep(a-w,a+w,x)*(1.-smoothstep(b-w,b+w,x));
@@ -222,6 +239,23 @@ export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
         c+=.045*pow(1.-angle,3.);
         // Preserve the softness of the large strip reflection in highlights.
         c=min(c,vec3(.89))+.11*(1.-exp(-max(vec3(0.),c-.89)*9.));
+        // Keep the moving meniscus and the real-time ray solution for
+        // steeper views, grazing angles and parts uncovered by lifting.
+        if (weight>.001) {
+          float index=floor(turn);
+          float fraction=fract(turn);
+          vec3 point=p;
+          point.y-=band(135.,153.,6.,y)*(contact+dot(swing.xy,rim));
+          vec4 left=capture(index,point);
+          vec4 right=capture(index+1.,point);
+          float l=(1.-fraction)*left.a;
+          float r=fraction*right.a;
+          vec3 illumination=(left.rgb*l+right.rgb*r)/max(.001,l+r);
+          float mask=weight*smoothstep(.12,.95,l+r);
+          mask*=1.-lift*(1.-smoothstep(27.,48.,y));
+          mask*=1.-.54*max(line,water);
+          c=mix(c,illumination,mask*.94);
+        }
         gl_FragColor=vec4(c,1.);
       }
     `,

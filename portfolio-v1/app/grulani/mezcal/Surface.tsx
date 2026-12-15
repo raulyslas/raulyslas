@@ -5,7 +5,7 @@ import s from "./patio.module.css";
 
 // Right and left columns contain the same 17 refracted surfaces under
 // the cover's two lights. Each row moves the rim mode by 0.48 mm.
-export default function Surface({ plate }: { plate: number }) {
+export default function Surface() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
@@ -14,7 +14,7 @@ export default function Surface({ plate }: { plate: number }) {
     const context = canvas.getContext("2d");
     if (!context) return;
     const atlas = new Image();
-    atlas.src = `/assets/grulani/patio/surface-${plate}.webp`;
+    atlas.src = "/assets/grulani/patio/surface-2.webp";
     const { width, height } = canvas;
     context.globalCompositeOperation = "lighter";
     return observeLiquid(layer, 0.608, (mm) => {
@@ -37,7 +37,7 @@ export default function Surface({ plate }: { plate: number }) {
       sample(1, low, exposure * (1 - mix));
       sample(1, low + 1, exposure * mix);
     });
-  }, [plate]);
+  }, []);
   return (
     <div className={s.surface} aria-hidden="true">
       <canvas ref={ref} width={336} height={138} />

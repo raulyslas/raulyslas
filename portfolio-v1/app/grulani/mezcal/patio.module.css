@@ -18,7 +18,7 @@
   font-display: swap;
 }
 :global(html):has(.site) {
-  background: #71142b;
+  background: #a32510;
   scrollbar-gutter: auto;
   color-scheme: light;
   scroll-behavior: smooth;
@@ -32,9 +32,9 @@
 .site {
   --paper: #f8f2e6;
   --ivory: #fff5da;
-  --port: #700e29;
+  --port: #98230d;
   --ink: #2f211c;
-  --gold: #f0c484;
+  --gold: #ffda98;
   --gutter: clamp(28px, 6.1vw, 136px);
   --stair: polygon(
     0 11%,
@@ -248,7 +248,7 @@
   overflow: hidden;
   position: relative;
   background:
-    linear-gradient(90deg, #70152b 50%, transparent 50%), linear-gradient(#70152b 84%, #d1af8f 84%);
+    linear-gradient(90deg, #ac240e 50%, transparent 50%), linear-gradient(#ac240e 84%, #d1af8f 84%);
   color: var(--ivory);
   isolation: isolate;
 }
@@ -592,7 +592,8 @@
   inset: 0;
 }
 .still {
-  clip-path: var(--stair);
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 .stage canvas {
   cursor: grab;
@@ -601,7 +602,7 @@
   opacity: 0;
   transition: opacity 0.32s ease;
 }
-.vessel[data-vessel="ready"] canvas {
+.vessel:is([data-vessel="ready"], [data-vessel="changing"]) canvas {
   opacity: 1;
 }
 .stage canvas:active {
@@ -648,7 +649,7 @@
 }
 .craft {
   color: var(--ivory);
-  background: #661228;
+  background: #ae260e;
 }
 .process {
   background: var(--paper);
@@ -925,8 +926,8 @@
   .hero {
     height: clamp(740px, 100svh, 1180px);
     background:
-      radial-gradient(ellipse at 80% 6%, #942337, transparent 45%),
-      linear-gradient(112deg, #6a0a22, #781227);
+      radial-gradient(ellipse at 80% 6%, #d83a19, transparent 45%),
+      linear-gradient(112deg, #b82b14, #cf3215);
   }
   .lead {
     left: var(--gutter);
