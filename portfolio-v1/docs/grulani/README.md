@@ -1,5 +1,22 @@
 # Grulani · revised draft for review
 
+## Boca de fuego · brand site interpretation · 15 December 2026
+
+[Local prototype](http://127.0.0.1:4145/grulani/mezcal/) · [Archive and proposal](patio/comparison.webp) · [Desktop](patio/site.webp) · [Mobile](patio/sitio-movil.webp) · [WebKit](patio/mobile.webp) · [3D study](patio/lift.webp) · [Editable hero scene](patio/Patio-Jabali.blend)
+
+1. Retain the archived launch website and give the contemporary interpretation its own gated route.
+2. Build the opening and closing scenes around the stepped platforms, cochineal walls and gold discs of the archive.
+3. Render seven bottles with two lighting setups each and four close studies of the glass, paper, carved stopper and oak base.
+4. Tie each selection to its tasting notes and the interactive bottle. Offer rotation, reverse, lift and reset without requiring a drag.
+5. Retell the family and palenque story in Spanish and English using the original website.
+6. Verify keyboard and touch navigation, reduced motion, fallback images, screen sizes and automated accessibility.
+
+The source is the family's archived Muse site in GRULANI FINAL/Website. Its Spanish home page, individual product descriptions and process pages informed the copy. The monochrome photographs and botanical watercolours come from its images directory. The Lumbre page reused another variety's illustration, so the new page uses the general agave engraving there. The email link comes from the archive and has not been tested for delivery. Prices, shopping and the original form are outside this editorial preview.
+
+The hero combines two physically rendered lighting states as the pointer and page move. The catalogue uses the live WebGL viewer and approximates refraction and liquid movement. The main render was assembled in Blender Cycles from the case geometry, print textures, wood and paper. The packed Jabalí scene has the cover camera and four detail cameras. It defaults to CPU rendering for portability and was reopened and rendered at reduced resolution. The gold disc, stucco court and stone plinth are art direction for this interpretation. Instrument Serif is bundled under the OFL. The site assets are local.
+
+The new URL initially returned 404. The exported prototype passed the build, TypeScript, scoped lint and browser checks at 1440 × 940 and 390 × 844. Axe reported no violations under the selected WCAG A/AA and best practice rules at those sizes. A 320 px check covers the heading, lighting, partial scroll, disabled WebGL and entry from the portfolio. WebKit at 430 × 932 tested the touch menu, Coyote, lift, reverse, reset and stopper. Existing case navigation, motion and colour checks passed. The earlier Monolog failure remains parked. Automated checks do not establish full accessibility. A physical phone, screen reader review, independent visual approval and release are pending.
+
 ## Grana · 15 December 2026
 
 1. Use a deeper cochineal red for the Grulani page, diagrams, marks and swatch.
@@ -99,7 +116,7 @@ For a clean checkout, install dependencies and use this command to view Grulani 
 NEXT_PUBLIC_GRULANI_PREVIEW=1 ./node_modules/.bin/next dev --webpack --hostname 127.0.0.1 --port 4146
 ```
 
-For the guards use Playwright and Sharp on the Node module path. CHROME can specify a local Chromium executable. GRULANI_PROOF can specify a screenshot directory. The motion comparison requires the export with Sanofi included.
+For the guards use Playwright, axe-core and Sharp on the Node module path. CHROME can specify a local Chromium executable. GRULANI_PROOF can specify a screenshot directory. The motion comparison requires the export with Sanofi included.
 
 ```sh
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani.browser.cjs
@@ -107,6 +124,7 @@ PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-motion.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-details.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-liquid.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-grana.browser.cjs
+PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-mezcal.browser.cjs
 ```
 
 ## Generated artwork prompts

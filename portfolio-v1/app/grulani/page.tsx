@@ -447,6 +447,11 @@ export default function Grulani() {
                 The family comes first. The bottles appear together so you can compare them, then one lifts
                 off its base to show how the pieces fit together.
               </p>
+              <p>
+                <a href="/grulani/mezcal/">
+                  <u>Explore the new Grulani website</u> ↗
+                </a>
+              </p>
             </Story>
             <Plate title="Digital brochure" note="Scroll through the archived design.">
               <div
