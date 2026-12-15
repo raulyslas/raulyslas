@@ -130,17 +130,9 @@ function Origin({ en }: { en: boolean }) {
           )}
         </h2>
         <p>
-          {en ? (
-            <>
-              In Zapotec, <i>Grulani</i> means “mouth of fire”. Our family’s story began 300 years ago in
-              San Baltazar Guélavila, Oaxaca.
-            </>
-          ) : (
-            <>
-              En zapoteco, <i>Grulani</i> significa «boca de fuego». La historia de nuestra familia comenzó
-              hace 300 años en San Baltazar Guélavila, Oaxaca.
-            </>
-          )}
+          {en
+            ? "Grulani’s History started 300 years ago."
+            : "Hace 300 años que comenzó la historia de Grulani."}
         </p>
         <p>
           {en
@@ -514,15 +506,13 @@ export default function Solar() {
       <main>
         <section className={s.hero} id="inicio" aria-labelledby="title">
           <Light en={en} />
-          <h1 id="title">
-            <span className={s.left}>
-              <small>{en ? "Artisanal mezcal" : "Mezcal artesanal"}</small>Boca de
-            </span>{" "}
-            <span className={s.right}>
-              <small>{en ? "Oaxaca, Mexico" : "Oaxaca, México"}</small>
-              <em>fuego.</em>
-            </span>
-          </h1>
+          <div className={s.claim}>
+            <p className={s.byline}>
+              <span>{en ? "Artisanal mezcal" : "Mezcal artesanal"}</span>{" "}
+              <span>{en ? "Oaxaca, Mexico" : "Oaxaca, México"}</span>
+            </p>
+            <h1 id="title">{en ? "Contemporary legend" : "Leyenda Contemporánea."}</h1>
+          </div>
           <a href="#mezcales" className={s.discover}>
             <span>
               <Arrow angle={90} />

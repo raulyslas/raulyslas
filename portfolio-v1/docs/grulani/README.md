@@ -1,5 +1,17 @@
 # Grulani · revised draft for review
 
+## Grulani V3 · cover correction · 15 December 2026
+
+[Fresh local preview](http://127.0.0.1:4145/grulani/mezcal/v3/?revision=cantera-1#inicio) · [Reproduction and fix](portada/comparacion.webp) · [Portrait at 2×](portada/portada.webp) · [Desktop](portada/escritorio.webp) · [Phone](portada/movil.webp) · [Light movement](portada/luz.mp4)
+
+1. Prevent the original green cover and cropped lighting sequence from appearing under the grana header. Use a single revision key for the poster and all light positions at both sizes.
+2. Restore the Muse headline in Spanish and English using the existing Galano files. Separate the location and category from the heading. Remove the unsupported translation from the opening family paragraph and restore the first sentence from Muse.
+3. Reproduce the reported portrait layout at 1161 × 1262 CSS pixels at 2×. Verify the transition into the gold disc, automatic and manual lighting, and the wide and phone layouts.
+
+The [cover check](../../tests/grulani-portada.browser.cjs) failed before the change with the old poster and light URLs. The comparison reproduces the original green images from e268cfc at their former URLs. To repeat that scenario, set GRULANI_PREVIOUS to a directory containing patio.webp and luz-0.webp through luz-8.webp from that revision's public/assets/grulani/solar folder. Without that directory the check still detects requests to unversioned paths. This reproduces the symptom without inspecting the visitor's cache.
+
+The gated export, TypeScript, scoped lint and browser checks for the cover, courtyard, lineup, navigation, product viewer and automated accessibility passed in Chrome and WebKit. The recorded sweep requested nine distinct revised exposures and zero older ones. A connection error prevented both refreshing the existing in-app tab and opening a fresh one. Independent visual review, physical phone checks and production release remain pending. The revision is limited to the V3 opening. V4 is unchanged.
+
 ## Grulani V3 · Siete magueyes · 15 December 2026
 
 [Local preview](http://127.0.0.1:4145/grulani/mezcal/v3/#mezcales) · [Original beige scene and current browser capture](cantera/siete-comparacion.webp) · [Full size](../../public/assets/grulani/solar/siete.webp) · [Packed scene](cantera/siete.blend)

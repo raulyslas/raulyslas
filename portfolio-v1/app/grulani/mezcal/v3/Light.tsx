@@ -7,7 +7,12 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 // Every plate covers the entire courtyard. Keep the shadow, glass transmission
 // and reflection together when interpolating between the nine light positions.
-const posterName = "patio.webp";
+// Change the key for the entire set together, including both poster sizes.
+// The original green images shared the same filenames but used a different crop.
+function exposure(n: number, compact: boolean) {
+  const name = n === 1 ? "patio" : "luz-" + n;
+  return files + (compact ? "small/" : "") + name + ".webp?v=cantera-1";
+}
 const smallScreen = "(max-width: 760px)";
 export default function Light({ en }: { en: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -61,7 +66,7 @@ export default function Light({ en }: { en: boolean }) {
       const plate = n === 1 ? poster : new Image();
       if (plate !== poster) {
         plate.decoding = "async";
-        plate.src = files + (compact ? "small/" : "") + "luz-" + n + ".webp";
+        plate.src = exposure(n, compact);
       }
       plate
         .decode()
@@ -175,7 +180,7 @@ export default function Light({ en }: { en: boolean }) {
     <>
       <div className={s.camera}>
         <picture>
-          <source media={smallScreen} srcSet={files + "small/" + posterName} />
+          <source media={smallScreen} srcSet={exposure(1, true)} />
           <img
             ref={image}
             alt={
@@ -183,7 +188,7 @@ export default function Light({ en }: { en: boolean }) {
                 ? "Espadín, Jabalí and Tobalá in front of a gold leaf sun on a stepped stone platform"
                 : "Espadín, Jabalí y Tobalá ante un sol de pan de oro sobre un basamento de piedra tallada"
             }
-            src={files + posterName}
+            src={exposure(1, false)}
             width="2576"
             height="1400"
             fetchPriority="high"
