@@ -217,7 +217,7 @@ export function Palette() {
 
 // Front motifs traced from the seven unfolded print sheets. The shared
 // intersection stays in the same place as the two pieces separate.
-const motifs = [
+export const motifs = [
   ["#2f5196", "M62 44H150V132H128V110H106V88H84V66H62Z", "M150 88H238A88 88 0 0 1 150 176Z"],
   [
     "#cba841",

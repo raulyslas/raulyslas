@@ -1,5 +1,21 @@
 # Grulani · revised draft for review
 
+## Grulani · the stone courtyard · 15 December 2026
+
+[Local V3](http://127.0.0.1:4145/grulani/mezcal/v3/) · [V2 and V3 side by side](solar/comparison.webp) · [Light study in the browser](solar/light.mp4) · [Desktop](solar/desktop.webp) · [Mobile](solar/mobile.webp) · [Full page](solar/site.webp) · [Interactive bottle](solar/viewer.webp)
+
+1. Reinterpret the Muse story for Grulani, retaining the maker, reserve, bottle, process and community. Pair Galano and the original marks with Instrument Serif, dark jade, limestone and a vermilion accent.
+2. Model the terrace and its relief. The construction of [Mitla's frets](https://lugares.inah.gob.mx/es/node/5594) informed the way the hooked stones fit between two smooth bands. [Pedro Reyes's sculpture](https://www.lissongallery.com/exhibitions/pedro-reyes) informed the scale and the balance of mass and space. This is a new composition.
+3. Render the bottles facing forward in one light field, with glass, mezcal and neighboring bottles in the ray paths. Keep the seven controls in the physical order of the lineup. Keep the same live bottle, rotation and lift when changing ink.
+4. Light the rough metal with a moving source. Provide scroll, pointer and keyboard control. Honor reduced motion and review both languages.
+5. Check the preview export, capture the result and keep V1 and V2 available. Leave the new route behind NEXT_PUBLIC_GRULANI_PREVIEW=1 pending independent review and visual approval.
+
+[Courtyard scene](solar/altar.blend) and [seven-bottle scene](solar/siete.blend) contain packed textures. Both were reopened in Blender and checked for missing files. In the first scene, frame 2 is the poster. Frames 1 through 9 move the area light over the same metallic surface. The page blends adjacent render crops over the fixed camera frame. The reflection and the light seen through the glass were traced in Cycles. The browser does not trace the entire group in real time. Under reduced motion the visitor can still adjust the light with the slider. The individual 3D viewer uses the existing real-time bottle and liquid model.
+
+The new URL returned 404 before implementation. The gated static export, TypeScript, scoped lint, Grulani portfolio check and V1 and V2 browser checks passed. The [V3 browser check](../../tests/grulani-solar.browser.cjs) ran against the export at 1440 and 390 CSS pixels in Chrome and at 390 in WebKit. It covers the framing, light, language, navigation, all seven labels while raised, back view, materials, process, catalogue dialog and automated accessibility checks. Chrome also compared stopper pixels across varieties. Run with Node and Playwright, Sharp and axe-core available. Set PREVIEW_ORIGIN if the server is on another port and GRULANI_BROWSER=webkit for WebKit.
+
+The images and contacts follow the supplied archive. Verify historical claims and contact details before publishing. The catalogue prepares an email draft. The tests did not send any requests. Physical devices, screen reader review and independent visual approval remain outstanding. The separate Monolog issue remains in the inbox. No production release.
+
 ## Grulani · the stepped design · 15 December 2026
 
 [Version 2](http://127.0.0.1:4145/grulani/mezcal/v2/) · [Archive and V2](fuego/compare.webp) · [Desktop](fuego/desktop.webp) · [Mobile](fuego/mobile.webp) · [Turn, change labels and lift](fuego/turn.mp4) · [Portfolio viewer](http://127.0.0.1:4145/grulani/?agave=jabali#bottle)
