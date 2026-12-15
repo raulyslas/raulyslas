@@ -1,13 +1,14 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import s from "./solar.module.css";
 
 const files = "/assets/grulani/solar/";
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-// Nine physical light positions. The crop includes the light's return through
-// all three vessels. Interpolate adjacent samples in their shared camera.
+// Every plate covers the entire courtyard. Keep the shadow, glass transmission
+// and reflection together when interpolating between the nine light positions.
+const posterName = "patio.webp";
+const smallScreen = "(max-width: 760px)";
 export default function Light({ en }: { en: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const slider = useRef<HTMLInputElement>(null);
@@ -16,6 +17,11 @@ export default function Light({ en }: { en: boolean }) {
     const canvas = ref.current!,
       control = slider.current!,
       poster = image.current!;
+    const compact = matchMedia(smallScreen).matches;
+    if (compact) {
+      canvas.width = 1656;
+      canvas.height = 900;
+    }
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
     const section = canvas.closest("section")!;
@@ -39,10 +45,10 @@ export default function Light({ en }: { en: boolean }) {
         b = frames.get(high);
       if (!a || !b) return;
       ctx.globalAlpha = 1;
-      ctx.drawImage(a, 0, 0);
+      ctx.drawImage(a, 0, 0, canvas.width, canvas.height);
       if (low !== high) {
         ctx.globalAlpha = shown - low;
-        ctx.drawImage(b, 0, 0);
+        ctx.drawImage(b, 0, 0, canvas.width, canvas.height);
       }
       canvas.style.visibility = "visible";
     }
@@ -52,9 +58,11 @@ export default function Light({ en }: { en: boolean }) {
     function obtain(n: number) {
       if (loading.has(n) || frames.has(n) || n < 0 || n > 8) return;
       loading.add(n);
-      const plate = new Image();
-      plate.decoding = "async";
-      plate.src = files + "luz-" + n + ".webp";
+      const plate = n === 1 ? poster : new Image();
+      if (plate !== poster) {
+        plate.decoding = "async";
+        plate.src = files + (compact ? "small/" : "") + "luz-" + n + ".webp";
+      }
       plate
         .decode()
         .then(() => {
@@ -66,6 +74,16 @@ export default function Light({ en }: { en: boolean }) {
         .catch(() => {
           loading.delete(n);
         });
+    }
+    // Load only the two neighboring positions at rest. Prioritize a requested
+    // position before warming the rest of the sweep on the first interaction.
+    let sweeping = false;
+    function prepare() {
+      obtain(Math.floor(goal));
+      obtain(Math.ceil(goal));
+      if (sweeping || media.matches || goal === 1) return;
+      sweeping = true;
+      for (let n = 0; n <= 8; n++) obtain(n);
     }
     function tick(time: number) {
       raf = 0;
@@ -98,13 +116,13 @@ export default function Light({ en }: { en: boolean }) {
       goal = 8 - Math.abs(8 - base - scroll);
       canvas.parentElement!.style.setProperty("--drift", String(media.matches ? 0 : progress));
       if (document.activeElement !== control) control.value = String(goal);
+      if (goal !== shown) prepare();
       wake();
     }
     function input() {
       goal = Number(control.value);
       base = goal;
-      obtain(Math.floor(goal));
-      obtain(Math.ceil(goal));
+      prepare();
       wake();
     }
     function pointer(e: PointerEvent) {
@@ -129,7 +147,7 @@ export default function Light({ en }: { en: boolean }) {
     }
     function warm() {
       if (media.matches || events.signal.aborted || !visible) return;
-      for (const n of [1, 2, 0, 3, 4, 5, 6, 7, 8]) obtain(n);
+      for (const n of [1, 2, 0]) obtain(n);
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -156,19 +174,22 @@ export default function Light({ en }: { en: boolean }) {
   return (
     <>
       <div className={s.camera}>
-        <img
-          ref={image}
-          alt={
-            en
-              ? "Espadín, Jabalí and Tobalá in front of a gold leaf sun on a stepped stone platform"
-              : "Espadín, Jabalí y Tobalá ante un sol de pan de oro sobre un basamento de piedra tallada"
-          }
-          src={files + "patio.webp"}
-          width="2944"
-          height="1600"
-          fetchPriority="high"
-        />
-        <canvas ref={ref} width={1216} height={1080} aria-hidden="true" />
+        <picture>
+          <source media={smallScreen} srcSet={files + "small/" + posterName} />
+          <img
+            ref={image}
+            alt={
+              en
+                ? "Espadín, Jabalí and Tobalá in front of a gold leaf sun on a stepped stone platform"
+                : "Espadín, Jabalí y Tobalá ante un sol de pan de oro sobre un basamento de piedra tallada"
+            }
+            src={files + posterName}
+            width="2576"
+            height="1400"
+            fetchPriority="high"
+          />
+        </picture>
+        <canvas ref={ref} width={2576} height={1400} aria-hidden="true" />
       </div>
       <label className={s.light}>
         <svg

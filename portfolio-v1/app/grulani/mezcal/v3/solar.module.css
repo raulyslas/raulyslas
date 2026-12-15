@@ -35,8 +35,8 @@
 .page {
   --paper: #f8f3e7;
   --ivory: #fff7e2;
-  --ink: #103833;
-  --jade: #103b36;
+  --ink: #511713;
+  --grana: #83170e;
   --ember: #b93416;
   --port: #a82d11;
   --ochre: #ffda8b;
@@ -194,7 +194,7 @@
   overscroll-behavior: contain;
 }
 .page dialog::backdrop {
-  background: #071d19bb;
+  background: #290705bb;
 }
 .menu {
   width: min(92vw, 450px);
@@ -226,7 +226,7 @@
 .hero {
   height: max(360px, clamp(54.35vw, 100svh, 69vw));
   color: var(--ivory);
-  background: #193b35;
+  background: #78170f;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -242,23 +242,15 @@
   transform-origin: center 75%;
   z-index: -2;
 }
-.camera img {
+.camera img,
+.camera canvas {
   width: 100%;
   height: 100%;
   position: absolute;
   inset: 0;
 }
 .camera canvas {
-  position: absolute;
   visibility: hidden;
-  left: calc(864 / 2944 * 100%);
-  top: 12.5%;
-  width: calc(1216 / 2944 * 100%);
-  height: 67.5%;
-  mask-image:
-    linear-gradient(to right, transparent, #000 6% 94%, transparent),
-    linear-gradient(transparent, #000 4% 91%, transparent);
-  mask-composite: intersect;
 }
 .hero::before {
   content: "";
@@ -266,11 +258,11 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(#02181657, transparent 19%),
-    linear-gradient(90deg, #051d1b3d, transparent 29% 71%, #051d1b35),
-    radial-gradient(ellipse 32% 20% at 11% 96%, #0817128c, transparent),
-    radial-gradient(ellipse 32% 20% at 89% 96%, #08171291, transparent),
-    linear-gradient(transparent 84%, #0d171256);
+    linear-gradient(#2a050357, transparent 19%),
+    linear-gradient(90deg, #2f05023d, transparent 29% 71%, #2f050235),
+    radial-gradient(ellipse 32% 20% at 11% 96%, #2108059e, transparent),
+    radial-gradient(ellipse 32% 20% at 89% 96%, #2108059e, transparent),
+    linear-gradient(transparent 84%, #170a053d);
 }
 .hero h1 {
   font-size: min(8.15vw, 14.4cqh);
@@ -364,7 +356,7 @@
   height: 16px;
   width: 16px;
   margin-top: -7px;
-  box-shadow: 0 0 0 1px #0f241f99;
+  box-shadow: 0 0 0 1px #27080499;
 }
 .light input::-moz-range-track {
   height: 2px;
@@ -555,6 +547,9 @@
 .case [data-vessel] > div:first-child {
   height: var(--stage);
 }
+.case [data-vessel] > div:last-child button {
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
 .case [data-vessel] button {
   min-width: 44px;
   min-height: 44px;
@@ -575,7 +570,7 @@
   align-items: stretch;
 }
 .materials {
-  background: var(--jade);
+  background: var(--grana);
   color: var(--ivory);
 }
 .materials :is(.cap, em, small) {
@@ -652,7 +647,7 @@
   padding: 52px 7% 5%;
   width: 100%;
   color: white;
-  background: linear-gradient(transparent, #0b1711a8);
+  background: linear-gradient(transparent, #210806a8);
 }
 .process .study {
   grid-area: 1/1;
@@ -667,7 +662,7 @@
   display: grid;
   place-items: center;
   min-height: clamp(410px, 45vw, 1180px);
-  background: #031b16;
+  background: #300905;
   color: var(--ivory);
   padding: 6vw;
 }
@@ -820,7 +815,7 @@
 @media (max-aspect-ratio: 6/5), (max-width: 760px) and (min-height: 580px) {
   .hero {
     height: clamp(608px, 100svh, calc(135vw + 316px));
-    background: #163732;
+    background: #80190e;
   }
   .camera {
     width: min(252cqw, 127cqh);

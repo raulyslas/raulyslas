@@ -1,5 +1,22 @@
 # Grulani · revised draft for review
 
+## Grulani V3 · grana and weathered stone · 15 December 2026
+
+[Local preview](http://127.0.0.1:4145/grulani/mezcal/v3/) · [Before and after](cantera/comparacion.webp) · [Light in motion](cantera/luz.mp4) · [Relief under opposite lights](cantera/greca.webp) · [Desktop](cantera/escritorio.webp) · [Mobile](cantera/movil.webp)
+
+1. Change the V3 green surfaces and type to grana. Keep the product colors, wood bases and V3 composition.
+2. Model the foreground in natural stone and the rear steps in grana. Use the supplied staircase for mineral variation, weathering and joints. Rebuild the central fret and its frame from individual stones. Apply the same material to the seven-bottle setting.
+3. Soften the cast shadows and move them with the light over the gold. Keep the existing pointer, scroll, keyboard and reduced motion behavior.
+4. Check the preview and retain a comparison for independent review. V4 is unchanged.
+
+The [courtyard](cantera/altar.blend) and [lineup](cantera/siete.blend) reopen in Blender with all textures packed. Only the stone area of the reference is included. Each block uses a sample of the risers with displaced edges, pits, mineral deposits and varied surface normals. The relief consists of short lengths at varying depths, including a separately jointed border. The collection is a single still.
+
+The courtyard uses nine Cycles renders from one camera. Frame 2 doubles as the poster. A broad sun and a reflection source move across the scene together. The browser blends complete exposures, including the back wall, glass, relief and returns. There is a smaller set for narrow screens. The two nearest exposures load at rest with normal motion. With reduced motion the poster stays still until manual adjustment.
+
+The [browser check](../../tests/grulani-cantera.browser.cjs) failed on the previous V3. Both side stairs and the front fret showed zero brightness change between opposite positions. On the new 1440 px capture, the absolute mean changes were 5.57 and 6.37 on the stairs and 13.23 on the fret on a 0 to 255 scale. The signed differences on the wall beside the gold went in opposite directions, +23.17 and −20.46. The checks compare samples outside the gold itself.
+
+The preview export, TypeScript, scoped lint, new check and [V3 interaction and accessibility check](../../tests/grulani-solar.browser.cjs) passed in the applicable environments. Browser runs used Chrome at 1440 and 390 CSS pixels and WebKit at 390. The recording uses a scripted pointer sweep. Physical devices, screen reader review and independent visual approval are pending. The separate Monolog issue remains parked. V3 still requires NEXT_PUBLIC_GRULANI_PREVIEW=1. No production release.
+
 ## Grulani · Leyenda Contemporánea. · 15 December 2026
 
 [Local V4](http://127.0.0.1:4145/grulani/mezcal/v4/) · [Before and after](muse/pruebas/comparacion.webp) · [Scroll recording](muse/pruebas/papel.mp4) · [Desktop](muse/pruebas/1440-full.webp) · [Mobile](muse/pruebas/390-full.webp)
