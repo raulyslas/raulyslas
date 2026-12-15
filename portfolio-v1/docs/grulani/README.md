@@ -1,5 +1,19 @@
 # Grulani · revised draft for review
 
+## Liquid in motion · 15 December 2026
+
+[Compare the cover and the catalogue in motion](patio/inertia.mp4) · [Local cover](http://127.0.0.1:4145/grulani/mezcal/) · [Local 3D catalogue](http://127.0.0.1:4145/grulani/mezcal/#mezcales)
+
+1. Use changes in vertical scroll speed to disturb the mezcal. Allow a brief rebound and let the surface settle at constant speed or at rest.
+2. Keep the ripple inside the shoulder of each of the seven bottles under both cover lights. Carry the motion into the shared interactive bottle, including the case study.
+3. Check the effect against the exported site on desktop and mobile layouts, including reduced motion.
+
+The video pairs two browser captures of the same scroll down and back up. The left view uses 17 Blender Cycles renders per light of the air and mezcal boundary in the original bottle. Each state adjusts the mean height to preserve the mesh volume as the rim follows the wall. Only the selected bottle needs a surface image, around 220 KB. The right view calculates the changing surface normal, reflections and refraction in WebGL.
+
+Both views approximate a small, damped wave in an asymmetric bottle. Vertical acceleration changes apparent gravity. The response at the curved shoulder is tuned for legibility and has not been measured on a physical bottle. The page measures actual scroll movement so a wheel at the end of the page cannot keep shaking the glass. Reduced motion keeps the surface still.
+
+Before the change the cover showed zero movement after braking. In Chromium at 1440 × 960 and 390 × 844, the shoulder changed after release and the label stayed fixed. The surface settled and reduced motion produced no changes. WebKit at 430 × 932 tested each cover variety and the live bottle. The preview build, TypeScript, scoped lint, brand navigation, automated accessibility, bottle detail and drag checks passed. Physical phone testing, independent visual approval and release remain pending.
+
 ## Boca de fuego · brand site interpretation · 15 December 2026
 
 [Local prototype](http://127.0.0.1:4145/grulani/mezcal/) · [Archive and proposal](patio/comparison.webp) · [Desktop](patio/site.webp) · [Mobile](patio/sitio-movil.webp) · [WebKit](patio/mobile.webp) · [3D study](patio/lift.webp) · [Editable hero scene](patio/Patio-Jabali.blend)
@@ -125,6 +139,7 @@ PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-details.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-liquid.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-grana.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-mezcal.browser.cjs
+PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-inertia.browser.cjs
 ```
 
 ## Generated artwork prompts

@@ -20,6 +20,7 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { cut, carvedFace, glassShape, labelShape, sealShape, stopperShape } from "./bottleGeometry";
 import { carvedOak } from "./oak";
 import { blownGlass } from "./glass";
+import { observeLiquid } from "./scrollLiquid";
 import { Slosh } from "./slosh";
 import { inkScale } from "./Grana";
 import { printWrap } from "./printWrap";
@@ -304,9 +305,14 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
   const observer = new ResizeObserver(size);
   observer.observe(canvas);
   size();
+  const stopScroll = observeLiquid(canvas, 0.82, (mm) => {
+    glass.uniforms.surge.value = mm;
+    invalidate();
+  });
   signal.addEventListener(
     "abort",
     () => {
+      stopScroll();
       observer.disconnect();
       cancelAnimationFrame(frame);
       scene.traverse((item) => {

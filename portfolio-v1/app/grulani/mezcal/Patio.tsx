@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState, useRef, useEffect } from "react";
 import { collection, craft, stages } from "./archive";
+import Surface from "./Surface";
 import Vessel from "./Vessel";
 import s from "./patio.module.css";
 
@@ -288,6 +289,7 @@ export default function Patio() {
                 src={photos + "luz-" + collection[shown].plate + ".webp"}
               />
             )}
+            {lighting && <Surface key={shown} plate={collection[shown].plate} />}
           </div>
           <div className={s.lead}>
             <div className={s.kicker}>

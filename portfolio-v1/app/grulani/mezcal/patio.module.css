@@ -258,13 +258,32 @@
   z-index: -1;
   overflow: hidden;
 }
-.patio img {
+.patio img,
+.surface {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 71% center;
   transform-origin: 71% 92%;
   transform: scale(calc(1 + 0.165 * var(--travel, 0)));
+}
+.surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+}
+/* Project the 336 × 138 crop at (1876, 354) in the 2880 × 1285
+   Blender camera through the same cover fit and focal point as the image. */
+.surface canvas {
+  --w: max(100cqw, 224.1245cqh);
+  --h: max(100cqh, 44.6181cqw);
+  position: absolute;
+  width: calc(var(--w) * 336 / 2880);
+  height: calc(var(--h) * 138 / 1285);
+  left: calc(71% + var(--w) * (1876 / 2880 - 0.71));
+  top: calc(50% + var(--h) * (354 / 1285 - 0.5));
+  mask-image: radial-gradient(ellipse 52% 55% at center, #000 65%, transparent 98%);
 }
 .patio .highlight {
   position: absolute;
@@ -948,7 +967,11 @@
     top: 39.5%;
     mask-image: linear-gradient(transparent, black 13%);
   }
-  .patio img {
+  .surface canvas {
+    margin-left: -21vw;
+  }
+  .patio img,
+  .surface {
     object-position: calc(71% - 21vw) 50%;
     transform-origin: 50% 92%;
   }

@@ -8,6 +8,7 @@ export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
   return new ShaderMaterial({
     uniforms: {
       swing: { value: swing },
+      surge: { value: 0 },
       paperMap: { value: paper },
       oakMap: { value: oak },
       lift: { value: 0 },
@@ -26,7 +27,7 @@ export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
     fragmentShader: `
       varying vec3 p, n, eye;
       varying mat3 world;
-      uniform float lift;
+      uniform float lift, surge;
       uniform vec3 swing;
       float band(float a, float b, float w, float x) {
         return smoothstep(a-w,a+w,x)*(1.-smoothstep(b-w,b+w,x));
@@ -85,7 +86,11 @@ export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
         vec2 radius=mix(vec2(64.,32.),vec2(14.),neck);
         float wall=2.87+.34*waves+1.4*smoothstep(170.,172.,y)+2.4*(1.-smoothstep(29.,41.,y));
         vec2 inside=radius-wall+vec2(.34,-.29)*waves;
-        float fill=1.-smoothstep(147.5,148.7,y-dot(swing.xy,p.xz/vec2(46.3,24.9)));
+        vec2 axis=vec2(46.3,24.9);
+        vec2 bias=vec2(.43,.085);
+        vec2 rim=p.xz/axis;
+        float contact=surge*(.64+dot(bias,rim/max(1.,length(rim))));
+        float fill=1.-smoothstep(147.5,148.7,y-dot(swing.xy,rim)-contact);
         vec3 r1=refract(incident,N,1./1.51);
         vec3 entry=p+r1*(wall/max(.36,dot(-r1,N)));
         vec3 innerN=normalize(mix(N,normalAt(entry,inside),band(30.,128.,7.,y)*.8)+.026*folds);
@@ -111,7 +116,6 @@ export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
         transmitted*=1.-.16*band(-.7,.18,.38,paperEdge(p));
         // Intersect each eye ray with the free surface in bottle space.
         // Its footprint changes as the contact line climbs the shoulder.
-        vec2 axis=vec2(46.3,24.9);
         vec2 slope=swing.xy/axis;
         float denom=incident.y-dot(slope,incident.xz);
         float rayLength=(148.1+dot(slope,p.xz)-y)/(abs(denom)<.001?.001:denom);
@@ -120,8 +124,15 @@ export function blownGlass(paper: Texture, oak: Texture, swing: Vector3) {
         vec2 q=clamp(sampleAt,vec2(-1.),vec2(1.));
         float wobble=2.*swing.z*q.x*q.y+.14*dot(swing.xy,sin(4.6*q));
         vec2 gradient=slope+(2.*swing.z*q.yx+.644*swing.xy*cos(4.6*q))/axis;
-        float d=incident.y-dot(gradient,incident.xz);
-        rayLength+=wobble/(abs(d)<.015?.015:d);
+        // Same zero-mean bowl used for the rendered cover. Re-evaluate
+        // the normal after finding the hit so highlights follow the wave.
+        vec2 radial=sampleAt/max(1.,length(sampleAt));
+        wobble+=surge*(.64*(2.*dot(radial,radial)-1.)+dot(radial,bias));
+        vec2 bendSlope=surge*(2.56*radial+bias)/axis;
+        float d=incident.y-dot(gradient+bendSlope,incident.xz);
+        rayLength+=wobble/(abs(d)<.04?(d<0.?-.04:.04):d);
+        vec2 corrected=(p.xz+incident.xz*rayLength)/axis;
+        gradient+=surge*(2.56*corrected/max(1.,length(corrected))+bias)/axis;
         vec2 at=p.xz+incident.xz*rayLength;
         float planeY=y+incident.y*rayLength;
         vec2 radiusAtLevel=axis-clamp(planeY-148.1,-5.,5.)*vec2(2.55,1.02);
