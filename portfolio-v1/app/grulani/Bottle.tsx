@@ -13,6 +13,7 @@ export default function Bottle() {
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
   const [index, setIndex] = useState(0);
   const [raised, setRaised] = useState(false);
+  const [detail, setDetail] = useState<"bottle" | "back" | "stopper">("bottle");
   const [zoom, setZoom] = useState(false);
   const drag = useRef<{ x: number; y: number; id: number } | null>(null);
 
@@ -41,19 +42,26 @@ export default function Bottle() {
     };
   }, []);
 
+  function show(next: typeof detail) {
+    scene.current?.view(next);
+    setDetail(next);
+    setZoom(false);
+  }
   function lift() {
+    setDetail("bottle");
     scene.current?.raise(!raised);
     setRaised(!raised);
     setZoom(false);
   }
   function reset() {
+    setDetail("bottle");
     scene.current?.reset();
     setRaised(false);
     setZoom(false);
   }
   return (
     <div data-bottle={status} className={s.viewer}>
-      <div className={s.stage}>
+      <div className={s.stage} data-close={zoom || detail !== "bottle"}>
         {status !== "ready" && (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
@@ -99,7 +107,19 @@ export default function Bottle() {
         />
         {status === "ready" && (
           <>
+            <div className={s.fade} aria-hidden="true" />
             <span className={s.hint}>Drag to turn</span>
+            <div className={s.details}>
+              {(["back", "stopper"] as const).map((item) => {
+                const name =
+                  item === detail ? "View bottle" : item === "back" ? "Back label" : "View stopper";
+                return (
+                  <button type="button" key={item} onClick={() => show(item === detail ? "bottle" : item)}>
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
             <div className={s.tools}>
               <button type="button" aria-label="Reset view" title="Reset view" onClick={reset}>
                 ↺

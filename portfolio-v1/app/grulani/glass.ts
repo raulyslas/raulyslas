@@ -1,3 +1,4 @@
+import { cut } from "./bottleGeometry";
 import { ShaderMaterial, type Texture } from "three";
 
 // Direct lighting from a virtual photo studio, evaluated per fragment. Trace
@@ -25,6 +26,16 @@ export function blownGlass(paper: Texture, oak: Texture) {
         return smoothstep(a-w,a+w,x)*(1.-smoothstep(b-w,b+w,x));
       }
       uniform sampler2D paperMap,oakMap;
+      // Near the two ends of the wrap, x follows the broad face and z
+      // follows the narrow spine. Include the same round tabs in refraction.
+      float paperEdge(vec3 q) {
+        float x=q.x-(q.z>0.?${cut.start}:3.82);
+        float y=q.y-${cut.base.toFixed(1)};
+        float end=min(y,${cut.height.toFixed(1)}-y);
+        float corner=${cut.radius}-length(vec2(x,end));
+        float crown=${cut.archRadius.toFixed(1)}-length(vec2(q.z+7.7,y-${cut.archY}));
+        return max(max(min(x,end),corner),min(q.x-45.,crown))+${cut.margin};
+      }
       // Studio sweep behind the bottle, dark cards just outside the image,
       // and asymmetric softboxes. Intensities above white light the glass.
       vec3 studio(vec3 v) {
@@ -82,12 +93,11 @@ export function blownGlass(paper: Texture, oak: Texture) {
         vec3 backlight=studio(world*outgoing);
         vec3 transmitted=min(backlight,vec3(1.06));
         transmitted=mix(transmitted,vec3(.47,.49,.48)+.42*transmitted,tir*.92);
-        float paper=band(34.,124.,.4,farP.y)*smoothstep(-.5,.5,farP.x+farP.z*.084);
+        float paper=smoothstep(-.4,.4,paperEdge(farP));
         float backing=texture2D(paperMap,vec2(farP.x/152.+.5,farP.y/152.)).g;
         transmitted=mix(transmitted,vec3(.745,.716,.657)+.18*backing,paper*(1.-tir)*.82);
         // Paper thickness and the fine shadow cast where the cut edge meets glass.
-        float prox=p.x+.084*p.z;
-        transmitted*=1.-.14*band(-.8,.2,.4,prox)*band(34.,124.,.4,y);
+        transmitted*=1.-.16*band(-.7,.18,.38,paperEdge(p));
         // The liquid level stays horizontal when the camera orbits. A curved
         // meniscus reflects a thin bright line just inside the dark contour.
         vec2 surface=p.xz+(148.5-y)*incident.xz/(abs(incident.y)<.001?.001:incident.y);
@@ -95,10 +105,11 @@ export function blownGlass(paper: Texture, oak: Texture) {
         float width=clamp(fwidth(level)*.8,.012,.27);
         float visible=step(0.,(148.5-y)*incident.y);
         float line=visible*(1.-smoothstep(1.-width,1.+width,level));
-        float water=visible*band(.85,1.065,width,level);
+        float grazing=1.-smoothstep(.05,.64,abs(incident.y));
+        float water=visible*band(.96,1.02,width,level)*(.08+.92*grazing);
         transmitted=mix(transmitted,vec3(.765,.79,.74),line*.47);
         transmitted*=1.-.62*water;
-        transmitted+=vec3(.31)*band(.71,.81,width,level)*visible;
+        transmitted+=vec3(.24)*band(.88,.94,width,level)*visible*(.13+.87*grazing);
         // Recessed end of the stopper is seen through the heavy rolled lip.
         float lip=band(170.8,173.,.45,y)+band(179.4,181.,.26,y);
         float plug=smoothstep(165.,168.,y)*smoothstep(.35,.76,angle);

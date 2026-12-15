@@ -15,7 +15,17 @@ import {
   TextureLoader,
   WebGLRenderer,
 } from "three";
-import { footShape, glassShape, labelShape, rimShape, sealShape, stopperShape } from "./bottleGeometry";
+import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
+import {
+  cut,
+  carvedFace,
+  footShape,
+  glassShape,
+  labelShape,
+  rimShape,
+  sealShape,
+  stopperShape,
+} from "./bottleGeometry";
 import { carvedOak } from "./oak";
 import { blownGlass } from "./glass";
 
@@ -37,33 +47,33 @@ function paperLabel(art: Texture, fiber: Texture) {
       varying vec3 N, V;
       uniform sampler2D printMap, fiber;
       void main(){
-        // Map each half of the source separately. The side band needs its own
-        // area on the roll so it never paints over the maker's notes.
-        float page=tex.x<.5 ? (tex.x-.051)/.84 : .5+(tex.x-.55)/.812;
-        vec2 inside=vec2(page,(tex.y-.05)/.90);
-        vec3 ink=texture2D(printMap,inside).rgb;
-        if (min(inside.x,inside.y)<0. || max(inside.x,inside.y)>1.) ink=vec3(.953);
-        // Fine foil rule, registration dots and a fibrous uncoated stock.
-        float edge=min(min(tex.x,1.-tex.x)*1.67,min(tex.y,1.-tex.y));
-        if (tex.x>.471 && tex.x<.55) ink=texture2D(printMap,vec2(.182,.692)).rgb;
-        float rule=1.-smoothstep(.001,.005,abs(edge-.021));
-        float dotDist=length(vec2(1.67*tex.x-.021,min(tex.y,1.-tex.y)-.021));
-        float pin=1.-smoothstep(.019,.024,dotDist);
-        ink=mix(ink,vec3(.9,.68,.22),max(pin,rule));
-        vec3 stock=texture2D(fiber,vec2(tex.x,tex.y*.62+.14)).rgb;
+        // Registration is in millimetres, relative to the bottom left foil
+        // centre. Clip the printer's bleed to the finished keyline.
+        vec2 corner=min(tex,vec2(${cut.width.toFixed(1)},${cut.height.toFixed(1)})-tex);
+        float arch=length(tex-vec2(${cut.spine.toFixed(1)},${cut.archY}))-${cut.archRadius.toFixed(1)};
+        float edge=min(corner.x,min(tex.y,max(corner.y,-arch)));
+        float aa=clamp(.65*max(fwidth(tex.x),fwidth(tex.y)),.025,.6);
+        float disk=length(corner)-${cut.radius};
+        float pin=1.-smoothstep(-aa,aa,disk);
+        float rule=1.-smoothstep(.085-aa,.085+aa,abs(edge));
+        vec3 ink=texture2D(printMap,(tex+5.)/vec2(161.,107.)).rgb;
+        if (min(corner.x,corner.y)<0. && abs(tex.x-${cut.spine.toFixed(1)})>${cut.archRadius.toFixed(1)}) ink=vec3(1.);
+        ink=mix(vec3(1.),ink,smoothstep(-aa,aa,edge));
+        ink=mix(ink,vec3(.86,.67,.19),max(pin,rule));
+        vec3 stock=texture2D(fiber,tex/160.+vec2(.03,.16)).rgb;
         float grain=stock.g-.74;
         vec2 relief=vec2(dFdx(grain),dFdy(grain));
         vec3 normal=normalize(N+vec3(relief*.38,0.));
         vec3 R=reflect(-normalize(V),normal);
         float diffuse=.79+.23*dot(normal,normalize(vec3(-.62,.35,1.)));
-        vec3 paper=ink*vec3(.99,.961,.937)*diffuse + grain*.25 + vec3(.105*relief.x-.07*relief.y);
+        vec3 paper=ink*vec3(.977,.937,.887)*diffuse + grain*.14 + vec3(.105*relief.x-.07*relief.y);
         float gold=smoothstep(.23,.38,ink.g-ink.b)*smoothstep(.58,.8,ink.r);
         float shine=smoothstep(.38,.95,dot(R,normalize(vec3(-.72,.35,1.))));
         float streak=smoothstep(.88,.995,dot(R,normalize(vec3(.8,-.25,1.))));
-        vec3 foil=mix(vec3(.48,.255,.11),vec3(.926,.709,.413),.25+.75*shine);
-        foil+=grain*.43+vec3(.34,.32,.2)*streak;
+        vec3 foil=mix(vec3(.48,.255,.11),vec3(.895,.659,.402),.25+.75*shine);
+        foil+=grain*.32+vec3(.34,.32,.2)*streak;
         vec3 finish=mix(paper,foil,gold);
-        finish*=.82+.18*smoothstep(0.,.006,edge);
+        finish*=.82+.18*smoothstep(-1.45,-1.13,max(edge,-disk));
         gl_FragColor=vec4(finish,1.);
       }
     `,
@@ -135,12 +145,13 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     maps.set(name, texture);
     return texture;
   }
-  const [oak, art, paper, emblem, type] = await Promise.all([
+  const [oak, art, paper, emblem, type, logo] = await Promise.all([
     load("oak.webp"),
-    load("label-1.webp"),
+    load("wrap-1.webp"),
     load("paper.webp"),
     load("mark.svg"),
     load("type.svg"),
+    new SVGLoader().loadAsync("/assets/grulani/mark.svg"),
   ]);
   if (signal.aborted) return;
   const renderer = new WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
@@ -154,7 +165,12 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
   const glass = blownGlass(paper, oak);
   const label = paperLabel(art, paper);
   model.add(new Mesh(footShape(), wood), new Mesh(rimShape(), wood));
-  vessel.add(new Mesh(glassShape(), glass), new Mesh(labelShape(), label), new Mesh(stopperShape(), wood));
+  vessel.add(
+    new Mesh(glassShape(), glass),
+    new Mesh(labelShape(), label),
+    new Mesh(stopperShape(), wood),
+    new Mesh(carvedFace(logo.paths), wood),
+  );
 
   // Agave-paper tamper strip follows the neck and flared crown.
   const band = neckSeal(emblem, type, paper);
@@ -204,23 +220,58 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     frame = 0,
     previous = 0;
   let nextLabel = 0;
+  let focus: "bottle" | "stopper" | "back" = "bottle";
+  type Pose = { x: number; y: number; distance: number; pitch: number; yaw: number };
+  let tween: { start: number; from: Pose } | undefined;
+  let current: Pose | undefined;
+  function pose(time: number) {
+    const stopper = focus === "stopper",
+      back = focus === "back";
+    const distance = stopper
+      ? Math.max(120, 116 / camera.aspect)
+      : back
+        ? Math.max(321, 259 / camera.aspect)
+        : Math.max(536 + lift * 121, 365 / camera.aspect);
+    const goal: Pose = {
+      x: back ? -19 : 0,
+      y: stopper ? 192 + lift * 52 : back ? 76 + lift * 52 : 98 + lift * 26,
+      distance: distance / zoom,
+      pitch,
+      yaw,
+    };
+    if (!tween || reduced.matches || time - tween.start >= 560) {
+      tween = undefined;
+      return goal;
+    }
+    const { from, start } = tween;
+    const t = Math.max(0, (time - start) / 560);
+    const ease = t * t * (3 - 2 * t);
+    const angle = yaw - from.yaw;
+    return {
+      x: from.x + (goal.x - from.x) * ease,
+      y: from.y + (goal.y - from.y) * ease,
+      distance: from.distance + (goal.distance - from.distance) * ease,
+      pitch: from.pitch + (pitch - from.pitch) * ease,
+      yaw: from.yaw + Math.atan2(Math.sin(angle), Math.cos(angle)) * ease,
+    };
+  }
   function paint(time: number) {
     frame = 0;
     const delta = Math.min(48, time - previous);
     previous = time;
     lift = reduced.matches ? target : lift + (target - lift) * (1 - Math.exp(-delta / 105));
     if (Math.abs(target - lift) < 0.001) lift = target;
-    model.rotation.y = yaw;
+    current = pose(time);
+    model.rotation.y = current.yaw;
     vessel.position.y = lift * 52;
     glass.uniforms.lift.value = lift;
     wood.uniforms.lift.value = lift;
     spill.material.opacity = 0.35 - lift * 0.16;
-    const center = 98 + lift * 26;
-    const distance = Math.max(536 + lift * 121, 365 / camera.aspect) / zoom;
-    camera.position.set(0, center + Math.sin(pitch) * distance, Math.cos(pitch) * distance);
-    camera.lookAt(0, center, 0);
+    const { x, y, distance, pitch: angle } = current;
+    camera.position.set(x, y + Math.sin(angle) * distance, Math.cos(angle) * distance);
+    camera.lookAt(x, y, 0);
     renderer.render(scene, camera);
-    if (target !== lift) invalidate();
+    if (target !== lift || tween) invalidate();
   }
   function invalidate() {
     if (!frame && !signal.aborted) frame = requestAnimationFrame(paint);
@@ -262,7 +313,17 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
       pitch = Math.max(0.035, Math.min(1.23, pitch + dy));
       invalidate();
     },
+    view(detail: "bottle" | "stopper" | "back") {
+      if (current && !reduced.matches) tween = { start: performance.now(), from: current };
+      focus = detail;
+      zoom = 1;
+      yaw = detail === "back" ? -Math.PI + 0.34 : detail === "stopper" ? -0.48 : front;
+      pitch = detail === "stopper" ? 1.02 : detail === "back" ? 0.04 : 0.115;
+      invalidate();
+    },
     reset() {
+      tween = undefined;
+      focus = "bottle";
       yaw = front;
       pitch = 0.115;
       zoom = 1;
@@ -270,6 +331,12 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
       invalidate();
     },
     raise(on: boolean) {
+      if (focus !== "bottle") {
+        tween = undefined;
+        focus = "bottle";
+        pitch = 0.115;
+        yaw = front;
+      }
       target = Number(on);
       zoom = 1;
       invalidate();
@@ -280,7 +347,7 @@ export async function createStudio(canvas: HTMLCanvasElement, signal: AbortSigna
     },
     async variety(index: number) {
       nextLabel = index;
-      const map = await load(`label-${index + 1}.webp`);
+      const map = await load(`wrap-${index + 1}.webp`);
       if (nextLabel !== index || signal.aborted) return false;
       label.uniforms.printMap.value = map;
       invalidate();

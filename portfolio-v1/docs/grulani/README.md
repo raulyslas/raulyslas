@@ -1,5 +1,21 @@
 # Grulani · revised draft for review
 
+## Bottle details · 15 December 2026
+
+1. Recess the original agave emblem into the wood. Preserve the printed paper seal.
+2. Follow the round foil corners and the arched band around the oval bottle.
+3. Recover the seven backs from the 2019 sheets and check them at reading distance.
+
+[Open the local viewer](http://127.0.0.1:4145/grulani/#bottle). Select **Back label** and change the agave to compare the original lettering. Select **View stopper** and drag to turn the cut into the light. The plus button magnifies either detail. **View bottle** returns to the full view.
+
+The source is the seven-page Illustrator export *Etiquetas 2019 - Todas* (00154637.pdf, 18 January 2019). Each wrap texture uses one complete plate, without the red guide. The earlier label studies remain in Materials & labels. The 151 × 90 mm spacing of the corner centres, 5 mm foil circles and off-centre arch follow the print path. The paper margin of about 1.45 mm around the foil and the recess depth of about 0.6 mm are estimates from the Tobalá, Coyote and stopper photographs. The wood continues through the cut. The paper strip still carries the inked emblem in the neck photograph.
+
+[Front](proof/1440-front.webp) · [Edge](proof/1440-die-cut.webp) · [Fold](proof/1440-arch.webp) · [Stopper](proof/1440-stopper.webp) · [WebKit stopper](proof/webkit-stopper.webp) · [WebKit back](proof/webkit-back.webp)
+
+[Espadín](proof/1440-reverse-1.webp) · [Coyote](proof/1440-reverse-2.webp) · [Jabalí](proof/1440-reverse-3.webp) · [Tepeztate](proof/1440-reverse-4.webp) · [Lumbre](proof/1440-reverse-5.webp) · [Tobalá](proof/1440-reverse-6.webp) · [Tobasiche](proof/1440-reverse-7.webp)
+
+The new browser check failed on the previous export because the crown had no cut walls and the sheet had no projecting corners or arch. It also caught light leaking through the blue arch where the paper crossed the glass. The final export passed the geometry check, the arch pixel check, the seven back views and the existing motion and interaction checks at 1440 × 960 and 390 × 844. The isolated build, TypeScript and scoped lint passed. Touch checks used emulated Chromium at 375 × 812 and WebKit at 430 × 932. The project-wide Monolog failure remains parked. Physical measurements, independent review and visual approval are pending. The route remains gated.
+
 ## Revision for review · 14 December 2026
 
 1. Match the Sanofi navigation and use the portfolio's motion language with Grulani artwork.
@@ -59,6 +75,7 @@ For the guards use Playwright on the Node module path. CHROME can specify a loca
 ```sh
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-motion.browser.cjs
+PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-details.browser.cjs
 ```
 
 ## Generated artwork prompts
