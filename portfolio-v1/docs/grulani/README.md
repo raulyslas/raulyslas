@@ -1,5 +1,17 @@
 # Grulani · revised draft for review
 
+## Grana · 15 December 2026
+
+1. Use a deeper cochineal red for the Grulani page, diagrams, marks and swatch.
+2. Carry the same ink through Jabalí, the red details on all seven labels, the launch site, product photograph and both identity films.
+3. Check rendered ink in the browser, including the 3D label, the gold and the distinct fuchsia of Lumbre.
+
+[Before and after](proof/grana.webp) · [Materials](proof/grana-materials.webp) · [Interactive Jabalí](http://127.0.0.1:4145/grulani/?agave=jabali&revision=grana#bottle) · [Turn the bottle](proof/jabali-motion.mp4)
+
+The proposed display colour is **#A6193E**. Original photographs, print sheets and film files are preserved. Each source uses its own sampled red to map the ink to grana at display time. The 3D viewer applies the ink before fibre texture and studio shading. The colour of the paper, wood, glass and copper therefore still varies with the light. The screen treatment is a portfolio interpretation, not a physical print proof.
+
+The previous export showed scarlet in the sheet, bottle and photograph. The new browser check passed at 1440 × 960 and 390 × 844 in Chromium. A separate WebKit check at 430 × 932 covered the cover, cochineal, films, motif, Jabalí and Lumbre sheets, WebGL, photograph, launch website and touch controls. The isolated export, TypeScript, scoped lint and four existing Grulani browser checks passed. The unrelated Monolog check remains parked. Physical phones, visual approval and independent review remain pending. The route stays gated.
+
 ## Liquid and the Jabalí reference · 15 December 2026
 
 1. Show the mezcal responding to rotation and lift, then coming to rest.
@@ -61,7 +73,7 @@ The new browser check failed on the previous export because the crown had no cut
 ### Sources and interpretation
 
 - The [recovered WordPress article](wordpress.md) is the original text. The [case page](../../app/grulani/page.tsx) condenses it in English. The saved Elementor settings supply the motion references for the mask, agave, fire, palette and alphabet. Distances and timing are adapted to the tabbed layout.
-- The six material photographs and colors come from the original WordPress uploads. The material buttons toggle between a photograph and its corresponding swatch. The original Emblem film, Etisgif label motion and clay sequence are encoded as silent MP4 files. The emblem uses the opening segment of Grulani-Logo.mp4.
+- The six material photographs and source colors come from the original WordPress uploads. The Grana revision above changes how red is displayed. The material buttons toggle between a photograph and its corresponding swatch. The original Emblem film, Etisgif label motion and clay sequence are encoded as silent MP4 files. The emblem uses the opening segment of Grulani-Logo.mp4.
 - The two source glyphs use the original Fire-2 and Plant SVG paths, with space around the stroke ends. The seven animated motif studies are vector interpretations of the February print artwork. The original unfolded print sheets are shown separately.
 - The pencil sheet is an AI-assisted redraw using the supplied screenshot. It retains the group of vessel studies, with differences in individual lines. The four-view drawing comes from Nueva Zapoteca. The seven turning profiles use estimated proportions from the January 2018 presentation. They are illustrative comparisons, not manufacturing drawings.
 - The interactive model uses the early Dimension proportions, the later detachable seat and the original labels. The wood shader maps the draft oak texture over the foot, rim and stopper, including the relief of the brand. The agave paper texture comes from Materials/Papel.jpg. Glass uses the refraction of rays through nested ellipses, an approximate liquid surface and simulated studio lighting.
@@ -87,13 +99,14 @@ For a clean checkout, install dependencies and use this command to view Grulani 
 NEXT_PUBLIC_GRULANI_PREVIEW=1 ./node_modules/.bin/next dev --webpack --hostname 127.0.0.1 --port 4146
 ```
 
-For the guards use Playwright on the Node module path. CHROME can specify a local Chromium executable. GRULANI_PROOF can specify a screenshot directory. The motion comparison requires the export with Sanofi included.
+For the guards use Playwright and Sharp on the Node module path. CHROME can specify a local Chromium executable. GRULANI_PROOF can specify a screenshot directory. The motion comparison requires the export with Sanofi included.
 
 ```sh
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-motion.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-details.browser.cjs
 PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-liquid.browser.cjs
+PREVIEW_ORIGIN=http://127.0.0.1:4145 node tests/grulani-grana.browser.cjs
 ```
 
 ## Generated artwork prompts

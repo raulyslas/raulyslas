@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState, useRef, useEffect, type ReactNode, type CSSProperties } from "react";
+import { GRANA, granaStyle } from "./Grana";
 import s from "./case.module.css";
 
 export const varieties = ["Espadín", "Coyote", "Jabalí", "Tepeztate", "Lumbre", "Tobalá", "Tobasiche"];
@@ -44,6 +45,7 @@ export function Labels() {
   return (
     <div className={s.artwork}>
       <img
+        style={granaStyle("label")}
         src={`/assets/grulani/label-${index + 1}.webp`}
         alt={varieties[index] + " — unfolded label with distillation notes"}
       />
@@ -139,6 +141,7 @@ export function Film({ file, label }: { file: "emblem" | "clay" | "alphabet"; la
   return (
     <div className={s.film}>
       <video
+        style={granaStyle(file)}
         ref={ref}
         src={"/assets/grulani/" + file + ".mp4#t=" + (file === "emblem" ? 3.6 : 0.05)}
         aria-label={label}
@@ -179,7 +182,7 @@ export function Film({ file, label }: { file: "emblem" | "clay" | "alphabet"; la
 }
 
 const materials = [
-  ["grana", "Grana red", "#ce463e", "Cochineal"],
+  ["grana", "Grana red", GRANA, "Cochineal"],
   ["charcoal", "Carbon", "#282c2e", "Charcoal"],
   ["cotton", "Raw cotton", "#d4d6d5", "Cotton cloth"],
   ["jade", "Jade", "#52b5ba", "Jade"],
@@ -200,7 +203,7 @@ export function Palette() {
               style={{ "--pigment": color } as CSSProperties}
             >
               <span>
-                <img src={"/assets/grulani/" + file + ".webp"} alt={alt} />
+                <img style={granaStyle(file)} src={"/assets/grulani/" + file + ".webp"} alt={alt} />
               </span>
               <strong>{name}</strong>
               <small>{color.toUpperCase()}</small>
@@ -221,7 +224,7 @@ const motifs = [
     "M62 66Q106 22 150 66Q106 110 62 66ZM62 110Q106 66 150 110Q106 154 62 110Z",
     "M150 88H238L150 176Z",
   ],
-  ["#ed2626", "M150 44V164L74 126L118 104L74 82Z", "M150 88L226 126L150 164Z"],
+  [GRANA, "M150 44V164L74 126L118 104L74 82Z", "M150 88L226 126L150 164Z"],
   ["#00a4bc", "M62 44H150V132H84V88H106V110H128V66H62Z", "M150 88H194V110H172V154H150Z"],
   [
     "#df1a70",

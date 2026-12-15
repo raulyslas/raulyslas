@@ -337,7 +337,7 @@ function Views({
       {layer(profile.body)}
       {layer(profile.lid, true)}
       {!mini && (
-        <g stroke="#a23d32" fill="none" strokeWidth=".7">
+        <g stroke="var(--grana)" fill="none" strokeWidth=".7">
           <path d="M200 20V285" strokeDasharray="6 4 1 4" />
           <path d="M319 43h19m-9-9v18 M319 263h19m-9-9v18" />
         </g>

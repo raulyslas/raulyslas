@@ -21,6 +21,7 @@ import { cut, carvedFace, glassShape, labelShape, sealShape, stopperShape } from
 import { carvedOak } from "./oak";
 import { blownGlass } from "./glass";
 import { Slosh } from "./slosh";
+import { inkScale } from "./Grana";
 import { printWrap } from "./printWrap";
 
 function paperLabel(art: Texture, fiber: Texture) {
@@ -53,6 +54,12 @@ function paperLabel(art: Texture, fiber: Texture) {
         float frontHeight=${cut.height.toFixed(1)};
         float paperY=tex.y<frontHeight ? 90.*tex.y/frontHeight : tex.y+90.-frontHeight;
         vec3 ink=texture2D(printMap,(vec2(tex.x,paperY)+5.)/vec2(161.,107.)).rgb;
+        // Map only red ink, before paper and foil shading.
+        float chroma=ink.r-ink.g;
+        float red=clamp(16.*(.32*chroma+ink.g-ink.b)-.16,0.,1.)
+                 *clamp(16.*(.4*chroma+ink.b-ink.g)-.24,0.,1.);
+        float neutral=(ink.g+ink.b)*.5;
+        ink=mix(ink,clamp(neutral+(ink.r-neutral)*vec3(${inkScale().join(",")}),0.,1.),red);
         if (min(corner.x,corner.y)<0. && abs(tex.x-${cut.spine.toFixed(1)})>${cut.archRadius.toFixed(1)}) ink=vec3(1.);
         ink=mix(vec3(1.),ink,smoothstep(-aa,aa,edge));
         ink=mix(ink,vec3(.86,.67,.19),max(pin,rule));

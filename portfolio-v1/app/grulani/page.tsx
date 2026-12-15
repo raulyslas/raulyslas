@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { GRANA, GranaFilters, granaStyle } from "./Grana";
+import type { CSSProperties, ReactNode } from "react";
 import CaseTabs from "./CaseTabs";
 import Bottle from "./Bottle";
 import AgaveField from "./AgaveField";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 function Photo({ file, alt }: { file: string; alt: string }) {
   // Native files are already sized and encoded for the static portfolio.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img loading="lazy" src={`/assets/grulani/${file}.webp`} alt={alt} />;
+  return <img style={granaStyle(file)} loading="lazy" src={`/assets/grulani/${file}.webp`} alt={alt} />;
 }
 
 function Plate({ title, note, children }: { title: string; note: string; children: ReactNode }) {
@@ -90,7 +91,8 @@ export default function Grulani() {
   if (process.env.NEXT_PUBLIC_GRULANI_PREVIEW !== "1") notFound();
 
   return (
-    <div data-grulani-case id="top" className={s.page}>
+    <div data-grulani-case id="top" className={s.page} style={{ "--grana": GRANA } as CSSProperties}>
+      <GranaFilters />
       <a className={s.skip} href="#case-tabs">
         Skip to case study sections
       </a>

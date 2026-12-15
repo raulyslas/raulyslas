@@ -23,7 +23,7 @@
   gap: 4px;
 }
 .legend span {
-  color: #a23d32;
+  color: var(--grana);
 }
 .row {
   display: grid;
@@ -47,7 +47,7 @@
   background: currentColor;
 }
 .sheet .row button[aria-pressed="true"] {
-  color: #a23d32;
+  color: var(--grana);
 }
 .row svg {
   width: 100%;

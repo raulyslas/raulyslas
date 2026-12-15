@@ -40,7 +40,7 @@ export default function Glyphs() {
             viewBox={i === 0 ? "-15 -37 306 306" : "-15 -48 295 295"}
             aria-hidden="true"
             fill="none"
-            stroke="#CE463E"
+            stroke="var(--grana)"
             strokeWidth="6"
             strokeLinecap="round"
             strokeLinejoin="round"

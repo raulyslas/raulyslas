@@ -27,7 +27,7 @@
   display: none;
 }
 .page {
-  --masthead: #461318;
+  --masthead: var(--grana);
   --masthead-ink: #fff5e3;
   --masthead-focus: #f3cf95;
   --ink: #1d1a17;
@@ -72,8 +72,8 @@
   outline-offset: 3px;
 }
 .page ::selection {
-  background: #edccbf;
-  color: #371018;
+  background: color-mix(in srgb, var(--grana) 20%, white);
+  color: color-mix(in srgb, var(--grana) 40%, black);
 }
 .skip {
   position: fixed;
@@ -210,9 +210,9 @@
   --tab-bar-padding-top: 8px;
   --tab-button-height: 46px;
   --ease-ui: cubic-bezier(0.99, -0.01, 0.36, 0.94);
-  --accent: #8a2727;
+  --accent: var(--grana);
   --masthead-muted: #fff0df;
-  --masthead-line: #87504b;
+  --masthead-line: color-mix(in srgb, var(--grana) 67%, var(--masthead-ink));
 }
 .tabBar {
   background: transparent;
@@ -365,7 +365,7 @@
   border: 1px solid var(--masthead-line);
   border-radius: var(--tab-radius) var(--tab-radius) var(--tab-hover-bottom-radius)
     var(--tab-hover-bottom-radius);
-  background: #612327;
+  background: color-mix(in srgb, var(--grana) 83%, black);
   opacity: 0;
   z-index: -1;
   transition: opacity 260ms var(--ease-ui);
@@ -713,7 +713,7 @@
 }
 .study[data-study="origin"] {
   aspect-ratio: 2;
-  background: #461318;
+  background: var(--grana);
   overflow: hidden;
 }
 .study[data-study="origin"] img:first-child {
@@ -778,7 +778,7 @@
 }
 .study[data-study="glyphs"] {
   aspect-ratio: 2.7;
-  color: #9c312b;
+  color: var(--grana);
   background: #faf7f0;
   font-size: 13px;
 }
@@ -798,7 +798,7 @@
   left: -4%;
   top: 40%;
   transform: translate(-50%, -50%);
-  color: #ab8271;
+  color: color-mix(in srgb, var(--grana) 60%, white);
 }
 .study[data-study="glyphs"] div:last-child::before {
   content: "=";
@@ -815,7 +815,7 @@
 .mark i {
   position: absolute;
   inset: 0;
-  background: #ce463e;
+  background: var(--grana);
   mask: url("/assets/grulani/mark.svg") center/89% auto no-repeat;
 }
 .mark i:first-child {
@@ -892,7 +892,7 @@
   place-items: center;
   aspect-ratio: 4/3;
   overflow: hidden;
-  background: #bf373c;
+  background: var(--grana);
 }
 .film video {
   width: 100%;
