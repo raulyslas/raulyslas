@@ -1,5 +1,14 @@
 # Grulani · revised draft for review
 
+## Grulani V3 · Siete magueyes · 15 December 2026
+
+[Local preview](http://127.0.0.1:4145/grulani/mezcal/v3/#mezcales) · [Original beige scene and current browser capture](cantera/siete-comparacion.webp) · [Full size](../../public/assets/grulani/solar/siete.webp) · [Packed scene](cantera/siete.blend)
+
+1. Extend the cover stone from the wall and fret to the landing below the seven bottles. Preserve the camera, glass, product order and wooden feet.
+2. Check the rendered collection in desktop and mobile layouts and retain the evidence for review.
+
+The [browser check](../../tests/grulani-cantera.browser.cjs) caught the smooth landing before the change. At 1440 CSS pixels the standard deviation of brightness on the front course rose from 5 to 30. The wall and step checks passed in Chrome at 1440 and 390 CSS pixels and WebKit at 390. The edited scene reopened with all textures packed. No physical device test. The still remains in the gated V3 preview pending independent review.
+
 ## Grulani V3 · grana and weathered stone · 15 December 2026
 
 [Local preview](http://127.0.0.1:4145/grulani/mezcal/v3/) · [Before and after](cantera/comparacion.webp) · [Light in motion](cantera/luz.mp4) · [Relief under opposite lights](cantera/greca.webp) · [Desktop](cantera/escritorio.webp) · [Mobile](cantera/movil.webp)

@@ -182,7 +182,7 @@ function Catalogue({ en }: { en: boolean }) {
         </h2>
       </div>
       <img
-        src={photos + "siete.webp"}
+        src={photos + "siete.webp?v=cantera"}
         className={s.lineup}
         width="3024"
         height="1249"

@@ -121,6 +121,43 @@ async function check(browser, width) {
     "Both the stone relief and its frame respond to the light",
   );
   assert.ok(zones.haloLeft[2] > 8 && zones.haloRight[2] < -8, "The shadow behind the disc changes sides");
+  const lineup = page.locator("#mezcales > img");
+  await lineup.scrollIntoViewIfNeeded();
+  await lineup.evaluate((image) => image.decode());
+  const shot = await lineup.screenshot();
+  if (proof)
+    await sharp(shot)
+      .webp({ quality: 95 })
+      .toFile(proof + "/" + width + "-siete.webp");
+  // The upper masonry and the step below all seven feet are unobstructed.
+  // A return to the flat beige plane loses contrast across the entire bottom band.
+  const { width: w, height: h } = await sharp(shot).metadata();
+  async function band(y, height) {
+    const { channels } = await sharp(shot)
+      .extract({
+        left: Math.floor(0.06 * w),
+        top: Math.floor(h * y),
+        width: Math.floor(0.88 * w),
+        height: Math.floor(h * height),
+      })
+      .greyscale()
+      .png()
+      .toBuffer()
+      .then((region) => sharp(region).stats());
+    return channels[0];
+  }
+  const wall = await band(0.005, 0.057);
+  const step = await band(0.887, 0.09);
+  console.log(
+    width,
+    "lineup | mean / deviation",
+    [wall.mean, wall.stdev, step.mean, step.stdev].map(Math.round),
+  );
+  assert.ok(
+    wall.stdev > 10 && step.stdev > 10,
+    "The wall and the step both have visible joints and relief",
+  );
+  assert.ok(Math.abs(wall.mean - step.mean) < 55, "The front course belongs to the same stone palette");
   assert.deepEqual(errors, []);
   await page.close();
 }
