@@ -17,10 +17,14 @@ async function run() {
       deviceScaleFactor: 2,
       reducedMotion: "reduce",
     });
-    const stale = [],
+    const exposures = new Set(),
+      stale = [],
       errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("request", (r) => {
+      const image = new URL(r.url());
+      if (/\/solar\/(small\/)?luz-\d+\.webp$/.test(image.pathname))
+        exposures.add(image.searchParams.get("v"));
       if (legacy.test(r.url())) stale.push(r.url());
     });
     // Optionally replay the archived green files at their old cache keys.
@@ -42,6 +46,24 @@ async function run() {
         .webp({ quality: 95 })
         .toFile(path.join(GRULANI_PROOF, "1161-cover.webp"));
     }
+    // Sample the undecorated part of Jabalí and the adjacent gold leaf in the
+    // real decoded poster. A higher red-blue difference indicates an amber cast.
+    const cast = await poster.evaluate((img) => {
+      const strip = document.createElement("canvas");
+      strip.width = 920;
+      strip.height = 500;
+      const ctx = strip.getContext("2d");
+      ctx.drawImage(img, 0, 0, strip.width, strip.height);
+      function warmth(x, y, w, h) {
+        const { data } = ctx.getImageData(x, y, w, h);
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 4) sum += data[i] - data[i + 2];
+        return Math.round(sum / (w * h));
+      }
+      return { glass: warmth(413, 260, 20, 54), leaf: warmth(442, 110, 30, 34) };
+    });
+    console.log("Poster red minus blue", cast);
+    assert.ok(cast.leaf > 60 && Math.abs(cast.glass) < 33, "Keep the gold leaf warm and the mezcal clear");
     await hero.getByRole("slider").press("End");
     await hero.locator("canvas").waitFor();
     console.log("Prior image URLs", stale, "Title", await title.innerText());
@@ -90,6 +112,14 @@ async function run() {
     await page.getByRole("button", { name: "English", exact: true }).click();
     assert.equal(await title.textContent(), "Contemporary legend");
     assert.doesNotMatch(await page.locator("main").innerText(), /mouth of fire/i);
+    const family = page.locator("#mezcales > img");
+    await family.scrollIntoViewIfNeeded();
+    await family.evaluate((img) => img.decode());
+    const revision = (img) => new URL(img.currentSrc).searchParams.get("v");
+    const key = await poster.evaluate(revision);
+    assert.ok(key && !key.startsWith("cantera"), "Retire the amber poster at its old URL");
+    assert.deepEqual([...exposures], [key], "Lighting and poster use the same material revision");
+    assert.equal(await family.evaluate(revision), key, "The seven bottles use the same material revision");
     assert.deepEqual(errors, []);
     console.log("Portrait, phone and wide covers, both languages and legacy image checks passed");
   } finally {

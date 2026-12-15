@@ -1,5 +1,19 @@
 # Grulani · revised draft for review
 
+## Grulani V3 · product materials and light · 15 December 2026
+
+[Local preview](http://127.0.0.1:4145/grulani/mezcal/v3/?revision=oficio-1#inicio) · [Detail comparison](oficio/detalle.webp) · [Portrait comparison](oficio/portada-comparacion.webp) · [Seven bottles comparison](oficio/siete-comparacion.webp) · [Browser light sweep](oficio/luz.mp4)
+
+1. Rework the bottle materials in the V3 opening and seven-bottle lineup. Preserve the Grulani artwork, wood feet and stone settings. Use separate variations in the glass and wood.
+2. Light the uncoloured spirit through the glass and soften the background focus. Keep the camera and bottles still while the gilding, glass and shadows respond together.
+3. Refresh the complete image set together, check the page in both languages and supply stills and a recording for review.
+
+The [cover regression](../../tests/grulani-portada.browser.cjs) failed before the change. Mean red minus blue in the unprinted glass patch fell from 54 to 8, while the adjacent gold patch measured 135 after export. The comparison images place the earlier revision on the left. The detail uses matched crops of the two web assets. The portrait uses Chrome at 1161 × 1262 CSS pixels at 2×. The 96-frame recording used the real pointer interaction with all nine updated exposures.
+
+[Portrait](oficio/portada.webp) · [Desktop](oficio/escritorio.webp) · [Phone layout](oficio/movil.webp) · [Collection](oficio/siete.webp) · [Scene sources and rebuild](oficio/README.md)
+
+The gated export, TypeScript, scoped lint, cover, courtyard, collection, viewer, navigation, reduced motion and automated accessibility checks passed in Chrome and WebKit. Both scene recipes were also run from the packed files at preview size on CPU. The embedded browser connection failed while opening a fresh tab and while looking up the existing tab. That step is parked. The local URL was verified separately. No physical phone test or independent visual acceptance yet. No production release. The other versions and the separate interactive viewer are unchanged.
+
 ## Grulani V3 · cover correction · 15 December 2026
 
 [Fresh local preview](http://127.0.0.1:4145/grulani/mezcal/v3/?revision=cantera-1#inicio) · [Reproduction and fix](portada/comparacion.webp) · [Portrait at 2×](portada/portada.webp) · [Desktop](portada/escritorio.webp) · [Phone](portada/movil.webp) · [Light movement](portada/luz.mp4)

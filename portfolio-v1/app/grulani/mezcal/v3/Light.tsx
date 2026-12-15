@@ -2,16 +2,18 @@
 import { useEffect, useRef } from "react";
 import s from "./solar.module.css";
 
-const files = "/assets/grulani/solar/";
+// Keep the cover, its nine exposures and the collection on a single revision.
+export function courtyardImage(name: string) {
+  return "/assets/grulani/solar/" + name + ".webp?v=oficio-1";
+}
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 // Every plate covers the entire courtyard. Keep the shadow, glass transmission
 // and reflection together when interpolating between the nine light positions.
-// Change the key for the entire set together, including both poster sizes.
-// The original green images shared the same filenames but used a different crop.
 function exposure(n: number, compact: boolean) {
   const name = n === 1 ? "patio" : "luz-" + n;
-  return files + (compact ? "small/" : "") + name + ".webp?v=cantera-1";
+  return courtyardImage((compact ? "small/" : "") + name);
 }
 const smallScreen = "(max-width: 760px)";
 export default function Light({ en }: { en: boolean }) {

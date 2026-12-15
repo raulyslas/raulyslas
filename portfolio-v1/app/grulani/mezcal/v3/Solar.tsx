@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { collection, craft, stages } from "../archive";
 import { motifs } from "../../Plates";
 import Vessel from "../Vessel";
-import Light from "./Light";
+import Light, { courtyardImage } from "./Light";
 import s from "./solar.module.css";
 
 const photos = "/assets/grulani/solar/";
@@ -174,7 +174,7 @@ function Catalogue({ en }: { en: boolean }) {
         </h2>
       </div>
       <img
-        src={photos + "siete.webp?v=cantera"}
+        src={courtyardImage("siete")}
         className={s.lineup}
         width="3024"
         height="1249"
