@@ -603,7 +603,8 @@ cam.data.dof.focus_distance = (cam.location - Vector((0, -1.7 if stage else 3.0,
 cam.data.dof.aperture_blades = 9
 S.view_settings.exposure = -0.7 if stage else -0.34
 # The original sun and softbox keyframes are indexed from 1. Web assets start at 0.
-for k in map(int, os.getenv("SEQ", "1,0,8,2,3,4,5,6,7" if stage else "1").split(",")):
-    S.frame_set(k + 1)
-    R.filepath = str(out / (tag + str(k) + ".png"))
-    b.ops.render.render(write_still=True)
+if __name__ == "__main__":
+    for k in map(int, os.getenv("SEQ", "1,0,8,2,3,4,5,6,7" if stage else "1").split(",")):
+        S.frame_set(k + 1)
+        R.filepath = str(out / (tag + str(k) + ".png"))
+        b.ops.render.render(write_still=True)

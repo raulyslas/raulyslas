@@ -1,5 +1,17 @@
 # Grulani · revised draft for review
 
+## Grulani · single bottle courtyard · 16 December 2026
+
+[Local preview](http://127.0.0.1:4145/grulani/mezcal/?revision=tinte-1#inicio) · [Desktop](tinte/1440-portada.webp) · [Phone layout](tinte/390-portada.webp) · [Before and after](tinte/1440-comparacion.webp) · [Scroll](tinte/scroll.mp4) · [Liquid and foil detail](tinte/detalle.mp4) · [Materials and rebuild](tinte/README.md)
+
+1. Apply the Grulani glass and wood work to all seven single-bottle covers. Use textured stone, grana paper and the existing label artwork.
+2. Keep the sunlight and cast shadows fixed. Animate the gold leaf and ink with scroll position and drive the meniscus with scroll acceleration. Respect reduced motion.
+3. Bring the agreed headline and Galano into the opening. Check the title against the disc on phone, tablet and desktop.
+
+The [cover regression](../../tests/grulani-tinte.browser.cjs) failed with an amber cast and later reproduced a collision at 1050 px. Both passed on the final gated build in Chrome and WebKit. In Chrome the red minus blue sample in the clear glass changed from 126.9 to 15.57. The [inertia](../../tests/grulani-inertia.browser.cjs) and [site](../../tests/grulani-mezcal.browser.cjs) checks passed in Chrome, including switching varieties, the separate interactive viewer, ES/EN and automated accessibility. The static export, TypeScript, scoped lint, material checksums and small CPU render checks passed.
+
+The embedded browser failed twice while locating and opening the tab. That handoff is parked. The preview address was tested separately. The separate viewer and the other website versions were left unchanged. This is a local review build with no production release. Physical device testing and independent visual approval remain pending.
+
 ## Grulani V3 · product materials and light · 15 December 2026
 
 [Local preview](http://127.0.0.1:4145/grulani/mezcal/v3/?revision=oficio-1#inicio) · [Detail comparison](oficio/detalle.webp) · [Portrait comparison](oficio/portada-comparacion.webp) · [Seven bottles comparison](oficio/siete-comparacion.webp) · [Browser light sweep](oficio/luz.mp4)

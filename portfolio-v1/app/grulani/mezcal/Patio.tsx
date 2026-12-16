@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState, useRef, useEffect } from "react";
 import { collection, craft, stages } from "./archive";
-import Surface from "./Surface";
+import Surface, { courtyard } from "./Surface";
 import Vessel from "./Vessel";
 import s from "./patio.module.css";
 
@@ -196,7 +196,7 @@ export default function Patio() {
     if (index === shown) return;
     let current = true;
     const picture = new Image();
-    picture.src = photos + "mezcal-" + item.plate + ".webp";
+    picture.src = courtyard("mezcal-" + item.plate);
     picture
       .decode()
       .then(() => {
@@ -271,7 +271,7 @@ export default function Patio() {
           <div className={s.patio}>
             <img
               key={"base" + shown}
-              src={photos + "mezcal-" + collection[shown].plate + ".webp"}
+              src={courtyard("mezcal-" + collection[shown].plate)}
               fetchPriority="high"
               alt={
                 (en ? "Bottle of " : "Botella de ") +
@@ -280,14 +280,16 @@ export default function Patio() {
               }
             />
             {lighting && (
-              <img
-                alt=""
-                aria-hidden="true"
-                key={"light" + shown}
-                className={s.highlight}
-                fetchPriority="low"
-                src={photos + "luz-" + collection[shown].plate + ".webp"}
-              />
+              <div className={s.surface} aria-hidden="true">
+                <img
+                  alt=""
+                  aria-hidden="true"
+                  key={"light" + shown}
+                  className={s.highlight}
+                  fetchPriority="low"
+                  src={courtyard("luz-" + collection[shown].plate)}
+                />
+              </div>
             )}
             {lighting && <Surface />}
           </div>
@@ -297,8 +299,12 @@ export default function Patio() {
               {en ? "Artisanal mezcal" : "Mezcal artesanal"}
               <span>·</span> Oaxaca
             </div>
-            <h1 id="nombre" lang="es">
-              Boca de <em>fuego.</em>
+            <h1 id="nombre">
+              {en ? (
+                <>Contemporary <span>legend</span></>
+              ) : (
+                <>Leyenda <span>Contemporánea.</span></>
+              )}
             </h1>
             <p>
               {en

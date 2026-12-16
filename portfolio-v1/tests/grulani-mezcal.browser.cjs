@@ -20,7 +20,7 @@ async function check(browser, width) {
   });
   const response = await page.goto(url);
   assert.equal(response.status(), 200, "Grulani brand site should be available on the gated build");
-  const heading = page.getByRole("heading", { level: 1, name: /Boca de fuego/i });
+  const heading = page.getByRole("heading", { level: 1, name: /Leyenda Contemporánea/i });
   await heading.waitFor();
   await page.evaluate(() => document.fonts.ready);
   const shot = async (n) => {

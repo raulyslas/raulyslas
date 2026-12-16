@@ -32,7 +32,7 @@ async function check(browser, width, reduced) {
   await page.evaluate(() => document.fonts.ready);
   if (!reduced) {
     await page.locator("#inicio img[aria-hidden]").waitFor();
-    // Hold the moving sunlight at full exposure to isolate the waterline.
+    // Hold the metal ink at full reflection to isolate the waterline.
     await page.mouse.move(Math.round(width * 0.73), height * 0.48);
     await page.waitForFunction(
       () => Number(getComputedStyle(document.querySelector("#inicio img[aria-hidden]")).opacity) > 0.99,
@@ -82,7 +82,7 @@ async function check(browser, width, reduced) {
         label: await crop(clip(0.55, 0.13)),
       };
     };
-    // Leave the animation clock paused until the browser has finished compositing the sunlight.
+    // Leave the animation clock paused until the browser has finished compositing the foil.
     if (!live) await page.waitForTimeout(800);
     const release = await shot("release");
     await page.clock.runFor(144);
@@ -107,7 +107,7 @@ async function check(browser, width, reduced) {
     if (!live && !mobile && !reduced) {
       // The refracted surface fades out at equilibrium, leaving the original
       // exposure. Sample its centre while the page is still travelling.
-      const surface = page.locator("#inicio canvas");
+      const surface = page.locator("#inicio canvas").first();
       const alpha = () =>
         surface.evaluate(
           (el) => el.getContext("2d").getImageData(el.width / 2, el.height / 2, 1, 1).data[3],
